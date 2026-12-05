@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF 도장 찍기 · 계약서에 인감·서명 넣기 — 크기 cm 조절 | 제로포켓</title>
+<meta name="description" content="계약서 PDF에 도장·서명 이미지를 원하는 자리에 찍어 새 PDF로 저장합니다. 마지막 장 서명란은 버튼 한 번, 모든 장 간인도 한 번에. 크기는 손잡이 드래그·슬라이더·숫자(cm·%)로 맞추고, JPG로 찍은 종이 도장은 흰 배경을 지워 씁니다. 파일은 서버로 전송되지 않고 브라우저에서만 처리합니다.">
+<meta name="keywords" content="PDF 도장, PDF 도장 찍기, PDF에 도장, 계약서 도장, 계약서 PDF 도장, PDF 인감, 인감 도장 PDF, PDF 서명, PDF 전자서명, PDF 사인 넣기, 간인, 직인, 법인 인감, 개인 인감, 도장 이미지 넣기, 도장 크기 조절, 도장 cm, JPG 도장 배경 지우기, 무료 PDF 도장, 어도비 없이 도장, 제로포켓, ZeroPocket">
+<meta name="author" content="제로포켓 (ZeroPocket)">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#5b57f0">
+
+<!-- Open Graph (카카오톡 · 페이스북 · 슬랙 공유 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="제로포켓 (ZeroPocket)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="PDF 도장 찍기 · 계약서에 인감·서명 넣기 | 제로포켓">
+<meta property="og:description" content="계약서 PDF를 올리고 도장 이미지를 끌어다 놓으면 끝. 마지막 장 서명란·모든 장 간인을 버튼 한 번으로 찍고, 크기는 1.5cm처럼 실제 인쇄 크기로 맞춥니다. 원본은 그대로, 파일은 서버로 가지 않습니다.">
+<meta property="og:image" content="https://mydaesu-lab.github.io/pdf-stamp/preview.png">
+<meta property="og:image:alt" content="PDF 도장·서명 찍기 화면 — 계약서 마지막 장 서명란에 도장을 얹은 미리보기와 크기(cm) 조절 패널">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="750">
+<meta property="og:url" content="https://mydaesu-lab.github.io/pdf-stamp/">
+
+<!-- X(트위터) 카드 -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF 도장 찍기 · 계약서에 인감·서명 넣기 | 제로포켓">
+<meta name="twitter:description" content="계약서 PDF에 도장을 원하는 자리·원하는 크기(cm)로 찍어 새 PDF로 저장. 마지막 장 서명란과 모든 장 간인은 버튼 한 번. 설치 없이 브라우저에서 무료로.">
+<meta name="twitter:image" content="https://mydaesu-lab.github.io/pdf-stamp/preview.png">
+
+<link rel="canonical" href="https://mydaesu-lab.github.io/pdf-stamp/">
+
+<!-- 웹 글꼴: 본문(프리텐다드) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..900&display=swap">
+
+<!-- 네이버 서치 어드바이저 사이트 소유 확인 (루트 도메인 https://mydaesu-lab.github.io 기준) -->
+<meta name="naver-site-verification" content="fcfc79d72d40d1e24ea85bba39f1a0a909981803">
+
+<!-- 구글 서치 콘솔 사이트 소유 확인 -->
+<meta name="google-site-verification" content="UR1LrYrFfH_GfDMqj1WYLMmttmiXr3U8a368ysQidLc">
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9437997408751622"
+     crossorigin="anonymous"></script>
+
+<!-- Google tag (gtag.js) · GA4 방문자 분석 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GFRNHP2GC4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GFRNHP2GC4');
+</script>
+
+<!-- 구조화 데이터: 웹앱 정보 + FAQ (검색 결과에 질문·답변 노출) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PDF 도장 · 서명 찍기",
+      "alternateName": "제로포켓 PDF 도장 찍기 · 계약서 인감·서명 넣기",
+      "url": "https://mydaesu-lab.github.io/pdf-stamp/",
+      "image": "https://mydaesu-lab.github.io/pdf-stamp/preview.png",
+      "description": "계약서 PDF에 도장·서명 이미지를 끌어다 놓아 원하는 자리와 크기(0.5cm~, 실제 인쇄 cm 단위)로 찍고 새 PDF로 내려받는 무료 도구. 마지막 장 서명란과 모든 장 간인을 버튼 한 번으로 배치하며, JPG로 찍은 종이 도장은 흰 배경을 지워 투명하게 씁니다. PDF와 도장 이미지는 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "PDF 도장 · 서명 넣기",
+      "operatingSystem": "웹 브라우저 (Windows, macOS, Android, iOS)",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "browserRequirements": "JavaScript와 Canvas를 지원하는 최신 브라우저",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "제로포켓 (ZeroPocket)", "url": "https://mydaesu-lab.github.io/" },
+      "featureList": [
+        "PDF 드래그앤드롭 업로드 · 최대 30MB · 페이지 미리보기",
+        "PNG·JPG 도장·서명 이미지 여러 개 등록",
+        "미리보기 위에서 도장 드래그 이동 · 모서리 손잡이로 비율 유지 크기 조절",
+        "크기를 페이지 폭 대비 %와 실제 인쇄 cm로 동시에 표시·입력",
+        "개인 도장 1.0cm·1.5cm, 법인 인감 1.8cm·2.0cm 규격 프리셋",
+        "회전 0~359도 · 투명도 20~100%",
+        "JPG 종이 도장의 흰 배경 제거 · 임계값 슬라이더",
+        "마지막 장 오른쪽 아래 · 모든 페이지 같은 위치(간인) · 현재 페이지만 프리셋",
+        "여러 도장을 페이지마다 다르게 배치 · 배치 목록에서 개별 삭제",
+        "원본을 건드리지 않고 새 PDF로 저장 (원본이름_도장.pdf)",
+        "모든 처리는 브라우저 안에서만 · PDF 서버 미전송"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "도장을 찍은 계약서 PDF가 서버로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. PDF를 읽고 도장을 얹는 작업은 이 사이트가 직접 제공하는 라이브러리(pdf-lib)로 이용자의 브라우저 안에서만 처리됩니다. 서버로 파일을 보내는 요청 자체가 없고, 파일을 받아 두는 공간도 없습니다. 탭을 닫거나 새로 고치면 올린 PDF와 도장 이미지는 메모리에서 사라지고, 결과 PDF만 내 기기에 저장됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "계약서 원본 파일이 바뀌나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 원본은 읽기만 하고, 도장을 얹은 결과는 원본이름_도장.pdf라는 새 파일로 내려받습니다. 원본 PDF는 내 컴퓨터에 그대로 남습니다. 결과 파일은 페이지 수와 페이지 순서가 원본과 같고, 도장을 얹은 페이지만 이미지가 추가됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 도장 파일을 올려야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "배경이 투명한 PNG가 가장 깔끔합니다. 종이에 찍은 도장을 휴대폰으로 찍은 JPG 사진이라면 이 도구의 '배경 흰색 제거'를 켜면 흰 종이가 투명해지고, 임계값 슬라이더로 얼룩과 그림자 정도를 맞출 수 있습니다. 전자서명(사인) 이미지도 같은 방법으로 얹습니다. 도장 이미지가 없다면 제로포켓의 '투명 도장·전자서명 만들기'에서 이름만 넣어 PNG로 만든 뒤 올리면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "법인 인감이나 개인 인감도 찍을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "가능합니다. 법인 인감·개인 인감·막도장·전자서명 이미지 모두 같은 방식으로 얹습니다. 다만 인감증명서 발급이나 금융·부동산 거래처럼 본인 확인이 필요한 절차에서는 기관이 정한 방식(인감 신고, 전자서명 인증서, 공인전자문서 등)을 따로 따라야 합니다. 이 도구는 내가 가진 도장 이미지를 내 문서에 얹는 용도이며, 타인 명의 도장을 찍으면 사문서위조 등으로 처벌받을 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "도장 크기를 실제 인쇄 크기(cm)로 맞출 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 크기 패널에 페이지 폭 대비 %와 실제 인쇄 크기(cm)가 함께 표시되고, 둘 다 직접 입력할 수 있습니다. '개인 도장 1.0cm·1.5cm', '법인 인감 1.8cm·2.0cm' 프리셋을 누르면 그 실치수로 맞춰지며, 이후에도 슬라이더나 모서리 손잡이로 자유롭게 바꿀 수 있습니다. cm 값은 페이지의 실제 크기(A4면 폭 21.0cm)에서 역산하므로 화면 확대 배율과 상관없이 저장된 PDF에서 같은 크기로 인쇄됩니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+    --bg:#f5f6fa;
+    --surface:#ffffff;
+    --ink:#14161c;
+    --ink-2:#3c4152;
+    --muted:#7b8194;
+    --line:#e7e9f0;
+    --accent:#5b57f0;
+    --accent-2:#8b5cf6;
+    --accent-soft:#eeecff;
+    --good:#0f9d6e;
+    --warn:#b45309;
+    --danger:#c02626;
+    --radius:20px;
+    --shadow:0 10px 30px rgba(20,24,60,.07);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    color:var(--ink);
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(900px 520px at 10% -12%, #e9e6ff 0%, rgba(233,230,255,0) 62%),
+      radial-gradient(820px 520px at 96% -6%, #ffe7f1 0%, rgba(255,231,241,0) 58%),
+      var(--bg);
+    min-height:100vh;
+  }
+  .is-hidden{display:none !important}
+  button{font-family:inherit}
+
+  /* ---------- topbar ---------- */
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.76);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(231,233,240,.9)}
+  .topbar-inner{max-width:1240px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+  .brand-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#5b57f0,#8b5cf6);font-size:17px;box-shadow:0 6px 16px rgba(91,87,240,.32);flex:0 0 auto}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .brand-text b{font-size:15.5px;letter-spacing:-.02em}
+  .brand-text i{font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .free-pill{font-size:11.5px;font-weight:700;color:#4b45c9;background:#eeecff;border-radius:999px;padding:6px 11px;white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{max-width:1240px;margin:0 auto;padding:26px 22px 4px}
+  .badge-strip{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+  .privacy-badge{display:inline-flex;align-items:flex-start;gap:7px;font-size:12px;font-weight:700;color:#1f7a5a;background:#e7f7f0;border:1px solid #c8ebe0;border-radius:999px;padding:7px 13px;line-height:1.4;word-break:keep-all}
+  .privacy-badge b{color:#0f6b4c}
+  .sibling-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#4b45c9;background:#fff;border:1px solid #dcd9ff;border-radius:999px;padding:7px 13px;text-decoration:none;transition:background .14s,border-color .14s,color .14s}
+  .sibling-link:hover{background:#f7f6ff;border-color:#bdb7ff;color:#3a34b8}
+  .sibling-link:focus-visible{outline:2px solid #7c78f5;outline-offset:2px}
+  .pb-text{min-width:0}
+  .sib-strip{display:flex;flex:1 1 100%;flex-wrap:wrap;gap:8px}
+  .hero h1{margin:14px 0 8px;font-size:clamp(22px,3.4vw,32px);line-height:1.28;letter-spacing:-.045em;font-weight:800;word-break:keep-all}
+  .hero h1 span{color:#5b57f0}
+  .hero-sub{margin:0;max-width:900px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+  .hero-sub b{color:var(--ink);font-weight:700}
+
+  /* ---------- layout ---------- */
+  .layout{max-width:1240px;margin:0 auto;padding:18px 22px 40px;display:grid;grid-template-columns:minmax(0,1fr) 374px;gap:18px;align-items:start}
+
+  /* ---------- stage ---------- */
+  .stage{min-width:0}
+  .stage-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 16px}
+  .stage-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px;flex-wrap:wrap}
+  .stage-title{font-size:13px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+  .chip{font-size:11.5px;font-weight:700;color:#4b45c9;background:var(--accent-soft);border-radius:999px;padding:4px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .chip.grey{color:#6b7183;background:#f1f2f8}
+  .chip.good{color:#0f6b4c;background:#e7f7f0}
+  .stage-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .mini-btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;font:inherit;font-size:11.5px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:background .14s,border-color .14s,color .14s;white-space:nowrap}
+  .mini-btn:hover:not(:disabled){background:#f7f8fc;border-color:#d9dce8;color:var(--ink)}
+  .mini-btn.primary{background:linear-gradient(135deg,#5b57f0,#8b5cf6);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(91,87,240,.28)}
+  .mini-btn.primary:hover:not(:disabled){background:linear-gradient(135deg,#514cdd,#7f4fef);color:#fff;border-color:transparent}
+  .mini-btn:disabled{opacity:.5;cursor:default}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:5px;background:#f2f3f9;border-radius:13px;padding:5px;margin-bottom:13px}
+  .tabs button{flex:1 1 0;min-width:0;border:0;background:transparent;border-radius:9px;padding:10px 8px;font:inherit;font-size:13px;font-weight:800;color:#6b7183;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.2;transition:background .14s,color .14s,box-shadow .14s}
+  .tabs button span.t-ico{font-size:14px;line-height:1}
+  .tabs button.is-active{background:#fff;color:#2b2f3f;box-shadow:0 1px 3px rgba(20,24,60,.13)}
+  .tabs button:focus-visible{outline:2px solid #7c78f5;outline-offset:2px}
+
+  /* ---------- fields ---------- */
+  .inbox{border:1px solid var(--line);border-radius:14px;padding:12px 12px 13px;background:#fbfbfe}
+  .inbox + .inbox{margin-top:9px}
+  .inbox-head{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+  .inbox-head .dot{width:7px;height:7px;border-radius:50%;background:#5b57f0;flex:0 0 auto}
+  .inbox-head.g .dot{background:#0f9d6e}
+  .inbox-head.r .dot{background:#d0342c}
+  .inbox-head small{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .field{margin-top:12px}
+  .field:first-child{margin-top:0}
+  .field-label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+  .field-label small{font-weight:600;color:var(--muted);font-size:11px;margin-left:4px}
+  .input{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 12px;font:inherit;font-size:13.5px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  .input:focus{outline:none;border-color:#8b86ff;box-shadow:0 0 0 3px rgba(91,87,240,.14)}
+  .input::placeholder{color:#a8adbc}
+  .row-note{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+  .row-note b{color:var(--ink-2);font-weight:700}
+  .field-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#f2f3f9;border-radius:12px;padding:4px}
+  .seg button{border:0;background:transparent;border-radius:9px;padding:9px 6px;font:inherit;font-size:12.5px;font-weight:700;color:#6b7183;cursor:pointer;transition:background .14s,color .14s,box-shadow .14s;display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.2;min-width:0;text-align:center}
+  .seg button.is-active{background:#fff;color:#2b2f3f;box-shadow:0 1px 3px rgba(20,24,60,.13)}
+  .seg button:focus-visible{outline:2px solid #7c78f5;outline-offset:2px}
+
+  /* switch */
+  .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;font-weight:700;color:var(--ink-2);user-select:none;padding:2px 0}
+  .switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .switch .track{position:relative;width:38px;height:22px;border-radius:99px;background:#dcdfe9;transition:background .17s;flex:0 0 auto}
+  .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(20,24,60,.25);transition:transform .17s}
+  .switch input:checked + .track{background:#5b57f0}
+  .switch input:checked + .track::after{transform:translateX(16px)}
+  .switch input:focus-visible + .track{outline:2px solid #7c78f5;outline-offset:2px}
+  .switch .sw-text small{display:block;font-size:10.5px;font-weight:600;color:var(--muted)}
+  .switch.sw-row{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center}
+  .switch.sw-row .sw-text{flex:1 1 auto;min-width:0}
+  .dz-thumb img{background:#fff}
+
+  /* range */
+  .range-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+  .range-row b{font-size:11.5px;font-weight:800;color:#4b45c9;font-variant-numeric:tabular-nums}
+  .range{display:block;width:100%;height:24px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+  .range::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:#e9ebf3}
+  .range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#fff;border:2px solid #5b57f0;box-shadow:0 2px 6px rgba(91,87,240,.35)}
+  .range::-moz-range-track{height:6px;border-radius:99px;background:#e9ebf3}
+  .range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #5b57f0;box-shadow:0 2px 6px rgba(91,87,240,.35)}
+  .range:focus-visible{outline:none}
+  .range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(91,87,240,.28)}
+  .range-ends{display:flex;justify-content:space-between;margin-top:-2px;font-size:10.5px;color:var(--muted)}
+  .range-ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:-2px}
+
+  /* ink colors */
+  .inks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .ink-btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:7px 4px 6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:border-color .14s,background .14s,box-shadow .14s;min-width:0}
+  .ink-btn i{display:block;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .ink-btn span{font-size:10.5px;font-weight:700;color:#6b7183;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .ink-btn:hover{border-color:#cdc8ff;background:#fbfaff}
+  .ink-btn.is-active{border-color:#a9a2ff;background:#f5f3ff;box-shadow:0 0 0 2px rgba(91,87,240,.12)}
+  .ink-btn.is-active span{color:#4b45c9}
+
+  /* signature pad */
+  .sig-wrap{position:relative;border:1px dashed #cfd3e2;border-radius:14px;background:#fff;overflow:hidden;margin-top:2px;touch-action:none}
+  .sig-wrap canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+  .sig-guide{position:absolute;left:8%;right:8%;bottom:26%;border-bottom:1px dashed #dfe2ec;pointer-events:none}
+  .sig-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12.5px;font-weight:700;color:#b9bdcc;pointer-events:none;text-align:center;line-height:1.4}
+  .sig-hint.is-off{display:none}
+
+  /* dropzone */
+  .dropzone{position:relative;border:1.5px dashed #cfd3e2;border-radius:14px;background:#fbfbfe;padding:18px 14px;text-align:center;transition:border-color .15s,background .15s}
+  .dropzone.is-over{border-color:#8b86ff;background:#f6f4ff}
+  .dropzone .dz-text{margin:8px 0 0;font-size:11px;line-height:1.6;color:var(--muted)}
+  .dz-thumb{display:flex;align-items:center;gap:9px;justify-content:center;margin-top:10px;font-size:11px;color:var(--ink-2);font-weight:700;min-width:0}
+  .dz-thumb img{width:44px;height:32px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:0 0 auto}
+  .dz-thumb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* ---------- panel ---------- */
+  .panel{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px 16px;min-width:0}
+  .pv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .pv-head b{font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+  .preview-stage{display:grid;place-items:center;min-height:236px;padding:12px;border-radius:14px;border:1px solid var(--line);background-color:#fff;background-image:linear-gradient(45deg,#eceef5 25%,transparent 25%),linear-gradient(-45deg,#eceef5 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#eceef5 75%),linear-gradient(-45deg,transparent 75%,#eceef5 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0;overflow:hidden}
+  .preview-stage.solid{background-image:none;background-color:#fff}
+  .preview-stage.dark{background-image:none;background-color:#23252f;border-color:#2f3240}
+  .pv-canvas{display:block;max-width:100%;max-height:300px;width:auto;height:auto;border-radius:6px}
+  .pv-empty{margin:0;font-size:11.5px;line-height:1.6;color:#a2a7b8;text-align:center;max-width:230px}
+  .pv-tools{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+  .pv-tools .mini-btn{flex:1 1 auto;text-align:center;justify-content:center}
+  .kv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.45}
+  .kv:first-child{border-top:0;padding-top:0}
+  .kv > span{min-width:0}
+  .kv b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  .kv-section{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .btn{appearance:none;border:1px solid transparent;border-radius:11px;padding:11px 14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease;line-height:1.2}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(135deg,#5b57f0,#8b5cf6);color:#fff;box-shadow:0 8px 20px rgba(91,87,240,.28)}
+  .btn-primary:hover:not(:disabled){box-shadow:0 12px 26px rgba(91,87,240,.34)}
+  .btn-primary:disabled{opacity:.55;box-shadow:none;cursor:default}
+  .btn-block{width:100%;margin-top:13px;padding:13px 14px;font-size:14px}
+  .hint{font-size:11.5px;color:var(--muted);margin:7px 0 0;line-height:1.55}
+  .hint.tiny{font-size:10.5px}
+  .hint.center{text-align:center}
+  .hint b{color:var(--ink-2);font-weight:700}
+
+  /* ---------- ad ---------- */
+  .ad-wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+  .ad-card{border:1px dashed #d6d9e6;border-radius:16px;padding:10px 13px 12px;background:rgba(255,255,255,.72)}
+  .ad-head{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
+  .ad-badge{font-size:9px;font-weight:900;letter-spacing:.08em;color:#8a90a3;border:1px solid #dcdfe9;border-radius:4px;padding:1px 4px}
+  .ad-label{font-weight:700;color:#8a90a3}
+  .ad-head .link-btn{margin-left:auto;color:#8a90a3;font-size:11px;font-weight:600}
+  .link-btn{border:0;background:none;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;padding:3px 4px;border-radius:6px}
+  .ad-slot{margin-top:8px;border-radius:11px;background:repeating-linear-gradient(45deg,#fafbfe,#fafbfe 10px,#f4f5fa 10px,#f4f5fa 20px);border:1px solid #eef0f6;padding:16px 12px;text-align:center;display:flex;flex-direction:column;gap:3px}
+  .ad-slot b{font-size:12.5px;color:#9aa0b0}
+  .ad-slot span{font-size:10.5px;color:#b3b8c6}
+
+  /* ---------- content ---------- */
+  .content{max-width:1240px;margin:0 auto;padding:20px 22px 0}
+  .content-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 30px 28px;scroll-margin-top:78px}
+  .content-card + .content-card{margin-top:16px}
+  .content-title{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:17px;line-height:1.4;letter-spacing:-.025em;font-weight:800}
+  .lead{margin:0 0 9px;max-width:900px;font-size:13.5px;line-height:1.78;color:var(--ink-2);overflow-wrap:anywhere}
+  .lead:last-child{margin-bottom:0}
+  .lead b{color:var(--ink);font-weight:700}
+  .lead code,.tip code{font-family:inherit;font-size:.94em;font-weight:600;color:#4b45c9;background:#f1f0ff;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+  .facts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 0;padding:0}
+  .facts li{display:flex;flex-direction:column;gap:2px;background:#fbfbfe;border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-width:0}
+  .facts b{font-size:16px;font-weight:800;color:#4b45c9;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .facts span{font-size:11.5px;line-height:1.45;color:var(--muted)}
+  .tips{list-style:none;display:grid;grid-template-columns:1fr;gap:13px;margin:16px 0 0;padding:0}
+  .tip{background:#fbfbfe;border:1px solid var(--line);border-radius:14px;padding:15px 17px 16px;min-width:0}
+  .tip-num{display:inline-block;margin-bottom:7px;padding:2px 6px;border-radius:6px;background:var(--accent-soft);color:#6d68e8;font-size:10.5px;font-weight:900;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .tip h3{margin:0 0 6px;font-size:13.5px;font-weight:800;line-height:1.42;letter-spacing:-.015em}
+  .tip p{margin:0;font-size:12.5px;line-height:1.72;color:var(--ink-2);overflow-wrap:anywhere}
+  .tip p b{color:var(--ink);font-weight:700}
+  .faq{margin-top:12px;border-top:1px solid var(--line)}
+  .faq-item{border-bottom:1px solid var(--line);scroll-margin-top:88px}
+  .faq-item summary{display:flex;align-items:center;gap:9px;padding:14px 2px;list-style:none;cursor:pointer;font-size:13.5px;font-weight:700;letter-spacing:-.012em;color:var(--ink);transition:color .14s}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::before{content:"Q";flex:0 0 auto;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:#4b45c9;font-size:11px;font-weight:900}
+  .faq-item summary::after{content:"+";margin-left:auto;color:var(--muted);font-size:16px;font-weight:700;line-height:1;transition:transform .16s}
+  .faq-item[open] summary::after{transform:rotate(45deg)}
+  .faq-item summary:hover{color:#4b45c9}
+  .faq-body{padding:0 2px 15px 31px;font-size:12.5px;line-height:1.78;color:var(--ink-2);overflow-wrap:anywhere}
+  .faq-body p{margin:0}
+  .faq-body b{color:var(--ink);font-weight:700}
+  .inline-link{border:0;background:none;padding:0;font:inherit;font-size:inherit;font-weight:700;color:#5b57f0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .content-cta{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.7;color:var(--muted)}
+  .content-cta a{color:#4b45c9;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .disclaimer{margin:16px 0 0;padding:11px 13px;border:1px solid #ffe1b8;background:#fff8ec;border-radius:11px;font-size:11.5px;line-height:1.65;color:#7a4b00}
+  .disclaimer b{color:#8a5300;font-weight:800}
+  .disclaimer.strong{border-color:#f6c7c1;background:#fdf1f0;color:#8c2a22}
+  .disclaimer.strong b{color:#a3241b}
+
+  /* ---------- footer ---------- */
+  .foot{max-width:1240px;margin:0 auto;padding:24px 22px 34px}
+  .foot-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 22px;padding-top:20px;border-top:1px solid var(--line)}
+  .foot-brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .foot-brand .brand-mark{width:30px;height:30px;border-radius:9px;font-size:14px;box-shadow:none}
+  .foot-name{margin:0;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+  .foot-desc{margin:1px 0 0;font-size:11px;line-height:1.45;color:var(--muted)}
+  .foot-nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+  .foot-link{border:0;background:none;padding:2px 0;font:inherit;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:color .14s,text-decoration-color .14s;white-space:nowrap}
+  .foot-link:hover{color:#4b45c9;text-decoration-color:currentColor}
+  .foot-copy{flex-basis:100%;margin:0;font-size:11px;line-height:1.6;color:#9aa0b0}
+
+  /* ---------- modal ---------- */
+  .modal{width:min(640px,calc(100vw - 32px));max-width:min(640px,calc(100vw - 32px));max-height:min(84vh,780px);margin:auto;padding:0;border:0;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(15,18,40,.34);overflow:hidden;font-family:inherit}
+  .modal::backdrop{background:rgba(18,20,32,.46)}
+  .modal-inner{display:flex;flex-direction:column;max-height:min(84vh,780px)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;padding:17px 22px 14px;border-bottom:1px solid var(--line)}
+  .modal-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .modal-close{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer}
+  .modal-close:hover{background:#f5f6fa;color:var(--ink)}
+  .modal-body{padding:18px 22px 24px;overflow-y:auto;font-size:12.8px;line-height:1.8;color:var(--ink-2);overscroll-behavior:contain;overflow-wrap:anywhere}
+  .modal-body h3{margin:18px 0 6px;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.012em}
+  .modal-body h3:first-child{margin-top:0}
+  .modal-body p{margin:0 0 9px}
+  .modal-body ul{margin:0 0 10px;padding-left:18px}
+  .modal-body li{margin:0 0 4px}
+  .modal-body b{color:var(--ink);font-weight:700}
+  .modal-body code{font-family:inherit;font-size:.94em;font-weight:600;color:#4b45c9;background:#f1f0ff;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+  .modal-body a{color:#4b45c9;font-weight:600}
+  .modal-note{margin:16px 0 0 !important;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfbfe;font-size:11.5px;color:var(--muted)}
+
+  /* ---------- toast / sticky ---------- */
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);max-width:min(560px,calc(100vw - 32px));background:#20222c;color:#fff;font-size:12.5px;font-weight:600;line-height:1.5;padding:11px 16px;border-radius:12px;box-shadow:0 14px 34px rgba(10,12,30,.34);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;text-align:center}
+  .toast.is-on{opacity:1;transform:translate(-50%,0)}
+  .sticky-bar{display:none;position:fixed;left:0;right:0;bottom:0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);align-items:center;gap:11px;z-index:50}
+  .sb-info{display:flex;flex-direction:column;line-height:1.25;min-width:0;flex:1 1 auto}
+  .sb-info b{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sb-info span{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sticky-bar .btn{flex:0 0 auto;padding:12px 16px;font-size:13.5px}
+
+  @media (max-width:1080px){
+    .layout{grid-template-columns:1fr;padding:14px 16px 30px;gap:14px}
+    .panel{position:static}
+    .hero{padding:20px 16px 2px}
+    .content,.ad-wrap,.foot{padding-left:16px;padding-right:16px}
+    .content-card{padding:20px 18px 22px}
+    .facts{grid-template-columns:1fr 1fr}
+    .brand-text i{display:none}
+    body.has-work{padding-bottom:76px}
+    .sticky-bar.is-ready{display:flex}
+    .toast{bottom:84px}
+  }
+  @media (max-width:640px){
+    .hero h1{font-size:22px}
+    .hero-sub{font-size:12.5px}
+    .privacy-badge{flex:1 1 100%;border-radius:14px;font-size:11px;padding:8px 12px}
+    .sibling-link{font-size:11px;padding:6px 11px}
+    .sib-strip{display:flex;flex:1 1 100%;flex-wrap:nowrap;gap:7px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .sib-strip::-webkit-scrollbar{display:none}
+    .sib-strip .sibling-link{flex:0 0 auto}
+    .topbar-inner{padding:9px 14px}
+    .free-pill{display:none}
+    .tabs button{font-size:11.5px;padding:9px 5px;gap:4px}
+    .tabs button span.t-ico{font-size:13px}
+    .stage-title .chip{display:none}
+    .preview-stage{min-height:200px}
+    .pv-canvas{max-height:230px}
+    .modal{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100vh - 108px);margin:auto auto 84px;border-radius:16px}
+    .modal-inner{max-height:calc(100vh - 108px)}
+    .modal-head{padding:14px 16px 12px}
+    .modal-body{padding:15px 16px 20px}
+  }
+  @media (max-width:360px){
+    .hero h1{font-size:20px}
+    .tabs button{font-size:10.5px}
+    .tabs button span.t-ico{display:none}
+    .inks{grid-template-columns:1fr 1fr}
+    .pv-canvas{max-height:190px}
+  }
+  /* ================= PDF 도장 · 서명 찍기 전용 ================= */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media (min-width:1081px){ .stage{position:sticky;top:72px} }
+
+  /* 빈 상태 */
+  .stage-empty{display:grid;place-items:center;text-align:center;gap:6px;padding:46px 18px;border:1.5px dashed #cfd3e2;border-radius:16px;background:#fbfbfe;cursor:pointer;transition:border-color .15s,background .15s}
+  .stage-empty:hover{border-color:#b9b4ff;background:#f9f8ff}
+  .stage-empty.is-over{border-color:#8b86ff;background:#f3f0ff}
+  .stage-empty .se-ico{font-size:34px;line-height:1}
+  .stage-empty b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+  .stage-empty p{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.65;max-width:340px}
+  .stage-empty .se-btn{margin-top:8px}
+
+  /* 뷰어 */
+  .viewer{display:flex;flex-direction:column;min-width:0}
+  .viewer-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+  .pg-nav{display:flex;align-items:center;gap:3px;background:#f2f3f9;border-radius:10px;padding:3px}
+  .pg-btn{border:0;background:#fff;border-radius:7px;width:26px;height:26px;font:inherit;font-size:11px;color:var(--ink-2);cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 2px rgba(20,24,60,.1)}
+  .pg-btn:hover:not(:disabled){color:#4b45c9}
+  .pg-btn:disabled{opacity:.4;cursor:default}
+  .pg-now{display:flex;align-items:baseline;gap:2px;padding:0 4px;font-size:12px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pg-now input{width:34px;text-align:center;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 1px;font:inherit;font-size:12px;font-weight:800;color:inherit;font-variant-numeric:tabular-nums}
+  .pg-now input:focus{outline:none;border-color:#8b86ff;box-shadow:0 0 0 2px rgba(91,87,240,.16)}
+  .pg-now span{font-size:11px;font-weight:700;color:var(--muted)}
+  .viewer-meta{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+
+  .page-area{position:relative;display:flex;justify-content:center;align-items:flex-start;background:#eef0f6;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:340px;overflow:hidden}
+  .page-wrap{position:relative;background:#fff;border-radius:2px;box-shadow:0 8px 22px rgba(20,24,60,.14);touch-action:none;flex:0 0 auto}
+  .page-wrap canvas{display:block;width:100%;height:100%;border-radius:2px}
+  .stamp-layer{position:absolute;inset:0;pointer-events:none}
+
+  /* 도장 노드 */
+  .sn{position:absolute;pointer-events:auto;touch-action:none;cursor:grab;transform-origin:center center;will-change:left,top,width}
+  .sn:active{cursor:grabbing}
+  .sn img{display:block;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 1px 1px rgba(20,24,60,.10))}
+  .sn-frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(calc(100% + 14px),44px);height:max(calc(100% + 14px),44px);border:1.5px dashed rgba(91,87,240,.45);border-radius:6px;display:none;pointer-events:auto}
+  .sn.is-active .sn-frame{display:block;border-style:solid;border-color:#5b57f0;box-shadow:0 0 0 1px rgba(255,255,255,.95) inset,0 0 0 3px rgba(91,87,240,.12)}
+  .sn-handle{position:absolute;right:-11px;bottom:-11px;width:22px;height:22px;border-radius:50%;background:#fff;border:2.5px solid #5b57f0;display:none;cursor:nwse-resize;box-shadow:0 2px 6px rgba(20,24,60,.28);touch-action:none}
+  .sn.is-active .sn-handle{display:block}
+  .sn-handle::before{content:"";position:absolute;inset:-13px;border-radius:50%}
+
+  .page-loading{position:absolute;inset:0;display:none;place-items:center;background:rgba(238,240,246,.9);border-radius:14px;z-index:3;text-align:center;font-size:12px;font-weight:700;color:#6b7183}
+  .page-loading.is-on{display:grid}
+  .spin{width:22px;height:22px;border-radius:50%;border:2.5px solid #d9dce8;border-top-color:#5b57f0;animation:zp-spin .8s linear infinite;margin:0 auto 8px}
+  @keyframes zp-spin{to{transform:rotate(360deg)}}
+  .viewer-hint{margin:8px 0 0;font-size:11px;line-height:1.6;color:var(--muted);text-align:center}
+  .viewer-hint b{color:var(--ink-2)}
+
+  /* 드롭존 */
+  .dropzone.slim{padding:13px 12px}
+  .dz-ico{font-size:22px;line-height:1;display:block}
+  .dz-btn{display:inline-flex;align-items:center;gap:5px;margin-top:8px;border:1px solid #d9dce8;background:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-size:11.5px;font-weight:800;color:var(--ink);cursor:pointer}
+  .dz-btn:hover{background:#f7f8fc;border-color:#c9cddd}
+
+  /* 파일 정보 */
+  .file-row{display:flex;align-items:center;gap:9px;background:#f7f8fc;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:9px;min-width:0}
+  .fi-ico{width:30px;height:30px;border-radius:8px;background:#eeecff;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .fi-body{min-width:0;flex:1 1 auto}
+  .fi-name{display:block;font-size:11.8px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fi-meta{display:block;font-size:10.3px;font-weight:600;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* 도장 목록 */
+  .stamp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:7px;margin-top:9px}
+  .stamp-item{position:relative;border:1px solid var(--line);border-radius:11px;background:#fff;padding:5px 5px 4px;cursor:pointer;text-align:center;transition:border-color .14s,box-shadow .14s}
+  .stamp-item:hover{border-color:#cdc8ff}
+  .stamp-item.is-active{border-color:#a9a2ff;box-shadow:0 0 0 2px rgba(91,87,240,.14)}
+  .stamp-item .si-img{width:100%;height:50px;border-radius:6px;display:grid;place-items:center;overflow:hidden;background-color:#fff;background-image:linear-gradient(45deg,#eceef5 25%,transparent 25%),linear-gradient(-45deg,#eceef5 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#eceef5 75%),linear-gradient(-45deg,transparent 75%,#eceef5 75%);background-size:14px 14px;background-position:0 0,0 7px,7px -7px,-7px 0}
+  .stamp-item img{max-width:100%;max-height:50px;object-fit:contain;display:block}
+  .stamp-item b{display:block;font-size:10px;font-weight:700;color:var(--ink-2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .si-x{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#8a90a3;font:inherit;font-size:10px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 3px rgba(20,24,60,.12)}
+  .si-x:hover{color:#c02626;border-color:#f3c9c6}
+  .stamp-empty{margin:9px 0 0;font-size:11px;color:var(--muted);line-height:1.6}
+
+  /* 배경 제거 */
+  .bgbox{margin-top:10px;padding:9px 10px 10px;border:1px solid var(--line);border-radius:11px;background:#fff}
+  .bgbox .range-row{margin-top:8px}
+  .bgbox .range-row b{font-size:11px}
+
+  /* 크기 프리셋 */
+  .presets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+  .preset{border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 5px 7px;font:inherit;font-size:10.5px;font-weight:700;color:#6b7183;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.3;transition:border-color .14s,background .14s,box-shadow .14s}
+  .preset b{font-size:12.5px;font-weight:800;color:#4b45c9;font-variant-numeric:tabular-nums}
+  .preset:hover:not(:disabled){border-color:#cdc8ff;background:#fbfaff}
+  .preset.is-on{border-color:#a9a2ff;background:#f5f3ff;box-shadow:0 0 0 2px rgba(91,87,240,.12)}
+  .preset:disabled{opacity:.5;cursor:default}
+
+  /* 숫자 입력 (%, cm) */
+  .numrow{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+  .unit{min-width:0}
+  .unit > span{display:block;font-size:10.3px;font-weight:700;color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .unit-in{display:flex;align-items:center;border:1px solid var(--line);background:#fff;border-radius:10px;overflow:hidden}
+  .unit-in input{flex:1 1 auto;width:100%;min-width:0;border:0;background:none;font:inherit;font-size:13px;font-weight:800;color:var(--ink);padding:8px 4px 8px 10px;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+  .unit-in input::-webkit-outer-spin-button,.unit-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .unit-in input:focus{outline:none}
+  .unit-in:focus-within{border-color:#8b86ff;box-shadow:0 0 0 3px rgba(91,87,240,.14)}
+  .unit-in i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);padding-right:9px;flex:0 0 auto}
+  .size-note{font-size:10.8px;line-height:1.55;color:var(--muted);margin:7px 0 0}
+  .size-note b{color:var(--ink-2);font-weight:700}
+
+  /* 배치 목록 */
+  .plist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;max-height:196px;overflow-y:auto}
+  .pl-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:5px 7px;background:#fff;cursor:pointer;min-width:0;text-align:left;font:inherit;width:100%}
+  .pl-item:hover{border-color:#cdc8ff;background:#fbfaff}
+  .pl-item.is-active{border-color:#a9a2ff;background:#f8f6ff}
+  .pl-item img{width:22px;height:22px;object-fit:contain;flex:0 0 auto;background:#f7f8fc;border-radius:5px}
+  .pl-t{flex:1 1 auto;min-width:0}
+  .pl-t b{display:block;font-size:11.4px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pl-t span{font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .pl-x{border:0;background:none;color:#a3a8b8;font:inherit;font-size:12px;cursor:pointer;padding:5px;border-radius:6px;flex:0 0 auto;line-height:1}
+  .pl-x:hover{background:#fdf1f0;color:#c02626}
+  .pl-empty{margin:9px 0 0;font-size:11px;color:var(--muted);text-align:center;padding:10px 0;line-height:1.6}
+
+  /* 진행 마스크 */
+  .busy-mask{position:fixed;inset:0;background:rgba(20,24,60,.3);display:none;place-items:center;z-index:90;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .busy-mask.is-on{display:grid}
+  .busy-card{background:#fff;border-radius:16px;padding:20px 26px;box-shadow:0 20px 50px rgba(15,18,40,.32);text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-2);min-width:180px}
+
+  .inbox.is-off{opacity:.55}
+  .inbox.is-off .dropzone{cursor:default}
+
+  @media (max-width:1080px){
+    .stage{position:static}
+    .page-area{min-height:300px}
+  }
+  @media (max-width:640px){
+    .page-area{padding:8px;min-height:250px}
+    .viewer-meta{margin-left:0;font-size:10px}
+    .viewer-bar{gap:5px}
+    .presets{gap:5px}
+    .preset{padding:7px 4px 6px}
+    .stamp-grid{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
+    .plist{max-height:170px}
+    .numrow{gap:6px}
+  }
+  @media (max-width:360px){
+    .viewer-meta{display:none}
+    .unit-in input{font-size:12px;padding-left:8px}
+  }
+
+  /* 배치 목록 행 */
+  .pl-row{display:flex;align-items:center;gap:4px;min-width:0}
+  .pl-row .pl-item{flex:1 1 auto;min-width:0}
+</style>
+</head>
+
+<body id="top">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://mydaesu-lab.github.io/pdf-stamp/">
+      <span class="brand-mark" aria-hidden="true">🖋️</span>
+      <span class="brand-text">
+        <b>PDF 도장 · 서명 찍기</b>
+        <i>제로포켓 · 계약서 도장 · 서버 전송 없음</i>
+      </span>
+    </a>
+    <span class="free-pill">무료 · 회원가입 없음</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="badge-strip">
+      <span class="privacy-badge"><span aria-hidden="true">🔒</span><span class="pb-text"><b>PDF와 도장 이미지는 서버로 전송되지 않아요</b> · 100% 브라우저 처리</span></span>
+      <div class="sib-strip">
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/" title="제로포켓 무료 웹툴 전체 보기">🏠 전체 툴</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/thumb-maker/">🎨 썸네일 10초</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/safe-photo/">🔒 안심 사진</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/photo-merge/">🧩 사진 합치기</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/tax-calc/">🧮 연말정산</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/pdf-tools/">📄 PDF 합치기</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/qr-maker/">📲 QR 생성기</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/loan-calc/">🏠 대출·전월세</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/margin-calc/">💰 마진 계산기</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/id-photo/">🪪 증명사진</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/salary-calc/">🧾 연봉 실수령액</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/text-counter/">✍️ 글자수 세기</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/retire-calc/">📅 퇴직금 계산</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/stamp-sign/">🔴 투명 도장 만들기</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/image-convert/">🔄 이미지 변환</a>
+        <a class="sibling-link" href="https://mydaesu-lab.github.io/dday-calc/">🗓️ D-day·근무일</a>
+      </div>
+    </div>
+    <h1>계약서 PDF에 도장을 — <span>자리도 크기(cm)도 정확하게</span></h1>
+    <p class="hero-sub">계약서 PDF를 올리고 도장 이미지를 <b>끌어다 놓으면</b> 그 자리에 찍힙니다. 마지막 장 서명란은 <b>버튼 한 번</b>, 모든 장 간인도 <b>한 번</b>에. 크기는 <b>1.5cm</b>처럼 실제 인쇄 크기로 맞출 수 있고, 종이에 찍은 도장 사진(JPG)은 <b>흰 배경을 지워</b> 씁니다. 원본 PDF는 그대로 두고 새 파일로 저장하며, 계약서는 <b>서버로 한 번도 나가지 않아요.</b></p>
+  </section>
+
+  <section class="layout" id="app">
+    <!-- ============ 미리보기 ============ -->
+    <div class="stage">
+      <div class="stage-card">
+        <div class="stage-head">
+          <div class="stage-title">
+            <span>미리보기</span>
+            <span class="chip grey" id="pageChip">PDF를 올려 주세요</span>
+          </div>
+          <div class="stage-actions">
+            <button class="mini-btn" type="button" id="resetBtn">처음부터</button>
+            <button class="mini-btn primary" type="button" id="saveTop" disabled>PDF 저장</button>
+          </div>
+        </div>
+
+        <!-- 빈 상태 -->
+        <div class="stage-empty" id="stageEmpty" role="button" tabindex="0" aria-label="PDF 파일 선택">
+          <span class="se-ico" aria-hidden="true">📄</span>
+          <b>계약서 PDF를 여기에 끌어다 놓으세요</b>
+          <p>또는 아래 버튼으로 파일을 고르면 됩니다. 최대 30MB · 100쪽 안팎까지 편하게 씁니다.</p>
+          <button class="btn btn-soft se-btn" type="button" id="stageEmptyBtn">📎 PDF 파일 선택</button>
+        </div>
+
+        <!-- 페이지 뷰어 -->
+        <div class="viewer is-hidden" id="viewer">
+          <div class="viewer-bar">
+            <div class="pg-nav">
+              <button class="pg-btn" type="button" id="prevPage" aria-label="이전 페이지" disabled>◀</button>
+              <div class="pg-now">
+                <input id="pageNum" type="number" min="1" max="1" value="1" inputmode="numeric" aria-label="페이지 번호">
+                <span id="pageTotal">/ 1</span>
+              </div>
+              <button class="pg-btn" type="button" id="nextPage" aria-label="다음 페이지" disabled>▶</button>
+            </div>
+            <span class="viewer-meta" id="viewerMeta">—</span>
+          </div>
+          <div class="page-area" id="pageArea">
+            <div class="page-wrap" id="pageWrap">
+              <canvas id="pageCanvas" aria-label="PDF 페이지 미리보기"></canvas>
+              <div class="stamp-layer" id="stampLayer"></div>
+            </div>
+            <div class="page-loading" id="pageLoading"><div><div class="spin" aria-hidden="true"></div>페이지를 그리고 있어요…</div></div>
+          </div>
+          <p class="viewer-hint">도장을 <b>끌어서</b> 자리를 옮기고, <b>모서리 손잡이</b>(또는 두 손가락)로 크기를 바꾸세요. 화면에서 작아 보여도 저장은 지정한 cm 그대로 됩니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 설정 패널 ============ -->
+    <aside class="panel" aria-label="도장 설정">
+      <!-- 1. PDF -->
+      <div class="inbox">
+        <p class="inbox-head"><span class="dot" aria-hidden="true"></span>PDF 올리기<small>최대 30MB</small></p>
+        <div class="dropzone slim" id="pdfDz">
+          <span class="dz-ico" aria-hidden="true">📄</span>
+          <p class="dz-text" id="pdfDzText">PDF를 끌어다 놓거나<br>파일을 골라 주세요</p>
+          <button class="dz-btn" type="button" id="pdfPick">📎 PDF 선택</button>
+          <input class="sr-only" type="file" id="pdfInput" accept="application/pdf,.pdf">
+        </div>
+        <div class="file-row is-hidden" id="pdfInfo">
+          <span class="fi-ico" aria-hidden="true">📑</span>
+          <div class="fi-body">
+            <span class="fi-name" id="pdfInfoName">—</span>
+            <span class="fi-meta" id="pdfInfoMeta">—</span>
+          </div>
+          <button class="mini-btn" type="button" id="pdfChange">바꾸기</button>
+        </div>
+        <p class="row-note">여러 개를 고르면 <b>첫 번째 PDF</b>만 씁니다. 합치기는 <a href="https://mydaesu-lab.github.io/pdf-tools/" style="color:#4b45c9;font-weight:700">안심 PDF 도구</a>에서 하세요.</p>
+      </div>
+
+      <!-- 2. 도장 이미지 -->
+      <div class="inbox">
+        <p class="inbox-head"><span class="dot" aria-hidden="true"></span>도장 · 서명 이미지<small>PNG · JPG</small></p>
+        <div class="dropzone slim" id="stampDz">
+          <span class="dz-ico" aria-hidden="true">🔴</span>
+          <p class="dz-text">도장 또는 서명 이미지를 올려 주세요<br><b>투명 PNG</b>가 가장 깔끔해요</p>
+          <button class="dz-btn" type="button" id="stampPick">🖼️ 이미지 선택</button>
+          <input class="sr-only" type="file" id="stampInput" accept="image/png,image/jpeg,image/webp">
+        </div>
+        <div class="stamp-grid is-hidden" id="stampGrid"></div>
+        <p class="stamp-empty" id="stampEmpty">도장 이미지가 없다면 <a href="https://mydaesu-lab.github.io/stamp-sign/" style="color:#4b45c9;font-weight:700">투명 도장 만들기</a>에서 이름만 넣어 3초 만에 만들 수 있어요.</p>
+
+        <div class="bgbox is-hidden" id="bgBox">
+          <label class="switch sw-row" for="bgToggle">
+            <span class="sw-text" style="font-size:12px;font-weight:700;color:var(--ink-2)">배경 흰색 제거<small>종이 도장 사진(JPG)을 투명하게</small></span>
+            <input type="checkbox" id="bgToggle">
+            <span class="track" aria-hidden="true"></span>
+          </label>
+          <div id="bgRangeBox">
+            <div class="range-row"><label class="field-label" for="bgRange" style="margin:0;font-size:11.5px">지우는 기준</label><b id="bgRangeVal">236</b></div>
+            <input class="range" id="bgRange" type="range" min="180" max="252" step="1" value="236" aria-label="흰 배경 제거 임계값">
+            <div class="range-ends"><span>그림자까지 지움</span><span>옅은 잉크 보존</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 크기 · 위치 -->
+      <div class="inbox g is-off" id="sizeBox">
+        <p class="inbox-head"><span class="dot" aria-hidden="true"></span>크기 · 위치<small id="sizeUnitNote">가로 폭 기준</small></p>
+        <div class="presets" id="presets">
+          <button class="preset" type="button" data-cm="1.0" disabled>개인 도장<b>1.0cm</b></button>
+          <button class="preset" type="button" data-cm="1.5" disabled>개인 도장<b>1.5cm</b></button>
+          <button class="preset" type="button" data-cm="1.8" disabled>법인 인감<b>1.8cm</b></button>
+          <button class="preset" type="button" data-cm="2.0" disabled>법인 인감<b>2.0cm</b></button>
+        </div>
+        <div class="field" style="margin-top:11px">
+          <div class="range-row"><label class="field-label" for="sizeRange" style="margin:0">도장 크기</label><b id="sizeCm">—</b></div>
+          <input class="range" id="sizeRange" type="range" min="0.5" max="10" step="0.05" value="2" disabled aria-label="도장 크기 cm">
+          <div class="range-ends"><span>0.5cm · 최소</span><span id="sizeMax">10cm</span></div>
+        </div>
+        <div class="numrow">
+          <label class="unit"><span>페이지 폭 대비</span><span class="unit-in"><input id="sizePct" type="number" step="0.1" min="0.5" max="100" inputmode="decimal" value="" disabled><i>%</i></span></label>
+          <label class="unit"><span>실제 인쇄 크기(가로)</span><span class="unit-in"><input id="sizeCmIn" type="number" step="0.01" min="0.5" max="40" inputmode="decimal" value="" disabled><i>cm</i></span></label>
+        </div>
+        <p class="size-note" id="sizeNote">세로 <b id="sizeH">—</b> · 프리셋은 가로 폭 기준이라 정사각형 도장은 지름과 같습니다.</p>
+
+        <div class="field">
+          <div class="range-row"><label class="field-label" for="rotRange" style="margin:0">회전</label><b id="rotVal">0°</b></div>
+          <input class="range" id="rotRange" type="range" min="0" max="359" step="1" value="0" disabled aria-label="도장 회전 각도">
+          <div class="range-ticks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span></div>
+        </div>
+        <div class="field">
+          <div class="range-row"><label class="field-label" for="opRange" style="margin:0">진하기</label><b id="opVal">100%</b></div>
+          <input class="range" id="opRange" type="range" min="20" max="100" step="1" value="100" disabled aria-label="도장 투명도">
+          <div class="range-ends"><span>연하게 20%</span><span>진하게 100%</span></div>
+        </div>
+      </div>
+
+      <!-- 4. 빠른 배치 -->
+      <div class="inbox">
+        <p class="inbox-head"><span class="dot" aria-hidden="true"></span>빠른 배치<small>계약서 핵심</small></p>
+        <div class="presets" style="grid-template-columns:1fr">
+          <button class="preset" type="button" id="pLastPage" disabled>📌 마지막 장 오른쪽 아래<b>서명란에 한 번에</b></button>
+          <button class="preset" type="button" id="pAllPages" disabled>📚 모든 페이지 같은 위치<b>간인 · 전체 쪽 동일</b></button>
+          <button class="preset" type="button" id="pThisPage" disabled>1️⃣ 이 페이지만 남기기<b>다른 쪽 배치 지우기</b></button>
+        </div>
+        <p class="row-note">간인(間印)은 계약서 모든 장에 같은 자리로 찍는 도장입니다. <b>모든 페이지</b>를 누르면 지금 위치·크기·회전 그대로 전 쪽에 복사됩니다.</p>
+      </div>
+
+      <!-- 5. 배치 목록 -->
+      <div class="inbox">
+        <p class="inbox-head"><span class="dot" aria-hidden="true"></span>찍은 도장<small id="placeCount">0곳</small></p>
+        <ul class="plist is-hidden" id="placeList"></ul>
+        <p class="pl-empty" id="placeEmpty">아직 찍은 도장이 없어요.<br>PDF와 도장 이미지를 올리면 이곳에 배치가 쌓입니다.</p>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="saveBtn" type="button" disabled>도장 찍은 PDF 저장</button>
+      <p class="hint tiny center" id="saveHint">파일명: 원본이름_도장.pdf · 원본 PDF는 그대로 남습니다</p>
+    </aside>
+  </section>
+
+  <!-- ============ 광고 영역 (도구 아래 1곳) ============ -->
+  <div class="ad-wrap">
+    <div class="ad-card" id="adCard">
+      <div class="ad-head">
+        <span class="ad-badge">AD</span>
+        <span class="ad-label">광고 영역</span>
+        <button class="link-btn" id="adToggle" type="button">숨기기</button>
+      </div>
+      <div class="ad-slot" id="adSlot">
+        <b>광고가 표시되는 자리입니다</b>
+        <span>광고는 문서 처리와 무관하며, 넣은 계약서가 광고로 전달되지 않습니다</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 안내 콘텐츠 ============ -->
+  <div class="content">
+    <article class="content-card">
+      <h2 class="content-title"><span aria-hidden="true">🔒</span> 계약서 도장, 왜 브라우저에서 찍어야 할까</h2>
+      <p class="lead">PDF에 도장을 찍으려고 검색하면 대부분 <b>파일을 자기 서버로 올린 뒤</b> 도장을 얹어 돌려주는 사이트가 나옵니다. 편하지만 그 순간 계약서·사업자등록증·정산서가 내 컴퓨터를 떠나 남의 서버에 쌓입니다. 이 도구는 반대로 동작합니다. PDF를 읽고 도장을 얹는 라이브러리(<code>pdf-lib</code>)를 이 사이트가 직접 제공해 <b>내 브라우저 안에서 실행</b>하고, 파일을 서버로 보내는 요청 자체가 없습니다. 서버에 파일을 받는 기능이 없으니 유출될 것도 남지 않습니다.</p>
+      <ul class="facts">
+        <li><b>0회</b><span>PDF 서버<br>전송</span></li>
+        <li><b>30MB</b><span>PDF 최대<br>크기</span></li>
+        <li><b>0.5cm~</b><span>도장 최소<br>인쇄 크기</span></li>
+        <li><b>원본 유지</b><span>새 파일로<br>저장</span></li>
+      </ul>
+      <p class="lead" style="margin-top:14px">화면 미리보기는 PDF 페이지를 실제로 그려서 보여 줍니다. 드래그한 자리와 크기는 페이지 기준 비율로 저장했다가 PDF 좌표로 되돌리기 때문에, 미리보기에서 본 위치·크기와 저장된 PDF의 도장이 어긋나지 않습니다.</p>
+    </article>
+
+    <article class="content-card">
+      <h2 class="content-title"><span aria-hidden="true">🧭</span> 실무에서 바로 쓰는 3가지</h2>
+      <ol class="tips">
+        <li class="tip">
+          <span class="tip-num">01</span>
+          <h3>크기는 ‘몇 cm’로 맞추세요 — A4 폭은 21.0cm</h3>
+          <p>개인 도장은 보통 <b>지름 1.0~1.5cm</b>, 법인 인감은 <b>1.8~2.0cm</b>입니다. 프리셋 버튼을 누르면 그 실치수로 맞춰지고, 이후 슬라이더·숫자 입력·모서리 손잡이로 자유롭게 바꿀 수 있습니다. 크기 패널의 <b>%</b>는 페이지 폭 대비 비율이고, <b>cm</b>는 페이지 실제 크기에서 역산한 인쇄 크기입니다. A4(21.0cm)에서 1.5cm는 약 7.1%입니다. 화면에서 도장이 작아 보여도 저장 결과는 지정한 cm 그대로 인쇄됩니다.</p>
+        </li>
+        <li class="tip">
+          <span class="tip-num">02</span>
+          <h3>마지막 장 서명란, 그리고 모든 장 간인</h3>
+          <p>계약서는 보통 마지막 장에 서명·날인란, 모든 장에 간인(間印)을 찍습니다. 도장을 한 번 놓은 뒤 <b>마지막 장 오른쪽 아래</b>를 누르면 마지막 쪽 서명 여백으로 이동하고, <b>모든 페이지 같은 위치</b>를 누르면 지금 위치·크기·회전 그대로 전 쪽에 복사됩니다. 법인 인감과 대표자 서명처럼 두 개가 필요하면 이미지를 두 번 올려 각각 배치하세요.</p>
+        </li>
+        <li class="tip">
+          <span class="tip-num">03</span>
+          <h3>종이 도장 사진은 ‘배경 흰색 제거’로</h3>
+          <p>종이에 찍은 도장을 휴대폰으로 찍었다면 JPG 그대로 올리고 <b>배경 흰색 제거</b>를 켜세요. 흰 종이가 투명해져 문서 위에 자연스럽게 얹힙니다. 회색 얼룩·그림자가 남으면 <b>지우는 기준</b>을 왼쪽으로, 도장 색까지 옅어지면 오른쪽으로 조금씩 옮기며 확인하세요. 스캔이 비스듬하면 회전 슬라이더로 살짝 돌려 맞출 수 있습니다.</p>
+        </li>
+      </ol>
+      <p class="disclaimer"><b>꼭 확인하세요</b> — 도장 이미지를 얹었다고 모든 계약이 자동으로 유효해지는 것은 아닙니다. 전자서명법 제3조는 전자적 형태라는 이유만으로 서명 효력을 부인하지 않는다고 정하고 있지만, 본인 확인과 의사 표시, 문서의 무결성, 개별 법령이 요구하는 방식(인감 신고·전자서명 인증·등기·유언 등)은 따로 확인해야 합니다. 큰 권리가 걸린 계약은 전문가 상담을 권합니다.</p>
+      <p class="disclaimer strong"><b>타인 명의 도장 금지</b> — 다른 사람·다른 회사의 도장을 허락 없이 찍으면 사문서위조(형법 제231조) 등으로 처벌받을 수 있습니다. 본인 또는 적법한 위임을 받은 문서에만 사용하세요.</p>
+    </article>
+
+    <article class="content-card" id="faq">
+      <h2 class="content-title"><span aria-hidden="true">❓</span> 자주 묻는 질문 (FAQ)</h2>
+      <p class="lead">PDF에 도장을 찍으면서 가장 많이 헷갈리는 것들만 모았습니다.</p>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>도장을 찍은 계약서 PDF가 서버로 전송되나요?</summary>
+          <div class="faq-body"><p>아니요. PDF를 읽고 도장을 얹는 작업은 이 사이트가 직접 제공하는 라이브러리(<code>pdf-lib</code>)로 <b>이용자의 브라우저 안에서만</b> 처리됩니다. 서버로 파일을 보내는 요청 자체가 없고, 파일을 받아 두는 공간도 없습니다. 탭을 닫거나 새로 고치면 올린 PDF와 도장 이미지는 메모리에서 사라지고, 결과 PDF만 내 기기에 저장됩니다. 방문 통계(GA4)에는 ‘도장 저장’ 같은 동작 이름만 남습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>계약서 원본 파일이 바뀌나요?</summary>
+          <div class="faq-body"><p>아니요. 원본은 <b>읽기만</b> 하고, 도장을 얹은 결과는 <code>원본이름_도장.pdf</code>라는 새 파일로 내려받습니다. 원본 PDF는 내 컴퓨터에 그대로 남습니다. 결과 파일은 페이지 수와 순서가 원본과 같고, 도장을 얹은 페이지만 이미지가 추가됩니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>어떤 도장 파일을 올려야 하나요?</summary>
+          <div class="faq-body"><p>배경이 투명한 <b>PNG</b>가 가장 깔끔합니다. 종이에 찍은 도장을 휴대폰으로 찍은 <b>JPG 사진</b>이라면 ‘배경 흰색 제거’를 켜면 흰 종이가 투명해지고, 임계값 슬라이더로 얼룩과 그림자 정도를 맞출 수 있습니다. 전자서명(사인) 이미지도 같은 방법으로 얹습니다. 도장 이미지가 없다면 <a href="https://mydaesu-lab.github.io/stamp-sign/" style="color:#4b45c9;font-weight:700">투명 도장·전자서명 만들기</a>에서 이름만 넣어 PNG로 만든 뒤 올리세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>법인 인감이나 개인 인감도 찍을 수 있나요?</summary>
+          <div class="faq-body"><p>가능합니다. 법인 인감·개인 인감·막도장·전자서명 이미지 모두 같은 방식으로 얹습니다. 다만 <b>인감증명서 발급이나 금융·부동산 거래</b>처럼 본인 확인이 필요한 절차에서는 기관이 정한 방식(인감 신고, 전자서명 인증서, 공인전자문서 등)을 따로 따라야 합니다. 이 도구는 내가 가진 도장 이미지를 내 문서에 얹는 용도입니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>도장 크기를 실제 인쇄 크기(cm)로 맞출 수 있나요?</summary>
+          <div class="faq-body"><p>네. 크기 패널에 <b>페이지 폭 대비 %</b>와 <b>실제 인쇄 크기(cm)</b>가 함께 표시되고, 둘 다 직접 입력할 수 있습니다. <b>개인 도장 1.0cm·1.5cm</b>, <b>법인 인감 1.8cm·2.0cm</b> 프리셋을 누르면 그 실치수로 맞춰지고, 이후에도 슬라이더나 모서리 손잡이로 자유롭게 바꿀 수 있습니다. cm 값은 페이지의 실제 크기(A4면 폭 21.0cm)에서 역산하므로 화면 확대 배율과 상관없이 <b>저장된 PDF에서 같은 크기로 인쇄</b>됩니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>미리보기와 저장된 도장 위치가 어긋나 보여요.</summary>
+          <div class="faq-body"><p>위치와 크기는 페이지 기준 비율로 저장했다가 PDF 좌표로 되돌리므로, 같은 페이지에서는 미리보기와 결과가 일치합니다. 쪽마다 종이 크기가 다른 PDF(예: A4 + B5 혼합)에서는 <b>모든 페이지 같은 위치</b>로 복사해도 도장의 cm 크기는 쪽마다 그대로 유지되고, 페이지 폭 대비 %만 쪽마다 달라집니다. 인쇄 후 위치가 미묘하게 다르면 프린터의 ‘페이지에 맞추기’ 옵션을 끄고 실제 크기(100%)로 출력해 보세요.</p></div>
+        </details>
+      </div>
+      <p class="content-cta">PDF를 합치거나 페이지만 빼야 한다면 <a href="https://mydaesu-lab.github.io/pdf-tools/">안심 PDF 도구</a>, 도장 이미지가 없다면 <a href="https://mydaesu-lab.github.io/stamp-sign/">투명 도장·전자서명 만들기</a>를 함께 써 보세요.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="foot" aria-labelledby="footName">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true">🎒</span>
+      <div>
+        <p class="foot-name" id="footName">제로포켓 (ZeroPocket)</p>
+        <p class="foot-desc">가입·설치·서버 전송 없이 브라우저에서만 만드는 무료 웹툴</p>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="다른 무료 도구">
+      <a class="foot-link" href="https://mydaesu-lab.github.io/">🏠 전체 툴</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/pdf-tools/">📄 PDF 합치기</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/stamp-sign/">🔴 투명 도장 만들기</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/safe-photo/">🔒 안심 사진</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/image-convert/">🔄 이미지 변환</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/thumb-maker/">🎨 썸네일 10초</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/text-counter/">✍️ 글자수 세기</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/qr-maker/">📲 QR 생성기</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/tax-calc/">🧮 연말정산</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/loan-calc/">🏠 대출·전월세</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/margin-calc/">💰 마진 계산기</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/salary-calc/">🧾 연봉 실수령액</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/retire-calc/">📅 퇴직금 계산</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/id-photo/">🪪 증명사진</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/photo-merge/">🧩 사진 합치기</a>
+      <a class="foot-link" href="https://mydaesu-lab.github.io/dday-calc/">🗓️ D-day·근무일</a>
+      <button class="foot-link" type="button" data-modal="about">서비스 정보</button>
+      <button class="foot-link" type="button" data-modal="privacy">개인정보처리방침</button>
+    </nav>
+    <p class="foot-copy">© 2026 제로포켓 (ZeroPocket) · 계약서와 도장 이미지는 내 기기 밖으로 나가지 않아요 · 도장은 본인 문서에만 쓰세요</p>
+  </div>
+</footer>
+
+<!-- ============ 모바일 고정 바 ============ -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sb-info">
+    <b id="sbTitle">도장 찍은 PDF</b>
+    <span id="sbMeta">PDF를 올려 주세요</span>
+  </div>
+  <button class="btn btn-primary" id="sbSave" type="button" disabled>⬇️ 저장</button>
+</div>
+
+<!-- ============ 진행 표시 ============ -->
+<div class="busy-mask" id="busyMask" aria-hidden="true">
+  <div class="busy-card"><div class="spin" aria-hidden="true"></div><span id="busyText">처리하고 있어요…</span></div>
+</div>
+
+<!-- ============ 모달 ============ -->
+<dialog class="modal" id="modalAbout" aria-labelledby="aboutTitle">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <h2 id="aboutTitle">서비스 소개</h2>
+      <button class="modal-close" type="button" data-close="true" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p><b>PDF 도장 · 서명 찍기</b>는 이미 만들어진 계약서 PDF에 도장이나 서명 이미지를 얹어야 할 때, 프로그램 설치나 회원가입, 파일 업로드 없이 쓰려고 만든 무료 도구입니다.</p>
+
+      <h3>이렇게 씁니다</h3>
+      <ul>
+        <li><b>PDF 올리기</b> — 계약서 PDF를 끌어다 놓으면 첫 페이지가 그대로 그려집니다.</li>
+        <li><b>도장 이미지</b> — 투명 PNG를 권장하고, 종이에 찍은 JPG 사진은 ‘배경 흰색 제거’로 흰 종이를 투명하게 만듭니다. 인감·막도장·전자서명을 여러 개 등록해 페이지마다 다르게 찍을 수 있습니다.</li>
+        <li><b>배치</b> — 도장을 끌어 옮기고, 모서리 손잡이·슬라이더·숫자 입력으로 크기를 맞춥니다. 크기는 페이지 폭 대비 %와 실제 인쇄 cm로 함께 표시됩니다. 마지막 장 오른쪽 아래·모든 페이지 같은 위치 프리셋으로 서명란과 간인을 한 번에 처리합니다.</li>
+        <li><b>저장</b> — ‘도장 찍은 PDF 저장’을 누르면 <code>원본이름_도장.pdf</code>로 내려받습니다. 원본은 바뀌지 않습니다.</li>
+      </ul>
+
+      <h3>알아 두세요</h3>
+      <p>도장 이미지는 <b>참고용 문서 이미지</b>입니다. 인감증명서·금융·부동산 거래처럼 본인 확인이 필요한 절차에서는 기관이 정한 방식(인감 신고, 전자서명 인증서, 공인전자문서 등)을 따로 따라야 합니다.</p>
+      <p class="disclaimer strong"><b>타인 명의 도장·서명 금지</b> — 다른 사람이나 회사의 도장을 허락 없이 찍으면 사문서위조(형법 제231조) 등으로 처벌받을 수 있습니다. 본인 또는 적법한 위임을 받은 문서에만 사용하세요.</p>
+      <p>PDF와 도장 이미지는 <b>서버로 전송되지 않고</b> 브라우저 안에서만 처리됩니다. 페이지를 새로고침하면 작업 중인 내용은 사라집니다.</p>
+
+      <h3>운영</h3>
+      <p>이 도구는 무료로 제공되며, 운영 비용은 화면의 광고 영역으로 충당합니다. 광고는 <b>도구 아래</b>에만 표시되고, 원하지 않으면 ‘숨기기’로 접을 수 있습니다. 오류 제보나 개선 의견은 사이트 운영자에게 알려 주세요.</p>
+      <p class="modal-note">제로포켓 (ZeroPocket) · PDF 도장·서명 찍기 · 회원가입 없는 브라우저 기반 도구</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="modalPrivacy" aria-labelledby="privacyTitle">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <h2 id="privacyTitle">개인정보처리방침</h2>
+      <button class="modal-close" type="button" data-close="true" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>PDF 도장·서명 찍기(제로포켓, 이하 ‘사이트’)는 이용자의 개인정보를 소중히 다루며, 아래와 같이 처리 방침을 안내합니다.</p>
+
+      <h3>1. 수집하는 개인정보</h3>
+      <p>사이트는 회원가입이 없고, 이름·전화번호·이메일 등 개인을 식별할 수 있는 정보를 수집하지 않습니다. 올린 PDF와 도장·서명 이미지 역시 사이트가 수집하거나 보관하지 않습니다.</p>
+
+      <h3>2. 올린 파일은 서버로 전송되지 않습니다</h3>
+      <p>PDF 읽기, 미리보기 그리기, 도장 이미지 얹기, 새 PDF 만들기는 모두 <b>이용자의 브라우저(클라이언트) 안</b>에서 처리됩니다. 서버에 파일을 업로드하지 않으며, 저장하는 공간도 없습니다. 브라우저 탭을 닫거나 새로 고치면 메모리에서 사라집니다.</p>
+
+      <h3>3. 계약서·도장의 성격</h3>
+      <p>올린 PDF와 도장 이미지는 <b>이용자가 스스로 다루는 문서</b>이며, 사이트는 그 내용을 열람·보관·전송하지 않습니다. 사이트는 어떤 기관·금융회사와도 연결되지 않습니다.</p>
+
+      <h3>4. 브라우저에 저장되는 정보</h3>
+      <p>작업 내용과 결과는 화면에만 존재하며, 사이트는 이를 브라우저 저장소(localStorage)에 저장하지 않습니다. 페이지를 새로 고치면 처음 상태로 돌아갑니다. (광고 영역을 접은 상태만 기기에 기억됩니다.)</p>
+
+      <h3>5. 쿠키와 제3자 서비스 (Google AdSense · Google Analytics · Google Fonts)</h3>
+      <p><b>Google AdSense(광고)</b> — 사이트는 Google AdSense를 통해 광고를 게재할 수 있습니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용하여 이용자가 이 사이트나 다른 웹사이트를 이전에 방문한 기록에 기반한 광고를 게재합니다.</p>
+      <p><b>Google Analytics 4(방문 통계)</b> — 사이트는 방문자 수·유입 경로·이용 환경 같은 통계를 확인하기 위해 Google Analytics 4(측정 ID: <code>G-GFRNHP2GC4</code>)를 사용합니다. 이 서비스는 쿠키(<code>_ga</code>, <code>_ga_GFRNHP2GC4</code> 등)를 사용하며, 수집되는 값은 개인을 식별하지 않는 익명 통계입니다. PDF·도장 이미지는 Analytics로 전송되지 않으며, 사이트가 보내는 이벤트는 ‘PDF 올림, 도장 추가, 도장 저장’ 같은 동작 이름뿐입니다.</p>
+      <ul>
+        <li>이용자는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서 맞춤 광고를 해제할 수 있습니다.</li>
+        <li>제3자 광고 사업자의 쿠키 사용을 원하지 않으면 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>에서 거부할 수 있습니다.</li>
+        <li>방문 통계 수집을 원하지 않으면 브라우저에서 쿠키를 차단하거나 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics 차단 브라우저 부가기능</a>을 설치하면 됩니다.</li>
+        <li>쿠키를 차단해도 PDF 도장 기능은 그대로 사용할 수 있습니다.</li>
+      </ul>
+
+      <h3>6. 외부 서비스 이용</h3>
+      <p>화면 글꼴을 표시하기 위해 Google Fonts와 jsDelivr(프리텐다드)에서 스타일 파일을 불러오며, 이 과정에서 해당 서비스에 접속 IP·브라우저 정보가 전달될 수 있습니다. PDF 처리 라이브러리(<code>pdf-lib</code>, <code>pdf.js</code>)는 <b>이 사이트가 직접 제공하는 파일</b>을 쓰며, 처리 과정에서 외부로 데이터를 보내지 않습니다.</p>
+
+      <h3>7. 아동의 개인정보</h3>
+      <p>사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+
+      <h3>8. 방침의 변경</h3>
+      <p>내용이 바뀌면 이 화면에 시행일과 함께 게시합니다. 중요한 변경이 있는 경우 첫 화면에서 안내합니다.</p>
+
+      <p class="modal-note">시행일: 2026년 12월 5일 · 문의: 사이트 운영자</p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     0. 상수 · 상태
+     ========================================================= */
+  var PT_PER_CM = 72 / 2.54;          // 28.3465 pt = 1cm
+  var CM_PER_PT = 2.54 / 72;          // 0.0352778 cm = 1pt
+  var MIN_CM = 0.5;                   // 도장 최소 인쇄 크기
+  var MAX_MB = 30;                    // PDF 최대 크기
+  var MAX_PAGES = 300;
+  var MAX_STAMP_PX = 1400;            // 도장 이미지 처리 최대 변
+  var AD_SLOT_ID = '';                // AdSense 광고 단위 ID. 비워 두면 안내용 자리만 표시됩니다.
+  var AD_KEY = 'zeropocket.pdfstamp.ad.hidden';
+
+  var S = {
+    name: '', bytes: null, pdf: null, n: 0, pages: [],
+    page: 1,
+    pdfjsDoc: null, pdfjsLoading: null, renderTask: null, renderSeq: 0,
+    stamps: [], places: [],
+    activeStampId: null, activePlaceId: null,
+    uid: 1, busy: false, drag: null
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    stageEmpty: $('stageEmpty'), stageEmptyBtn: $('stageEmptyBtn'), resetBtn: $('resetBtn'),
+    viewer: $('viewer'), pageArea: $('pageArea'), pageWrap: $('pageWrap'), canvas: $('pageCanvas'),
+    stampLayer: $('stampLayer'), pageLoading: $('pageLoading'),
+    prevPage: $('prevPage'), nextPage: $('nextPage'), pageNum: $('pageNum'), pageTotal: $('pageTotal'),
+    viewerMeta: $('viewerMeta'), pageChip: $('pageChip'),
+    pdfDz: $('pdfDz'), pdfPick: $('pdfPick'), pdfInput: $('pdfInput'), pdfInfo: $('pdfInfo'),
+    pdfInfoName: $('pdfInfoName'), pdfInfoMeta: $('pdfInfoMeta'), pdfChange: $('pdfChange'), pdfDzText: $('pdfDzText'),
+    stampDz: $('stampDz'), stampPick: $('stampPick'), stampInput: $('stampInput'),
+    stampGrid: $('stampGrid'), stampEmpty: $('stampEmpty'),
+    bgBox: $('bgBox'), bgToggle: $('bgToggle'), bgRange: $('bgRange'), bgRangeVal: $('bgRangeVal'), bgRangeBox: $('bgRangeBox'),
+    sizeBox: $('sizeBox'), sizeUnitNote: $('sizeUnitNote'), presets: $('presets'), sizeRange: $('sizeRange'), sizeCm: $('sizeCm'),
+    sizeMax: $('sizeMax'), sizePct: $('sizePct'), sizeCmIn: $('sizeCmIn'), sizeH: $('sizeH'),
+    rotRange: $('rotRange'), rotVal: $('rotVal'), opRange: $('opRange'), opVal: $('opVal'),
+    pLastPage: $('pLastPage'), pAllPages: $('pAllPages'), pThisPage: $('pThisPage'),
+    placeList: $('placeList'), placeEmpty: $('placeEmpty'), placeCount: $('placeCount'),
+    saveBtn: $('saveBtn'), saveTop: $('saveTop'), saveHint: $('saveHint'),
+    stickyBar: $('stickyBar'), sbTitle: $('sbTitle'), sbMeta: $('sbMeta'), sbSave: $('sbSave'),
+    busyMask: $('busyMask'), busyText: $('busyText'),
+    toast: $('toast'), adCard: $('adCard'), adSlot: $('adSlot'), adToggle: $('adToggle')
+  };
+
+  /* =========================================================
+     1. 유틸
+     ========================================================= */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function fmtBytes(b) {
+    if (!b && b !== 0) return '—';
+    if (b < 1024) return b + ' B';
+    if (b < 1024 * 1024) return (b / 1024).toFixed(b < 10240 ? 1 : 0) + ' KB';
+    return (b / 1048576).toFixed(2) + ' MB';
+  }
+  function track(name, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, Object.assign({ page_path: location.pathname }, params || {}));
+      }
+    } catch (e) { /* 통계 실패는 기능에 영향 없음 */ }
+  }
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('is-on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.toast.classList.remove('is-on'); }, 3200);
+  }
+  function setBusy(on, text) {
+    S.busy = !!on;
+    el.busyText.textContent = text || '처리하고 있어요…';
+    el.busyMask.classList.toggle('is-on', !!on);
+    el.saveBtn.disabled = el.saveTop.disabled = el.sbSave.disabled = !!on || !S.places.length || !S.pdf;
+  }
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { res(); };
+      s.onerror = function () { rej(new Error('스크립트를 불러오지 못했어요: ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function download(bytes, filename, mime) {
+    var blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 4000);
+  }
+  function paperName(w, h) {
+    var lo = Math.min(w, h), hi = Math.max(w, h);
+    var near = function (a, b) { return Math.abs(a - b) < 8; };
+    if (near(lo, 595.28) && near(hi, 841.89)) return 'A4';
+    if (near(lo, 419.53) && near(hi, 595.28)) return 'A5';
+    if (near(lo, 612) && near(hi, 792)) return 'Letter';
+    if (near(lo, 515.91) && near(hi, 728.5)) return 'B5';
+    if (near(lo, 728.5) && near(hi, 1031.8)) return 'B4';
+    if (near(lo, 841.89) && near(hi, 1190.55)) return 'A3';
+    return '사용자 크기';
+  }
+
+  /* =========================================================
+     2. PDF 불러오기
+     ========================================================= */
+  function buildPages() {
+    S.pages = [];
+    for (var i = 0; i < S.n; i++) {
+      var pg = S.pdf.getPage(i);
+      var sz = pg.getSize();
+      var rot = ((pg.getRotation().angle % 360) + 360) % 360;
+      var quarter = (rot === 90 || rot === 270);
+      S.pages.push({
+        i: i,
+        w: sz.width, h: sz.height,
+        rot: rot,
+        vw: quarter ? sz.height : sz.width,
+        vh: quarter ? sz.width : sz.height
+      });
+    }
+  }
+
+  async function acceptPdf(file) {
+    if (!file || S.busy) return;
+    var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+    if (!isPdf) { toast('PDF 파일만 올릴 수 있어요'); return; }
+    if (file.size > MAX_MB * 1024 * 1024) {
+      toast('PDF가 ' + MAX_MB + 'MB를 넘어요. 나눠서 올려 주세요');
+      return;
+    }
+    setBusy(true, 'PDF를 읽고 있어요…');
+    try {
+      var bytes = new Uint8Array(await file.arrayBuffer());
+      var doc = await PDFLib.PDFDocument.load(bytes);
+      var n = doc.getPageCount();
+      if (!n) throw new Error('페이지가 없는 PDF예요');
+      if (n > MAX_PAGES) throw new Error('페이지가 ' + n + '쪽이라 너무 많아요 (한 번에 ' + MAX_PAGES + '쪽까지)');
+
+      if (S.pdfjsDoc) { try { S.pdfjsDoc.destroy(); } catch (e) {} }
+      S.bytes = bytes; S.pdf = doc; S.n = n; S.name = file.name; S.page = 1;
+      S.pdfjsDoc = null; S.pdfjsLoading = null; S.places = []; S.activePlaceId = null;
+      buildPages();
+
+      el.stageEmpty.classList.add('is-hidden');
+      el.viewer.classList.remove('is-hidden');
+      el.pdfInfo.classList.remove('is-hidden');
+      el.pdfDz.classList.add('is-hidden');
+      el.pdfInput.value = '';
+      updatePdfInfo();
+      renderPlaceList();
+
+      if (S.stamps.length) {
+        var sid = S.activeStampId || S.stamps[0].id;
+        addPlacement(sid, S.page, 0.72, 0.8);
+        toast('도장 이미지를 놓았어요 — 끌어서 자리를 옮겨 보세요');
+      } else {
+        toast('PDF를 열었어요. 이제 도장 이미지를 올려 주세요');
+      }
+      if (n > 100) toast(n + '쪽 PDF예요 — 저장할 때 조금 걸릴 수 있어요');
+
+      await renderPage(S.page);
+      track('pdf_stamp_load', { pages: n });
+    } catch (e) {
+      var msg = String((e && e.message) || e);
+      if (/encrypt|password/i.test(msg)) toast('비밀번호가 걸린 PDF예요. 잠금을 풀고 다시 올려 주세요');
+      else if (/MB/.test(msg)) toast(msg);
+      else toast('PDF를 열지 못했어요 — ' + msg.slice(0, 60));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function updatePdfInfo() {
+    el.pdfInfoName.textContent = S.name;
+    el.pdfInfoMeta.textContent = S.n + '쪽 · ' + fmtBytes(S.bytes ? S.bytes.length : 0) + ' · ' + paperName(S.pages[0].w, S.pages[0].h);
+  }
+
+  /* =========================================================
+     3. 페이지 미리보기 (pdf.js)
+     ========================================================= */
+  function ensurePdfjs() {
+    if (S.pdfjsDoc) return Promise.resolve(S.pdfjsDoc);
+    if (!S.pdfjsLoading) {
+      S.pdfjsLoading = loadScript('vendor/pdf.min.js').then(function () {
+        if (!window.pdfjsLib) throw new Error('pdf.js를 찾지 못했어요');
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
+        return window.pdfjsLib.getDocument({ data: S.bytes.slice(0), isEvalSupported: false }).promise;
+      }).then(function (doc) {
+        S.pdfjsDoc = doc;
+        return doc;
+      });
+      S.pdfjsLoading.catch(function () { S.pdfjsLoading = null; });
+    }
+    return S.pdfjsLoading;
+  }
+
+  async function renderPage(n) {
+    if (!S.pdf) return;
+    n = clamp(Math.round(n) || 1, 1, S.n);
+    S.page = n;
+    updateNav();
+    var seq = ++S.renderSeq;
+    el.pageLoading.classList.add('is-on');
+    try {
+      var doc = await ensurePdfjs();
+      if (seq !== S.renderSeq) return;
+      var page = await doc.getPage(n);
+      if (seq !== S.renderSeq) return;
+      var vp0 = page.getViewport({ scale: 1 });
+      var rect = el.pageArea.getBoundingClientRect();
+      var pad = window.innerWidth <= 640 ? 16 : 24;
+      var maxW = Math.max(140, rect.width - pad);
+      var vh = window.innerHeight;
+      var maxH = window.innerWidth <= 1080
+        ? Math.min(vh * 0.66, 620)
+        : Math.min(vh - 300, 720);
+      maxH = Math.max(maxH, 240);
+      var sc = Math.min(maxW / vp0.width, maxH / vp0.height);
+      sc = Math.max(sc, 0.08);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var vp = page.getViewport({ scale: sc * dpr });
+      var c = el.canvas, ctx = c.getContext('2d');
+      c.width = Math.round(vp.width);
+      c.height = Math.round(vp.height);
+      var cssW = vp.width / dpr, cssH = vp.height / dpr;
+      c.style.width = cssW + 'px';
+      c.style.height = cssH + 'px';
+      el.pageWrap.style.width = cssW + 'px';
+      el.pageWrap.style.height = cssH + 'px';
+      if (S.renderTask) { try { S.renderTask.cancel(); } catch (e) {} }
+      S.renderTask = page.render({ canvasContext: ctx, viewport: vp });
+      await S.renderTask.promise;
+      if (seq !== S.renderSeq) return;
+      el.pageLoading.classList.remove('is-on');
+      layoutStamps();
+      updateNav();
+    } catch (e) {
+      if (String((e && e.name) || '') === 'RenderingCancelledException') return;
+      el.pageLoading.classList.remove('is-on');
+      toast('이 페이지를 미리보기로 그리지 못했어요. 저장은 그대로 할 수 있어요');
+    }
+  }
+
+  function updateNav() {
+    var g = S.pages[S.page - 1] || S.pages[0];
+    el.pageNum.value = S.page;
+    el.pageNum.max = S.n || 1;
+    el.pageTotal.textContent = '/ ' + (S.n || 1);
+    el.prevPage.disabled = S.page <= 1;
+    el.nextPage.disabled = S.page >= S.n;
+    el.pageChip.textContent = S.n ? (S.page + '쪽 / ' + S.n + '쪽') : 'PDF를 올려 주세요';
+    if (g) {
+      el.viewerMeta.textContent = paperName(g.w, g.h) + ' · ' + (g.vw * CM_PER_PT).toFixed(1) + ' × ' + (g.vh * CM_PER_PT).toFixed(1) + 'cm';
+    }
+    document.body.classList.toggle('has-work', !!S.pdf);
+    el.stickyBar.classList.toggle('is-ready', !!S.pdf);
+    el.sbTitle.textContent = '도장 찍은 PDF';
+    el.sbMeta.textContent = S.n ? (S.page + '/' + S.n + '쪽 · ' + S.places.length + '곳') : 'PDF를 올려 주세요';
+    el.saveBtn.disabled = el.saveTop.disabled = el.sbSave.disabled = !S.pdf || !S.places.length || S.busy;
+    el.saveHint.textContent = S.n
+      ? '파일명: ' + outName() + ' · 원본 PDF는 그대로 남습니다'
+      : '파일명: 원본이름_도장.pdf · 원본 PDF는 그대로 남습니다';
+  }
+
+  /* =========================================================
+     4. 도장 이미지
+     ========================================================= */
+  function cleanName(name) { return String(name || '도장').replace(/\.[a-z0-9]+$/i, '').slice(0, 14) || '도장'; }
+
+  function loadImgEl(file) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () { URL.revokeObjectURL(u); res(im); };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('decode')); };
+      im.src = u;
+    });
+  }
+
+  async function acceptStamp(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { toast('PNG · JPG 이미지 파일만 올릴 수 있어요'); return; }
+    if (file.size > 12 * 1024 * 1024) { toast('이미지가 12MB를 넘어요. 조금 줄여서 올려 주세요'); return; }
+    var src = null;
+    try {
+      src = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    } catch (e) {
+      try { src = await loadImgEl(file); } catch (e2) { toast('이미지를 열지 못했어요'); return; }
+    }
+    var sw = src.width, sh = src.height;
+    if (!sw || !sh) { toast('이미지를 읽지 못했어요'); return; }
+    var sc = Math.min(1, MAX_STAMP_PX / Math.max(sw, sh));
+    var w = Math.max(1, Math.round(sw * sc)), h = Math.max(1, Math.round(sh * sc));
+    var cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(src, 0, 0, w, h);
+    if (src.close) { try { src.close(); } catch (e) {} }
+    var imgData;
+    try { imgData = ctx.getImageData(0, 0, w, h); } catch (e) { imgData = null; }
+
+    var isJpg = !/png|webp/i.test(file.type);
+    var st = {
+      id: 's' + (S.uid++),
+      name: cleanName(file.name),
+      w: w, h: h, asp: h / w,
+      canvas: cv, ctx: ctx, src: imgData,
+      jpg: isJpg, bg: isJpg && !!imgData, th: isJpg ? 236 : 245,
+      url: ''
+    };
+    processStamp(st);
+    S.stamps.push(st);
+    S.activeStampId = st.id;
+    renderStampGrid();
+    syncBgBox();
+
+    if (S.pdf) {
+      addPlacement(st.id, S.page, 0.72, 0.8);
+      toast('도장을 놓았어요 — 끌어서 자리를 옮기고 크기를 맞춰 보세요');
+    } else {
+      toast('도장 이미지를 등록했어요. 이제 PDF를 올려 주세요');
+    }
+    track('pdf_stamp_add', { jpg: isJpg ? 1 : 0 });
+  }
+
+  function processStamp(st) {
+    var cv = st.canvas, ctx = st.ctx, W = cv.width, H = cv.height;
+    if (st.bg && st.src) {
+      var src = st.src.data;
+      var out = ctx.createImageData(W, H);
+      var dst = out.data;
+      var th = st.th, soft = 28;
+      for (var i = 0; i < src.length; i += 4) {
+        var r = src[i], g = src[i + 1], b = src[i + 2], a = src[i + 3];
+        var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        var na = a;
+        if (lum >= th) na = 0;
+        else if (lum > th - soft) na = a * ((th - lum) / soft);
+        dst[i] = r; dst[i + 1] = g; dst[i + 2] = b; dst[i + 3] = Math.round(na);
+      }
+      ctx.putImageData(out, 0, 0);
+    } else if (st.src) {
+      ctx.putImageData(st.src, 0, 0);
+    }
+    st.url = cv.toDataURL('image/png');
+  }
+
+  function getStamp(id) {
+    for (var i = 0; i < S.stamps.length; i++) if (S.stamps[i].id === id) return S.stamps[i];
+    return null;
+  }
+  function activeStamp() {
+    var st = getStamp(S.activeStampId);
+    if (st) return st;
+    var p = getPlace(S.activePlaceId);
+    return p ? getStamp(p.stampId) : null;
+  }
+
+  function renderStampGrid() {
+    var g = el.stampGrid;
+    g.innerHTML = '';
+    if (!S.stamps.length) {
+      g.classList.add('is-hidden');
+      el.stampEmpty.classList.remove('is-hidden');
+      return;
+    }
+    el.stampEmpty.classList.add('is-hidden');
+    g.classList.remove('is-hidden');
+    S.stamps.forEach(function (st) {
+      var item = document.createElement('div');
+      item.className = 'stamp-item' + (st.id === S.activeStampId ? ' is-active' : '');
+      item.setAttribute('data-sid', st.id);
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+      item.title = st.name + ' — 이 도장을 지금 페이지에 놓기';
+      var box = document.createElement('span');
+      box.className = 'si-img';
+      var im = document.createElement('img');
+      im.src = st.url;
+      im.alt = st.name;
+      box.appendChild(im);
+      var nm = document.createElement('b');
+      nm.textContent = st.name;
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'si-x';
+      x.setAttribute('aria-label', st.name + ' 삭제');
+      x.textContent = '✕';
+      x.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        deleteStamp(st.id);
+      });
+      item.appendChild(box);
+      item.appendChild(nm);
+      item.appendChild(x);
+      item.addEventListener('click', function () { placeStampHere(st.id); });
+      item.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); placeStampHere(st.id); }
+      });
+      g.appendChild(item);
+    });
+  }
+
+  function placeStampHere(sid) {
+    if (!S.pdf) { toast('먼저 PDF를 올려 주세요'); return; }
+    S.activeStampId = sid;
+    addPlacement(sid, S.page, 0.72, 0.8);
+    renderStampGrid();
+    syncBgBox();
+    toast('이 페이지에 도장을 놓았어요');
+  }
+
+  function deleteStamp(sid) {
+    S.stamps = S.stamps.filter(function (s) { return s.id !== sid; });
+    S.places = S.places.filter(function (p) { return p.stampId !== sid; });
+    if (S.activeStampId === sid) S.activeStampId = S.stamps.length ? S.stamps[0].id : null;
+    if (!getPlace(S.activePlaceId)) S.activePlaceId = null;
+    renderStampGrid();
+    syncBgBox();
+    layoutStamps();
+    renderPlaceList();
+    syncSizeUI();
+  }
+
+  function syncBgBox() {
+    var st = activeStamp();
+    if (!st) { el.bgBox.classList.add('is-hidden'); return; }
+    el.bgBox.classList.remove('is-hidden');
+    el.bgToggle.checked = !!st.bg;
+    el.bgRange.value = st.th;
+    el.bgRangeVal.textContent = st.th;
+    el.bgRangeBox.classList.toggle('is-hidden', !st.bg);
+  }
+
+  var bgTimer = null;
+  function onBgChange() {
+    var st = activeStamp();
+    if (!st) return;
+    st.bg = el.bgToggle.checked;
+    st.th = +el.bgRange.value;
+    el.bgRangeVal.textContent = st.th;
+    el.bgRangeBox.classList.toggle('is-hidden', !st.bg);
+    clearTimeout(bgTimer);
+    bgTimer = setTimeout(function () {
+      processStamp(st);
+      renderStampGrid();
+      layoutStamps();
+      track('pdf_stamp_bg', { on: st.bg ? 1 : 0 });
+    }, 90);
+  }
+
+  /* =========================================================
+     5. 배치
+     ========================================================= */
+  function getPlace(id) {
+    for (var i = 0; i < S.places.length; i++) if (S.places[i].id === id) return S.places[i];
+    return null;
+  }
+  function activePlace() { return getPlace(S.activePlaceId); }
+
+  function pageWcm(pageNo) {
+    var g = S.pages[pageNo - 1];
+    return g ? g.vw * CM_PER_PT : 21.0;
+  }
+  function placeCm(p) {
+    var g = S.pages[p.page - 1];
+    return g ? p.w * g.vw * CM_PER_PT : 0;
+  }
+  function setPlaceCm(p, cm) {
+    var g = S.pages[p.page - 1];
+    if (!g) return;
+    var pwCm = g.vw * CM_PER_PT;
+    p.w = clamp(cm / pwCm, Math.min(1, MIN_CM / pwCm), 1);
+  }
+  function setWidthFrac(p, w) {
+    var g = S.pages[p.page - 1];
+    var pwCm = g ? g.vw * CM_PER_PT : 21;
+    p.w = clamp(w, Math.min(1, MIN_CM / pwCm), 1);
+  }
+
+  function addPlacement(sid, page, x, y) {
+    if (!S.pages[page - 1]) return null;
+    var p = {
+      id: 'p' + (S.uid++),
+      gid: 'g' + (S.uid++),
+      stampId: sid,
+      page: page,
+      x: clamp(x, 0.02, 0.98),
+      y: clamp(y, 0.02, 0.98),
+      w: 0, rot: 0, op: 1
+    };
+    setPlaceCm(p, 2.0);
+    S.places.push(p);
+    S.activePlaceId = p.id;
+    S.activeStampId = sid;
+    if (page === S.page) layoutStamps();
+    renderPlaceList();
+    syncSizeUI();
+    syncBgBox();
+    updateNav();
+    return p;
+  }
+
+  function selectPlace(id) {
+    S.activePlaceId = id;
+    var p = getPlace(id);
+    if (p) S.activeStampId = p.stampId;
+    var nodes = el.stampLayer.querySelectorAll('.sn');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle('is-active', nodes[i].getAttribute('data-pid') === id);
+    }
+    renderPlaceList();
+    syncSizeUI();
+    syncBgBox();
+  }
+
+  function deleteGroup(gid) {
+    S.places = S.places.filter(function (p) { return p.gid !== gid; });
+    if (!getPlace(S.activePlaceId)) S.activePlaceId = null;
+    layoutStamps();
+    renderPlaceList();
+    syncSizeUI();
+    updateNav();
+  }
+
+  /* ---------- 미리보기 위 도장 노드 ---------- */
+  function layoutStamps() {
+    var layer = el.stampLayer;
+    layer.innerHTML = '';
+    if (!S.pdf || !el.pageWrap.clientWidth) return;
+    var W = el.pageWrap.clientWidth;
+    S.places.forEach(function (p) {
+      if (p.page !== S.page) return;
+      layer.appendChild(buildNode(p, W));
+    });
+  }
+
+  function buildNode(p, W) {
+    var st = getStamp(p.stampId);
+    if (!st) { var f = document.createDocumentFragment(); return f; }
+    var wPx = p.w * W;
+    var hPx = wPx * st.asp;
+    var node = document.createElement('div');
+    node.className = 'sn' + (p.id === S.activePlaceId ? ' is-active' : '');
+    node.setAttribute('data-pid', p.id);
+    node.setAttribute('role', 'img');
+    node.setAttribute('aria-label', st.name + ' 도장 · 드래그해서 이동');
+    node.style.left = (p.x * 100).toFixed(3) + '%';
+    node.style.top = (p.y * 100).toFixed(3) + '%';
+    node.style.width = wPx + 'px';
+    node.style.height = hPx + 'px';
+    node.style.transform = 'translate(-50%,-50%) rotate(' + p.rot + 'deg)';
+
+    var img = document.createElement('img');
+    img.src = st.url;
+    img.alt = '';
+    img.draggable = false;
+    img.style.opacity = p.op;
+    node.appendChild(img);
+
+    var frame = document.createElement('span');
+    frame.className = 'sn-frame';
+    var handle = document.createElement('span');
+    handle.className = 'sn-handle';
+    handle.setAttribute('role', 'button');
+    handle.setAttribute('aria-label', '도장 크기 조절');
+    frame.appendChild(handle);
+    node.appendChild(frame);
+
+    node.addEventListener('pointerdown', onNodeDown);
+    handle.addEventListener('pointerdown', onHandleDown);
+    return node;
+  }
+
+  function updateNodeBox(p) {
+    var node = el.stampLayer.querySelector('.sn[data-pid="' + p.id + '"]');
+    if (!node) return;
+    var st = getStamp(p.stampId);
+    var wPx = p.w * el.pageWrap.clientWidth;
+    node.style.width = wPx + 'px';
+    node.style.height = (wPx * (st ? st.asp : 1)) + 'px';
+  }
+
+  /* ---------- 포인터: 이동 · 크기 조절 · 두 손가락 ---------- */
+  function onNodeDown(e) {
+    if (S.busy) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    var node = e.currentTarget;
+    var pid = node.getAttribute('data-pid');
+    var p = getPlace(pid);
+    if (!p) return;
+    if (S.activePlaceId !== pid) selectPlace(pid);
+    var d = S.drag;
+    if (!d || d.pid !== pid) {
+      d = S.drag = { pid: pid, node: node, mode: 'move', ptrs: {}, moved: false };
+      d.x0 = p.x; d.y0 = p.y; d.sx = e.clientX; d.sy = e.clientY;
+    }
+    d.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var keys = Object.keys(d.ptrs);
+    if (keys.length >= 2) {
+      d.mode = 'pinch';
+      var a = d.ptrs[keys[0]], b = d.ptrs[keys[1]];
+      d.d0 = Math.max(4, Math.hypot(a.x - b.x, a.y - b.y));
+      d.w0 = p.w;
+    } else {
+      d.mode = 'move';
+      d.sx = e.clientX; d.sy = e.clientY; d.x0 = p.x; d.y0 = p.y;
+    }
+    try { node.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  }
+
+  function onHandleDown(e) {
+    if (S.busy) return;
+    e.stopPropagation();
+    e.preventDefault();
+    var handle = e.currentTarget;
+    var node = handle.parentNode && handle.parentNode.parentNode;
+    var pid = node && node.getAttribute ? node.getAttribute('data-pid') : null;
+    var p = getPlace(pid);
+    if (!p) return;
+    var wrap = el.pageWrap.getBoundingClientRect();
+    var cx = wrap.left + p.x * wrap.width;
+    var cy = wrap.top + p.y * wrap.height;
+    S.drag = {
+      pid: pid, node: node, mode: 'resize', ptrs: {},
+      d0: Math.max(6, Math.hypot(e.clientX - cx, e.clientY - cy)),
+      w0: p.w
+    };
+    S.drag.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    try { node.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+
+  window.addEventListener('pointermove', function (e) {
+    var d = S.drag;
+    if (!d) return;
+    var p = getPlace(d.pid);
+    if (!p) { S.drag = null; return; }
+    var wrap = el.pageWrap.getBoundingClientRect();
+    if (d.mode === 'resize') {
+      var cx = wrap.left + p.x * wrap.width;
+      var cy = wrap.top + p.y * wrap.height;
+      var dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+      if (d.d0 > 4) setWidthFrac(p, d.w0 * (dist / d.d0));
+      updateNodeBox(p);
+      syncSizeUI();
+      e.preventDefault();
+      return;
+    }
+    if (!d.ptrs[e.pointerId]) return;
+    d.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var keys = Object.keys(d.ptrs);
+    if (d.mode === 'pinch' && keys.length >= 2) {
+      var a = d.ptrs[keys[0]], b = d.ptrs[keys[1]];
+      var dd = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d.d0 > 4) setWidthFrac(p, d.w0 * (dd / d.d0));
+      updateNodeBox(p);
+      syncSizeUI();
+    } else if (d.mode === 'move') {
+      p.x = clamp(d.x0 + (e.clientX - d.sx) / wrap.width, 0, 1);
+      p.y = clamp(d.y0 + (e.clientY - d.sy) / wrap.height, 0, 1);
+      d.node.style.left = (p.x * 100) + '%';
+      d.node.style.top = (p.y * 100) + '%';
+      d.moved = true;
+    }
+    e.preventDefault();
+  }, { passive: false });
+
+  function onPointerUp(e) {
+    var d = S.drag;
+    if (!d) return;
+    if (d.ptrs[e.pointerId]) delete d.ptrs[e.pointerId];
+    var keys = Object.keys(d.ptrs);
+    if (!keys.length) {
+      var moved = d.moved || d.mode === 'resize';
+      S.drag = null;
+      layoutStamps();
+      renderPlaceList();
+      syncSizeUI();
+      if (moved) track('pdf_stamp_move', { mode: d.mode });
+    } else if (keys.length === 1 && d.mode === 'pinch') {
+      var p = getPlace(d.pid);
+      if (p) {
+        d.mode = 'move';
+        d.sx = d.ptrs[keys[0]].x;
+        d.sy = d.ptrs[keys[0]].y;
+        d.x0 = p.x; d.y0 = p.y;
+      }
+    }
+  }
+  window.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('pointercancel', onPointerUp);
+
+  /* =========================================================
+     6. 크기 · 회전 · 진하기 UI
+     ========================================================= */
+  function syncSizeUI() {
+    var p = activePlace();
+    var on = !!p;
+    el.sizeBox.classList.toggle('is-off', !on);
+    [el.sizeRange, el.sizePct, el.sizeCmIn, el.rotRange, el.opRange].forEach(function (x) { x.disabled = !on; });
+    Array.prototype.forEach.call(el.presets.children, function (b) { b.disabled = !on; });
+    el.pLastPage.disabled = el.pAllPages.disabled = el.pThisPage.disabled = !on;
+    if (!on) {
+      el.sizeCm.textContent = '—';
+      el.sizeH.textContent = '—';
+      el.sizePct.value = '';
+      el.sizeCmIn.value = '';
+      el.rotVal.textContent = '0°';
+      el.opVal.textContent = '100%';
+      return;
+    }
+    var st = getStamp(p.stampId);
+    var pwCm = pageWcm(p.page);
+    var wCm = p.w * pwCm;
+    var hCm = wCm * (st ? st.asp : 1);
+    el.sizeCm.textContent = wCm.toFixed(2) + 'cm';
+    el.sizeH.textContent = hCm.toFixed(2) + 'cm';
+    var maxCm = Math.min(30, Math.max(MIN_CM + 1, Math.round(pwCm * 10) / 10));
+    el.sizeRange.max = maxCm.toFixed(1);
+    el.sizeMax.textContent = maxCm.toFixed(1) + 'cm';
+    if (document.activeElement !== el.sizeRange) el.sizeRange.value = clamp(wCm, MIN_CM, maxCm).toFixed(2);
+    if (document.activeElement !== el.sizePct) el.sizePct.value = (p.w * 100).toFixed(1);
+    if (document.activeElement !== el.sizeCmIn) el.sizeCmIn.value = wCm.toFixed(2);
+    if (document.activeElement !== el.rotRange) el.rotRange.value = Math.round(p.rot);
+    el.rotVal.textContent = Math.round(p.rot) + '°';
+    if (document.activeElement !== el.opRange) el.opRange.value = Math.round(p.op * 100);
+    el.opVal.textContent = Math.round(p.op * 100) + '%';
+    Array.prototype.forEach.call(el.presets.children, function (b) {
+      var c = parseFloat(b.getAttribute('data-cm'));
+      b.classList.toggle('is-on', Math.abs(c - wCm) < 0.02);
+    });
+    var g = S.pages[p.page - 1];
+    el.sizeUnitNote.textContent = paperName(g.w, g.h) + ' 폭 ' + pwCm.toFixed(1) + 'cm';
+    updateNav();
+  }
+
+  function setActiveCm(cm) {
+    var p = activePlace();
+    if (!p) return;
+    setPlaceCm(p, cm);
+    updateNodeBox(p);
+    syncSizeUI();
+    renderPlaceList();
+  }
+
+  /* =========================================================
+     7. 빠른 배치 프리셋
+     ========================================================= */
+  function presetLastPage() {
+    var p = activePlace();
+    if (!p || !S.n) return;
+    var cm = placeCm(p);
+    var st = getStamp(p.stampId);
+    var last = S.n;
+    p.page = last;
+    setPlaceCm(p, cm);
+    var g = S.pages[last - 1];
+    var wFrac = p.w, hFrac = p.w * (st ? st.asp : 1) * (g.vw / g.vh);
+    p.x = clamp(1 - wFrac / 2 - 0.05, 0.02, 0.98);
+    p.y = clamp(1 - hFrac / 2 - 0.05, 0.02, 0.98);
+    if (S.page !== last) {
+      renderPage(last).then(function () { selectPlace(p.id); });
+    } else {
+      layoutStamps();
+      selectPlace(p.id);
+    }
+    renderPlaceList();
+    toast('마지막 ' + last + '쪽 오른쪽 아래로 옮겼어요');
+    track('pdf_stamp_preset', { name: 'last_page' });
+  }
+
+  function presetAllPages() {
+    var p = activePlace();
+    if (!p || !S.n) return;
+    var sid = p.stampId;
+    var cm = placeCm(p);
+    var gid = 'g' + (S.uid++);
+    var x = p.x, y = p.y, rot = p.rot, op = p.op;
+    S.places = S.places.filter(function (q) { return q.stampId !== sid; });
+    var selId = null;
+    for (var i = 1; i <= S.n; i++) {
+      var np = {
+        id: 'p' + (S.uid++), gid: gid, stampId: sid, page: i,
+        x: x, y: y, w: 0, rot: rot, op: op
+      };
+      setPlaceCm(np, cm);
+      S.places.push(np);
+      if (i === S.page) selId = np.id;
+    }
+    S.activePlaceId = selId || S.places[0].id;
+    layoutStamps();
+    renderPlaceList();
+    syncSizeUI();
+    updateNav();
+    toast('모든 ' + S.n + '쪽 같은 위치에 찍었어요 — 간인 준비 완료');
+    track('pdf_stamp_preset', { name: 'all_pages', pages: S.n });
+  }
+
+  function presetThisPage() {
+    var p = activePlace();
+    if (!p) return;
+    var before = S.places.length;
+    S.places = S.places.filter(function (q) { return q.gid !== p.gid || q.id === p.id; });
+    layoutStamps();
+    renderPlaceList();
+    syncSizeUI();
+    updateNav();
+    toast(before === S.places.length ? '이 배치는 원래 이 페이지에만 있어요' : '이 페이지만 남겼어요');
+  }
+
+  /* =========================================================
+     8. 배치 목록
+     ========================================================= */
+  function pageLabel(items) {
+    if (items.length === 1) return items[0].page + '쪽';
+    var pages = items.map(function (p) { return p.page; }).sort(function (a, b) { return a - b; });
+    var contiguous = pages[pages.length - 1] - pages[0] === pages.length - 1;
+    if (contiguous) return pages[0] + '~' + pages[pages.length - 1] + '쪽 · ' + items.length + '곳';
+    return pages[0] + '쪽 외 ' + (items.length - 1) + '곳';
+  }
+
+  function renderPlaceList() {
+    var list = el.placeList;
+    list.innerHTML = '';
+    el.placeCount.textContent = S.places.length + '곳';
+    if (!S.places.length) {
+      list.classList.add('is-hidden');
+      el.placeEmpty.classList.remove('is-hidden');
+      return;
+    }
+    el.placeEmpty.classList.add('is-hidden');
+    list.classList.remove('is-hidden');
+
+    var groups = [], map = {};
+    S.places.forEach(function (p) {
+      if (!map[p.gid]) { map[p.gid] = { gid: p.gid, items: [] }; groups.push(map[p.gid]); }
+      map[p.gid].items.push(p);
+    });
+    groups.sort(function (a, b) {
+      var amin = Math.min.apply(null, a.items.map(function (p) { return p.page; }));
+      var bmin = Math.min.apply(null, b.items.map(function (p) { return p.page; }));
+      return amin - bmin;
+    });
+
+    groups.forEach(function (gr) {
+      var first = gr.items.filter(function (p) { return p.page === S.page; })[0] || gr.items[0];
+      var st = getStamp(first.stampId);
+      if (!st) return;
+      var li = document.createElement('li');
+      li.className = 'pl-row';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pl-item' + (gr.items.some(function (p) { return p.id === S.activePlaceId; }) ? ' is-active' : '');
+      var im = document.createElement('img');
+      im.src = st.url;
+      im.alt = '';
+      var t = document.createElement('span');
+      t.className = 'pl-t';
+      var b = document.createElement('b');
+      b.textContent = st.name;
+      var s = document.createElement('span');
+      s.textContent = pageLabel(gr.items) + ' · ' + placeCm(first).toFixed(2) + 'cm';
+      t.appendChild(b); t.appendChild(s);
+      btn.appendChild(im); btn.appendChild(t);
+      btn.addEventListener('click', function () {
+        if (first.page !== S.page) {
+          S.activePlaceId = first.id;
+          renderPage(first.page).then(function () { selectPlace(first.id); });
+        } else {
+          selectPlace(first.id);
+        }
+      });
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'pl-x';
+      x.setAttribute('aria-label', '이 배치 삭제');
+      x.textContent = '✕';
+      x.addEventListener('click', function () { deleteGroup(gr.gid); });
+      li.appendChild(btn);
+      li.appendChild(x);
+      list.appendChild(li);
+    });
+  }
+
+  /* =========================================================
+     9. 저장 (pdf-lib)
+     ========================================================= */
+  function geomOf(pg) {
+    var sz = pg.getSize();
+    var rot = ((pg.getRotation().angle % 360) + 360) % 360;
+    var quarter = (rot === 90 || rot === 270);
+    return {
+      w: sz.width, h: sz.height, rot: rot,
+      vw: quarter ? sz.height : sz.width,
+      vh: quarter ? sz.width : sz.height
+    };
+  }
+
+  /* 화면 좌표(좌상단 기준, y 아래로) → PDF 사용자 좌표(좌하단 기준, y 위로) */
+  function visualToUser(g, vx, vy) {
+    if (g.rot === 90) return { x: vy, y: vx };
+    if (g.rot === 180) return { x: g.w - vx, y: g.h - vy };
+    if (g.rot === 270) return { x: g.h - vy, y: g.w - vx };
+    return { x: vx, y: g.h - vy };
+  }
+
+  function outName() {
+    var base = String(S.name || '문서').replace(/\.pdf$/i, '');
+    base = base.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, ' ').trim().slice(0, 80) || '문서';
+    return base + '_도장.pdf';
+  }
+
+  async function savePdf() {
+    if (!S.pdf || !S.places.length || S.busy) return;
+    setBusy(true, '도장을 찍어 PDF를 만드는 중…');
+    try {
+      var doc = await PDFLib.PDFDocument.load(S.bytes);
+      var pages = doc.getPages();
+      var emb = {};
+      var drawn = 0;
+      for (var i = 0; i < S.places.length; i++) {
+        var p = S.places[i];
+        var st = getStamp(p.stampId);
+        var pg = pages[p.page - 1];
+        if (!st || !pg) continue;
+        if (!emb[st.id]) emb[st.id] = await doc.embedPng(st.url);
+        var g = geomOf(pg);
+        var wPt = p.w * g.vw;
+        var hPt = wPt * st.asp;
+        var u = visualToUser(g, p.x * g.vw, p.y * g.vh);
+        var ang = ((g.rot - p.rot) % 360 + 360) % 360;
+        var rad = ang * Math.PI / 180;
+        var cos = Math.cos(rad), sin = Math.sin(rad);
+        var x = u.x - (wPt / 2 * cos - hPt / 2 * sin);
+        var y = u.y - (wPt / 2 * sin + hPt / 2 * cos);
+        pg.drawImage(emb[st.id], {
+          x: x, y: y, width: wPt, height: hPt,
+          rotate: PDFLib.degrees(ang),
+          opacity: p.op
+        });
+        drawn++;
+      }
+      if (!drawn) throw new Error('찍을 도장이 없어요');
+      doc.setModificationDate(new Date());
+      var out = await doc.save();
+      download(out, outName(), 'application/pdf');
+      toast('저장했어요 — ' + drawn + '곳에 도장을 찍었습니다');
+      track('pdf_stamp_save', { pages: S.n, places: drawn });
+    } catch (e) {
+      toast('저장하지 못했어요: ' + String((e && e.message) || e).slice(0, 70));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /* =========================================================
+     10. 초기화 · 이벤트
+     ========================================================= */
+  function resetAll() {
+    if (!S.pdf && !S.stamps.length) { toast('아직 작업한 내용이 없어요'); return; }
+    if (!window.confirm('올린 PDF와 찍은 도장을 모두 지우고 처음 상태로 돌아갈까요?\n(도장 이미지도 함께 지워집니다)')) return;
+    if (S.pdfjsDoc) { try { S.pdfjsDoc.destroy(); } catch (e) {} }
+    S.bytes = null; S.pdf = null; S.n = 0; S.pages = []; S.page = 1;
+    S.pdfjsDoc = null; S.pdfjsLoading = null; S.name = '';
+    S.stamps = []; S.places = []; S.activeStampId = null; S.activePlaceId = null;
+    el.viewer.classList.add('is-hidden');
+    el.stageEmpty.classList.remove('is-hidden');
+    el.pdfInfo.classList.add('is-hidden');
+    el.pdfDz.classList.remove('is-hidden');
+    el.stampGrid.innerHTML = '';
+    el.stampGrid.classList.add('is-hidden');
+    el.stampEmpty.classList.remove('is-hidden');
+    el.bgBox.classList.add('is-hidden');
+    renderPlaceList();
+    syncSizeUI();
+    updateNav();
+    el.pageChip.textContent = 'PDF를 올려 주세요';
+    el.viewerMeta.textContent = '—';
+    toast('처음 상태로 돌아갔어요');
+  }
+
+  function wireDrop(zone, handler) {
+    ['dragenter', 'dragover'].forEach(function (t) {
+      zone.addEventListener(t, function (e) {
+        if (!e.dataTransfer) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'copy';
+        zone.classList.add('is-over');
+      });
+    });
+    ['dragleave', 'dragend'].forEach(function (t) {
+      zone.addEventListener(t, function () { zone.classList.remove('is-over'); });
+    });
+    zone.addEventListener('drop', function (e) {
+      e.preventDefault();
+      zone.classList.remove('is-over');
+      var files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length) handler(files[0]);
+    });
+  }
+
+  function init() {
+    /* PDF 선택 */
+    el.pdfPick.addEventListener('click', function (e) { e.stopPropagation(); el.pdfInput.click(); });
+    el.pdfChange.addEventListener('click', function () { el.pdfInput.click(); });
+    el.pdfDz.addEventListener('click', function () { el.pdfInput.click(); });
+    el.stageEmptyBtn.addEventListener('click', function (e) { e.stopPropagation(); el.pdfInput.click(); });
+    el.stageEmpty.addEventListener('click', function () { el.pdfInput.click(); });
+    el.stageEmpty.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.pdfInput.click(); }
+    });
+    el.pdfInput.addEventListener('change', function () {
+      if (el.pdfInput.files && el.pdfInput.files[0]) acceptPdf(el.pdfInput.files[0]);
+    });
+    wireDrop(el.pdfDz, acceptPdf);
+    wireDrop(el.stageEmpty, acceptPdf);
+
+    /* 도장 선택 */
+    el.stampPick.addEventListener('click', function (e) { e.stopPropagation(); el.stampInput.click(); });
+    el.stampDz.addEventListener('click', function () { el.stampInput.click(); });
+    el.stampInput.addEventListener('change', function () {
+      if (el.stampInput.files && el.stampInput.files[0]) acceptStamp(el.stampInput.files[0]);
+      el.stampInput.value = '';
+    });
+    wireDrop(el.stampDz, acceptStamp);
+
+    /* 배경 제거 */
+    el.bgToggle.addEventListener('change', onBgChange);
+    el.bgRange.addEventListener('input', onBgChange);
+
+    /* 페이지 이동 */
+    el.prevPage.addEventListener('click', function () { renderPage(S.page - 1); });
+    el.nextPage.addEventListener('click', function () { renderPage(S.page + 1); });
+    el.pageNum.addEventListener('change', function () {
+      var v = clamp(parseInt(el.pageNum.value, 10) || 1, 1, S.n || 1);
+      renderPage(v);
+    });
+    el.pageNum.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); el.pageNum.blur(); }
+    });
+
+    /* 크기 */
+    el.sizeRange.addEventListener('input', function () { setActiveCm(+el.sizeRange.value); });
+    el.sizePct.addEventListener('input', function () {
+      var p = activePlace(); if (!p) return;
+      var v = parseFloat(el.sizePct.value);
+      if (!isFinite(v)) return;
+      setWidthFrac(p, v / 100);
+      var wCm = p.w * pageWcm(p.page);
+      el.sizeCmIn.value = wCm.toFixed(2);
+      updateNodeBox(p); updateNodeSizeText(p);
+      Array.prototype.forEach.call(el.presets.children, function (b) {
+        b.classList.toggle('is-on', Math.abs(parseFloat(b.getAttribute('data-cm')) - wCm) < 0.02);
+      });
+      renderPlaceList();
+    });
+    el.sizePct.addEventListener('blur', syncSizeUI);
+    el.sizeCmIn.addEventListener('input', function () {
+      var p = activePlace(); if (!p) return;
+      var v = parseFloat(el.sizeCmIn.value);
+      if (!isFinite(v)) return;
+      setPlaceCm(p, v);
+      el.sizePct.value = (p.w * 100).toFixed(1);
+      updateNodeBox(p); updateNodeSizeText(p);
+      Array.prototype.forEach.call(el.presets.children, function (b) {
+        b.classList.toggle('is-on', Math.abs(parseFloat(b.getAttribute('data-cm')) - placeCm(p)) < 0.02);
+      });
+      renderPlaceList();
+    });
+    el.sizeCmIn.addEventListener('blur', syncSizeUI);
+    Array.prototype.forEach.call(el.presets.children, function (b) {
+      b.addEventListener('click', function () {
+        var cm = parseFloat(b.getAttribute('data-cm'));
+        setActiveCm(cm);
+        toast('도장 가로 폭을 ' + cm.toFixed(1) + 'cm로 맞췄어요');
+      });
+    });
+
+    /* 회전 · 진하기 */
+    el.rotRange.addEventListener('input', function () {
+      var p = activePlace(); if (!p) return;
+      p.rot = +el.rotRange.value;
+      el.rotVal.textContent = Math.round(p.rot) + '°';
+      var node = el.stampLayer.querySelector('.sn[data-pid="' + p.id + '"]');
+      if (node) node.style.transform = 'translate(-50%,-50%) rotate(' + p.rot + 'deg)';
+    });
+    el.opRange.addEventListener('input', function () {
+      var p = activePlace(); if (!p) return;
+      p.op = (+el.opRange.value) / 100;
+      el.opVal.textContent = el.opRange.value + '%';
+      var node = el.stampLayer.querySelector('.sn[data-pid="' + p.id + '"] img');
+      if (node) node.style.opacity = p.op;
+    });
+
+    /* 빠른 배치 */
+    el.pLastPage.addEventListener('click', presetLastPage);
+    el.pAllPages.addEventListener('click', presetAllPages);
+    el.pThisPage.addEventListener('click', presetThisPage);
+
+    /* 저장 */
+    el.saveBtn.addEventListener('click', savePdf);
+    el.saveTop.addEventListener('click', savePdf);
+    el.sbSave.addEventListener('click', savePdf);
+    el.resetBtn.addEventListener('click', resetAll);
+
+    /* 모달 */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-modal]'), function (b) {
+      b.addEventListener('click', function () {
+        var m = $(b.getAttribute('data-modal') === 'privacy' ? 'modalPrivacy' : 'modalAbout');
+        if (m && m.showModal) m.showModal();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (b) {
+      b.addEventListener('click', function () {
+        var d = b.closest('dialog');
+        if (d) d.close();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('dialog.modal'), function (d) {
+      d.addEventListener('click', function (e) {
+        if (e.target === d) d.close();
+      });
+    });
+
+    /* 광고 */
+    var adHidden = false;
+    try { adHidden = localStorage.getItem(AD_KEY) === '1'; } catch (e) {}
+    function paintAd() {
+      el.adCard.classList.toggle('is-hidden', false);
+      el.adToggle.textContent = adHidden ? '다시 보기' : '숨기기';
+      el.adSlot.style.display = adHidden ? 'none' : '';
+      if (!adHidden && AD_SLOT_ID && !el.adSlot.querySelector('ins')) {
+        el.adSlot.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9437997408751622" data-ad-slot="' + AD_SLOT_ID + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* 무시 */ }
+      }
+    }
+    el.adToggle.addEventListener('click', function () {
+      adHidden = !adHidden;
+      try { localStorage.setItem(AD_KEY, adHidden ? '1' : '0'); } catch (e) {}
+      paintAd();
+    });
+    paintAd();
+
+    /* 창 크기 변경 */
+    var rt = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        if (S.pdf && !S.busy) renderPage(S.page);
+      }, 220);
+    });
+
+    /* 브라우저가 파일을 열지 않도록 */
+    ['dragover', 'drop'].forEach(function (t) {
+      document.addEventListener(t, function (e) { e.preventDefault(); });
+    });
+
+    /* 키보드: 도장 미세 이동 */
+    document.addEventListener('keydown', function (e) {
+      var p = activePlace();
+      if (!p || S.busy) return;
+      if (document.activeElement && /input|textarea/i.test(document.activeElement.tagName)) return;
+      var step = e.shiftKey ? 0.02 : 0.004;
+      var used = true;
+      if (e.key === 'ArrowLeft') p.x = clamp(p.x - step, 0, 1);
+      else if (e.key === 'ArrowRight') p.x = clamp(p.x + step, 0, 1);
+      else if (e.key === 'ArrowUp') p.y = clamp(p.y - step, 0, 1);
+      else if (e.key === 'ArrowDown') p.y = clamp(p.y + step, 0, 1);
+      else if (e.key === 'Delete' || e.key === 'Backspace') { deleteGroup(p.gid); used = true; }
+      else used = false;
+      if (used) {
+        e.preventDefault();
+        var node = el.stampLayer.querySelector('.sn[data-pid="' + p.id + '"]');
+        if (node) {
+          node.style.left = (p.x * 100) + '%';
+          node.style.top = (p.y * 100) + '%';
+        }
+      }
+    });
+
+    updateNav();
+    syncSizeUI();
+    renderPlaceList();
+  }
+
+  function updateNodeSizeText(p) {
+    var st = getStamp(p.stampId);
+    var wCm = p.w * pageWcm(p.page);
+    el.sizeCm.textContent = wCm.toFixed(2) + 'cm';
+    el.sizeH.textContent = (wCm * (st ? st.asp : 1)).toFixed(2) + 'cm';
+  }
+
+  window.__zp = { get S() { return S; } };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
