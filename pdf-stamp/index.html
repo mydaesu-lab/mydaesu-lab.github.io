@@ -1403,6 +1403,10 @@
       vaultId: opts.vaultId || null,
       blob: blob, mime: mime, size: blob.size
     };
+    if (opts.vaultId) {
+      if (typeof opts.bg === 'boolean') st.bg = opts.bg && !!imgData;
+      if (opts.th) st.th = clamp(opts.th, 180, 252);
+    }
     processStamp(st);
     S.stamps.push(st);
     S.activeStampId = st.id;
@@ -1730,6 +1734,7 @@
         mime: st.mime || st.blob.type || 'image/png',
         size: st.blob.size,
         w: st.ow || st.w, h: st.oh || st.h,
+        bg: !!st.bg, th: st.th,
         thumb: makeVaultThumb(st),
         savedAt: Date.now()
       };
@@ -1827,7 +1832,8 @@
       renderVault();
       return;
     }
-    await addStampBlob(it.blob, it.name + extOf(it.mime), it.mime, { vault: true, vaultId: id });
+    await addStampBlob(it.blob, it.name + extOf(it.mime), it.mime,
+      { vault: true, vaultId: id, bg: typeof it.bg === 'boolean' ? it.bg : undefined, th: it.th });
   }
 
   function openVaultView(id) {
