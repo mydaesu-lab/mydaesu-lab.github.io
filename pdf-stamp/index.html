@@ -1191,17 +1191,8 @@
   function buildPages() {
     S.pages = [];
     for (var i = 0; i < S.n; i++) {
-      var pg = S.pdf.getPage(i);
-      var sz = pg.getSize();
-      var rot = ((pg.getRotation().angle % 360) + 360) % 360;
-      var quarter = (rot === 90 || rot === 270);
-      S.pages.push({
-        i: i,
-        w: sz.width, h: sz.height,
-        rot: rot,
-        vw: quarter ? sz.height : sz.width,
-        vh: quarter ? sz.width : sz.height
-      });
+      var g = geomOf(S.pdf.getPage(i));
+      S.pages.push({ i: i, w: g.w, h: g.h, rot: g.rot, vw: g.vw, vh: g.vh });
     }
   }
 
@@ -2314,23 +2305,55 @@
   /* =========================================================
      9. 저장 (pdf-lib)
      ========================================================= */
+  /* 페이지의 표시 영역과 회전.
+     pdf.js(및 대부분의 PDF 뷰어)는 MediaBox가 아니라 CropBox 기준으로 페이지를 그린다.
+     미리보기 좌표를 PDF 좌표로 옮길 때도 같은 기준(CropBox)을 써야 도장이 같은 자리에 찍힌다. */
   function geomOf(pg) {
-    var sz = pg.getSize();
+    var b = null;
+    try { b = pg.getCropBox(); } catch (e) { b = null; }
+    if (!b || !(b.width > 0) || !(b.height > 0)) {
+      var sz = pg.getSize();
+      b = { x: 0, y: 0, width: sz.width, height: sz.height };
+    }
     var rot = ((pg.getRotation().angle % 360) + 360) % 360;
     var quarter = (rot === 90 || rot === 270);
     return {
-      w: sz.width, h: sz.height, rot: rot,
-      vw: quarter ? sz.height : sz.width,
-      vh: quarter ? sz.width : sz.height
+      bx: b.x || 0, by: b.y || 0,
+      w: b.width, h: b.height, rot: rot,
+      vw: quarter ? b.height : b.width,
+      vh: quarter ? b.width : b.height
     };
   }
 
-  /* 화면 좌표(좌상단 기준, y 아래로) → PDF 사용자 좌표(좌하단 기준, y 위로) */
+  /* 화면 좌표(좌상단 기준, y 아래로) → PDF 사용자 좌표(좌하단 기준, y 위로)
+     pdf.js 뷰포트 변환(CropBox 원점 오프셋 + 페이지 회전)의 역변환. */
   function visualToUser(g, vx, vy) {
-    if (g.rot === 90) return { x: vy, y: vx };
-    if (g.rot === 180) return { x: g.w - vx, y: g.h - vy };
-    if (g.rot === 270) return { x: g.h - vy, y: g.w - vx };
-    return { x: vx, y: g.h - vy };
+    if (g.rot === 90) return { x: g.bx + vy, y: g.by + vx };
+    if (g.rot === 180) return { x: g.bx + g.w - vx, y: g.by + vy };
+    if (g.rot === 270) return { x: g.bx + g.w - vy, y: g.by + g.h - vx };
+    return { x: g.bx + vx, y: g.by + g.h - vy };
+  }
+
+  /* 기존 콘텐츠 스트림 격리.
+     스캔본·한글(HWP) 내보내기 PDF는 콘텐츠 스트림 끝에 q/Q 없이 cm(좌표 변환)나
+     W(클리핑)가 남아 있는 경우가 많다. pdf-lib는 도장을 기존 스트림 '뒤'에 덧붙이므로
+     그 변환이 이어지면 도장이 화면 밖으로 날아가거나 0크기로 줄어 안 보인다.
+     페이지당 한 번, 기존 스트림을 q … Q 로 감싸 격리한다. */
+  function isolateContent(pg) {
+    if (!pg || !pg.node) return;
+    var node = pg.node;
+    try {
+      if (node.normalized) return;
+      /* pdf-lib normalize(): Contents 를 배열로 정규화하고
+         autoNormalizeCTM 로 기존 스트림을 q … Q 로 감싼다. */
+      if (typeof node.normalize === 'function') { node.normalize(); return; }
+      node.normalizedEntries();
+      var ctx = pg.doc.context;
+      node.wrapContentStreams(
+        ctx.register(ctx.stream('q\n')),
+        ctx.register(ctx.stream('\nQ\n'))
+      );
+    } catch (e) {}
   }
 
   function outName() {
@@ -2347,11 +2370,13 @@
       var pages = doc.getPages();
       var emb = {};
       var drawn = 0;
+      var isolated = {};
       for (var i = 0; i < S.places.length; i++) {
         var p = S.places[i];
         var st = getStamp(p.stampId);
         var pg = pages[p.page - 1];
         if (!st || !pg) continue;
+        if (!isolated[p.page]) { isolateContent(pg); isolated[p.page] = 1; }
         if (!emb[st.id]) emb[st.id] = await doc.embedPng(st.url);
         var g = geomOf(pg);
         var wPt = p.w * g.vw;
