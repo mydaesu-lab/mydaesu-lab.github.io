@@ -2059,7 +2059,7 @@
   function renameVaultItem(id) {
     var it = findVault(id);
     if (!it) return;
-    var v = window.prompt('보관함에 저장할 도장 이름 (예: 삼흥이엔티 법인인감)', it.name);
+    var v = window.prompt('보관함에 저장할 도장 이름 (예: 회사 법인인감)', it.name);
     if (v === null) return;
     v = String(v).replace(/\s+/g, ' ').trim().slice(0, VAULT_MAX_NAME);
     if (!v) { toast('이름을 비워 둘 수 없어요'); return; }
