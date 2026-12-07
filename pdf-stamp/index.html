@@ -2854,7 +2854,10 @@
         }
         drawn++;
       }
-      if (!drawn) throw new Error(skipped ? '저장할 내용이 없어요 — 빈 글자 상자는 빠집니다' : '저장할 개체가 없어요');
+      if (!drawn) {
+        toast(skipped ? '빈 글자 상자만 있어 저장할 내용이 없어요 — 글자를 적거나 다른 개체를 놓아 주세요' : '저장할 개체가 없어요');
+        return;
+      }
       doc.setModificationDate(new Date());
       var out = await doc.save();
       download(out, outName(), 'application/pdf');
