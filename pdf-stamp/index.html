@@ -480,9 +480,22 @@
   .pg-now input:focus{outline:none;border-color:#8b86ff;box-shadow:0 0 0 2px rgba(91,87,240,.16)}
   .pg-now span{font-size:11px;font-weight:700;color:var(--muted)}
   .viewer-meta{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .zoom-nav{display:flex;align-items:center;gap:3px;background:#f2f3f9;border-radius:10px;padding:3px}
+  .zoom-pct{width:auto;min-width:50px;padding:0 7px;font-size:11.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .zoom-quick{display:flex;align-items:center;gap:3px}
+  .zoom-q{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;font:inherit;font-size:10.5px;font-weight:800;color:#6b7183;cursor:pointer;white-space:nowrap;line-height:1.25;font-variant-numeric:tabular-nums;transition:border-color .14s,background .14s,color .14s}
+  .zoom-q:hover:not(:disabled){border-color:#cdc8ff;color:#4b45c9;background:#fbfaff}
+  .zoom-q.is-on{border-color:#a9a2ff;background:#f5f3ff;color:#4b45c9;box-shadow:0 0 0 2px rgba(91,87,240,.12)}
+  .zoom-q:disabled{opacity:.45;cursor:default}
 
-  .page-area{position:relative;display:flex;justify-content:center;align-items:flex-start;background:#eef0f6;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:340px;overflow:hidden}
-  .page-wrap{position:relative;background:#fff;border-radius:2px;box-shadow:0 8px 22px rgba(20,24,60,.14);touch-action:none;flex:0 0 auto}
+  .page-area{position:relative;background:#eef0f6;border:1px solid var(--line);border-radius:14px;padding:0;min-height:340px;overflow:hidden}
+  .page-scroll{overflow:auto;padding:12px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c3c7d6 transparent}
+  .page-scroll::-webkit-scrollbar{width:10px;height:10px}
+  .page-scroll::-webkit-scrollbar-thumb{background:#c3c7d6;border-radius:8px;border:2px solid #eef0f6}
+  .page-scroll::-webkit-scrollbar-thumb:hover{background:#aeb3c6}
+  .page-scroll::-webkit-scrollbar-track{background:transparent}
+  .page-wrap{position:relative;margin:0 auto;background:#fff;border-radius:2px;box-shadow:0 8px 22px rgba(20,24,60,.14);touch-action:none;flex:0 0 auto}
+  .page-wrap.is-zoom{touch-action:pan-x pan-y}
   .page-wrap canvas{display:block;width:100%;height:100%;border-radius:2px}
   .stamp-layer{position:absolute;inset:0;pointer-events:none}
 
@@ -580,9 +593,12 @@
     .page-area{min-height:300px}
   }
   @media (max-width:640px){
-    .page-area{padding:8px;min-height:250px}
+    .page-scroll{padding:8px}
+    .page-area{min-height:250px}
     .viewer-meta{margin-left:0;font-size:10px}
     .viewer-bar{gap:5px}
+    .zoom-q{padding:4px 7px;font-size:10px}
+    .zoom-pct{min-width:46px;font-size:11px}
     .presets{gap:5px}
     .preset{padding:7px 4px 6px}
     .stamp-grid{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
@@ -754,16 +770,28 @@
               </div>
               <button class="pg-btn" type="button" id="nextPage" aria-label="다음 페이지" disabled>▶</button>
             </div>
+            <div class="zoom-nav" role="group" aria-label="미리보기 확대·축소">
+              <button class="pg-btn" type="button" id="zoomOut" aria-label="축소" title="축소">−</button>
+              <button class="pg-btn zoom-pct" type="button" id="zoomPct" aria-label="배율" title="눌러서 맞춤(100%)으로">100%</button>
+              <button class="pg-btn" type="button" id="zoomIn" aria-label="확대" title="확대">+</button>
+            </div>
+            <div class="zoom-quick" id="zoomQuick" role="group" aria-label="빠른 배율">
+              <button class="zoom-q is-on" type="button" data-zoom="1">맞춤</button>
+              <button class="zoom-q" type="button" data-zoom="1.5">150%</button>
+              <button class="zoom-q" type="button" data-zoom="2">200%</button>
+            </div>
             <span class="viewer-meta" id="viewerMeta">—</span>
           </div>
           <div class="page-area" id="pageArea">
-            <div class="page-wrap" id="pageWrap">
-              <canvas id="pageCanvas" aria-label="PDF 페이지 미리보기"></canvas>
-              <div class="stamp-layer" id="stampLayer"></div>
+            <div class="page-scroll" id="pageScroll">
+              <div class="page-wrap" id="pageWrap">
+                <canvas id="pageCanvas" aria-label="PDF 페이지 미리보기"></canvas>
+                <div class="stamp-layer" id="stampLayer"></div>
+              </div>
             </div>
             <div class="page-loading" id="pageLoading"><div><div class="spin" aria-hidden="true"></div>페이지를 그리고 있어요…</div></div>
           </div>
-          <p class="viewer-hint"><b>도구를 골라 페이지를 누르면</b> 그 자리에 놓입니다. 놓은 개체는 <b>끌어서</b> 옮기고, <b>모서리 손잡이</b>(또는 두 손가락)로 크기를 바꾸세요. 화면에서 작아 보여도 저장은 지정한 cm 그대로 됩니다.</p>
+          <p class="viewer-hint"><b>도구를 골라 페이지를 누르면</b> 그 자리에 놓입니다. 놓은 개체는 <b>끌어서</b> 옮기고, <b>모서리 손잡이</b>(또는 두 손가락)로 크기를 바꾸세요. <b>확대(+)</b>해도 저장 위치·크기는 그대로입니다.</p>
         </div>
       </div>
     </div>
@@ -1223,10 +1251,13 @@
   /* 개체 종류: stamp(도장·서명) · tape(수정테이프) · text(글자) · mark(체크·기호) */
   var KIND_RANK = { tape: 0, text: 1, mark: 1, stamp: 2 };   // 저장 레이어 순서
   var TEXT_PX_PER_PT = 4;                                     // 글자 캔버스 4배 해상도
+  var ZOOM_MIN = 0.5, ZOOM_MAX = 2.5, ZOOM_STEP = 0.25;       // 미리보기 배율 (1 = 화면 맞춤)
+  var MAX_CANVAS_W = 4200;                                    // 확대 시 캔버스 메모리 상한(px)
 
   var S = {
     name: '', bytes: null, pdf: null, n: 0, pages: [],
     page: 1,
+    zoom: 1,
     pdfjsDoc: null, pdfjsLoading: null, renderTask: null, renderSeq: 0,
     objs: [], places: [], ord: 1,
     activeObjId: null, activePlaceId: null,
@@ -1241,6 +1272,7 @@
   var el = {
     stageEmpty: $('stageEmpty'), stageEmptyBtn: $('stageEmptyBtn'), resetBtn: $('resetBtn'),
     viewer: $('viewer'), pageArea: $('pageArea'), pageWrap: $('pageWrap'), canvas: $('pageCanvas'),
+    pageScroll: $('pageScroll'), zoomOut: $('zoomOut'), zoomIn: $('zoomIn'), zoomPct: $('zoomPct'), zoomQuick: $('zoomQuick'),
     stampLayer: $('stampLayer'), pageLoading: $('pageLoading'),
     prevPage: $('prevPage'), nextPage: $('nextPage'), pageNum: $('pageNum'), pageTotal: $('pageTotal'),
     viewerMeta: $('viewerMeta'), pageChip: $('pageChip'),
@@ -1369,6 +1401,7 @@
       S.bytes = bytes; S.pdf = doc; S.n = n; S.name = file.name; S.page = 1;
       S.pdfjsDoc = null; S.pdfjsLoading = null; S.places = []; S.activePlaceId = null;
       buildPages();
+      resetZoom();
 
       el.stageEmpty.classList.add('is-hidden');
       el.viewer.classList.remove('is-hidden');
@@ -1440,24 +1473,33 @@
       var vp0 = page.getViewport({ scale: 1 });
       var rect = el.pageArea.getBoundingClientRect();
       var pad = window.innerWidth <= 640 ? 16 : 24;
-      var maxW = Math.max(140, rect.width - pad);
+      /* pageArea 테두리(2px)까지 빼서 100%에서 스크롤바가 생기지 않게 한다 */
+      var maxW = Math.max(140, rect.width - pad - 2);
       var vh = window.innerHeight;
       var maxH = window.innerWidth <= 1080
         ? Math.min(vh * 0.66, 620)
         : Math.min(vh - 300, 720);
       maxH = Math.max(maxH, 240);
-      var sc = Math.min(maxW / vp0.width, maxH / vp0.height);
-      sc = Math.max(sc, 0.08);
+      /* 100%(맞춤) 배율: 페이지가 스테이지 안에 들어오는 배율 */
+      var fit = Math.min(maxW / vp0.width, maxH / vp0.height);
+      fit = Math.max(fit, 0.05);
+      /* 확대·축소: CSS 크기는 fit×zoom, 캔버스는 기기 픽셀 비율만큼 더 크게 그려 선명하게 */
+      var cssScale = fit * (S.zoom || 1);
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var vp = page.getViewport({ scale: sc * dpr });
+      var rs = cssScale * dpr;
+      if (vp0.width * rs > MAX_CANVAS_W) rs = MAX_CANVAS_W / vp0.width;
+      var vp = page.getViewport({ scale: rs });
       var c = el.canvas, ctx = c.getContext('2d');
       c.width = Math.round(vp.width);
       c.height = Math.round(vp.height);
-      var cssW = vp.width / dpr, cssH = vp.height / dpr;
+      var cssW = vp0.width * cssScale;
+      var cssH = vp0.height * cssScale;
       c.style.width = cssW + 'px';
       c.style.height = cssH + 'px';
       el.pageWrap.style.width = cssW + 'px';
       el.pageWrap.style.height = cssH + 'px';
+      /* 스테이지는 100% 높이에서 멈추고, 확대한 페이지는 그 안에서 스크롤된다 */
+      if (el.pageScroll) el.pageScroll.style.maxHeight = Math.ceil(vp0.height * fit) + 30 + 'px';
       if (S.renderTask) { try { S.renderTask.cancel(); } catch (e) {} }
       S.renderTask = page.render({ canvasContext: ctx, viewport: vp });
       await S.renderTask.promise;
@@ -1491,6 +1533,63 @@
     el.saveHint.textContent = S.n
       ? '파일명: ' + outName() + ' · 원본 PDF는 그대로 남습니다'
       : '파일명: 원본이름_도장.pdf · 원본 PDF는 그대로 남습니다';
+  }
+
+  /* =========================================================
+     3b. 확대 · 축소
+     배율은 '화면 맞춤'을 100%로 본다. 좌표는 모두 페이지 비율(fx, fy, w)로 저장되므로
+     배율이 달라도 같은 자리·같은 cm로 저장된다. 여기서는 미리보기 CSS 크기만 키운다.
+     ========================================================= */
+  function zoomPctText() { return Math.round((S.zoom || 1) * 100) + '%'; }
+
+  function syncZoomUI() {
+    var z = S.zoom || 1;
+    if (el.zoomPct) el.zoomPct.textContent = zoomPctText();
+    if (el.zoomIn) el.zoomIn.disabled = !S.pdf || z >= ZOOM_MAX - 0.001;
+    if (el.zoomOut) el.zoomOut.disabled = !S.pdf || z <= ZOOM_MIN + 0.001;
+    if (el.zoomQuick) {
+      Array.prototype.forEach.call(el.zoomQuick.children, function (b) {
+        b.classList.toggle('is-on', Math.abs(parseFloat(b.getAttribute('data-zoom')) - z) < 0.001);
+      });
+    }
+    if (el.pageWrap) el.pageWrap.classList.toggle('is-zoom', z > 1.001);
+  }
+
+  /* 확대·축소 후에도 보던 자리가 화면 가운데 남도록 스크롤 보정 */
+  function zoomAnchor() {
+    var sc = el.pageScroll, w = el.pageWrap;
+    if (!sc || !w) return null;
+    var sr = sc.getBoundingClientRect(), wr = w.getBoundingClientRect();
+    if (!wr.width || !wr.height) return null;
+    return {
+      fx: clamp((sr.left + sc.clientLeft + sc.clientWidth / 2 - wr.left) / wr.width, 0, 1),
+      fy: clamp((sr.top + sc.clientTop + sc.clientHeight / 2 - wr.top) / wr.height, 0, 1)
+    };
+  }
+  function zoomAnchorBack(a) {
+    var sc = el.pageScroll, w = el.pageWrap;
+    if (!sc || !w || !a) return;
+    var sr = sc.getBoundingClientRect(), wr = w.getBoundingClientRect();
+    sc.scrollLeft += (wr.left + a.fx * wr.width) - (sr.left + sc.clientLeft + sc.clientWidth / 2);
+    sc.scrollTop += (wr.top + a.fy * wr.height) - (sr.top + sc.clientTop + sc.clientHeight / 2);
+  }
+
+  function setZoom(z) {
+    if (!S.pdf) return;
+    z = clamp(Math.round(z * 100) / 100, ZOOM_MIN, ZOOM_MAX);
+    if (Math.abs(z - (S.zoom || 1)) < 0.005) { syncZoomUI(); return; }
+    var a = zoomAnchor();
+    S.zoom = z;
+    syncZoomUI();
+    var job = renderPage(S.page);
+    if (job && job.then) job.then(function () { zoomAnchorBack(a); }, function () {});
+    track('pdf_stamp_zoom', { zoom: Math.round(z * 100) });
+  }
+
+  function resetZoom() {
+    S.zoom = 1;
+    if (el.pageScroll) { el.pageScroll.scrollTop = 0; el.pageScroll.scrollLeft = 0; }
+    syncZoomUI();
   }
 
   /* =========================================================
@@ -2888,6 +2987,9 @@
     S.bytes = null; S.pdf = null; S.n = 0; S.pages = []; S.page = 1;
     S.pdfjsDoc = null; S.pdfjsLoading = null; S.name = '';
     S.objs = []; S.places = []; S.activeObjId = null; S.activePlaceId = null; S.ord = 1;
+    S.zoom = 1;
+    if (el.pageScroll) { el.pageScroll.scrollTop = 0; el.pageScroll.scrollLeft = 0; el.pageScroll.style.maxHeight = ''; }
+    syncZoomUI();
     el.viewer.classList.add('is-hidden');
     el.stageEmpty.classList.remove('is-hidden');
     el.pdfInfo.classList.add('is-hidden');
@@ -3178,6 +3280,17 @@
       if (e.key === 'Enter') { e.preventDefault(); el.pageNum.blur(); }
     });
 
+    /* 확대 · 축소 */
+    if (el.zoomIn) el.zoomIn.addEventListener('click', function () { setZoom((S.zoom || 1) + ZOOM_STEP); });
+    if (el.zoomOut) el.zoomOut.addEventListener('click', function () { setZoom((S.zoom || 1) - ZOOM_STEP); });
+    if (el.zoomPct) el.zoomPct.addEventListener('click', function () { setZoom(1); });
+    if (el.zoomQuick) {
+      el.zoomQuick.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-zoom]') : null;
+        if (b) setZoom(parseFloat(b.getAttribute('data-zoom')));
+      });
+    }
+
     /* 크기 */
     el.sizeRange.addEventListener('input', function () { setActiveCm(+el.sizeRange.value); });
     el.sizePct.addEventListener('input', function () {
@@ -3319,6 +3432,7 @@
 
     updateNav();
     syncSizeUI();
+    syncZoomUI();
     renderPlaceList();
   }
 
