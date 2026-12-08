@@ -5073,6 +5073,81 @@
     }
   }
 
+  /* ---------- 처음 한 번만: 잃어버린 공고 메모 3건 되살리기 ----------
+     PC에서 넣어 둔 사진·메모가 사라져 다시 타이핑하지 않게, 이 페이지를 처음 열 때
+     report.entries가 비어 있으면 메모 3건을 넣어 둔다.
+     - report.seeded 표시가 남으면 다시는 넣지 않는다(사용자가 지워도 되살아나지 않게).
+     - 폼 값은 제목과 기타(메모)만 넣고, 사진은 넣지 않는다(사용자가 직접 올린다).
+     - 저장 시각은 사용자가 처음 입력한 시각(2026-12-08 15:16)으로 둔다. */
+  const SEED_KEY = "report.seeded";
+  const SEED_AT = "2026-12-08T15:16:00+09:00";
+  const SEED_ITEMS = [
+    {
+      id: "seed-20261208-1",
+      title: "① 평택에코센터 A권역",
+      memo: [
+        "낙찰하한율 77.995% 218,386원",
+        "대형폐기물",
+        "대당 8~10톤",
+        "상차 운반 처리",
+        "단독 또는 공동이행 허용",
+        "입찰기한 12월15일 10시까지",
+        "A권역 포함 안중 청북",
+        "B권역 진위 평택시 삼봉로",
+        "2개 입찰"
+      ].join("\n")
+    },
+    {
+      id: "seed-20261208-2",
+      title: "② 오산시 폐합성수지류",
+      memo: [
+        "낙찰하한율 77.995% 173,389원",
+        "대형폐기물",
+        "대당 8~10톤",
+        "운반 처리 상하차 준다곰함",
+        "단독 또는 분담이행 허용",
+        "입찰기한 12월14일 10시까지"
+      ].join("\n")
+    },
+    {
+      id: "seed-20261208-3",
+      title: "③ 용인시 구석적환장 생활폐기물",
+      memo: [
+        "낙찰하한율 77.995% 140,391원",
+        "생활폐기물",
+        "대당 12~13톤",
+        "운반해줌 처리만",
+        "공동이행만 허용(2~3개업체 편도거리 60KM이내)",
+        "입찰기한 12월15일 10시까지"
+      ].join("\n")
+    }
+  ];
+
+  function seedEntriesOnce() {
+    try {
+      if (get(SEED_KEY)) return;
+      let prev = [];
+      try {
+        const raw = get(ENTRY_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(arr)) prev = arr;
+      } catch (e) {
+        prev = [];
+      }
+      /* 이미 저장된 공고가 있으면 씨앗을 넣지 않고 표시만 남긴다(나중에 지워도 되살아나지 않게) */
+      if (prev.length === 0) {
+        const seeds = SEED_ITEMS.map((s) => {
+          const fields = {};
+          fields[K.title] = s.title;
+          fields[K.etc] = s.memo;
+          return { id: s.id, savedAt: SEED_AT, fields: fields, message: "", photos: [] };
+        });
+        localStorage.setItem(ENTRY_KEY, JSON.stringify(seeds.concat(prev).slice(0, ENTRY_MAX)));
+      }
+      localStorage.setItem(SEED_KEY, "2026-12-08");
+    } catch (e) {}
+  }
+
   /* ---------- 6번 카드(사진·메모) 연동 ----------
      카드 6이 window.pnBridge 로 내놓는 작은 창구로 지금 사진을 읽고, 불러올 때 바꿔 끼운다. */
   function pnBridge() { return window.pnBridge || null; }
@@ -6151,6 +6226,7 @@
 
   /* ---------- init ---------- */
   loadSaved();
+  seedEntriesOnce();
   loadEntries();
   renderOfficeChips();
   syncAll();
