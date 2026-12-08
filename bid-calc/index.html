@@ -2421,270 +2421,6 @@
       <p class="foot-note" id="refFootnote"></p>
     </section>
 
-    <!-- FULL: 대표님 보고 문구 만들기 -->
-    <section class="card rp-card" id="reportCard" style="grid-column: 1 / -1;">
-      <div class="card-title">
-        <span>5. 대표님 보고 문구 만들기</span>
-        <span class="preset-badge">카톡에 붙여넣기</span>
-      </div>
-
-      <div class="rp-layout">
-        <div class="rp-form">
-          <p class="rp-saved-at" id="rpSavedAt" hidden></p>
-          <div class="fields">
-            <!-- 공고번호 | 발주처 -->
-            <div class="rp-pair">
-              <div class="field">
-                <div class="rp-label-row">
-                  <label for="rpNo">공고번호</label>
-                  <a class="rp-auto-link" id="rpAutoLink" href="prompt:폐기물 계산기에서 내가 넣은 공고번호로 공고를 조회해 제목·발주처·용역예정금액·기초금액·낙찰하한율·부가세·처리예정량·용역기간·성상·운반·입찰서제출기간까지 채워 줘">🔎 자동 채우기</a>
-                </div>
-                <input id="rpNo" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="R26BK01878879-000">
-              </div>
-              <div class="field">
-                <label for="rpOffice">발주처</label>
-                <input id="rpOffice" type="text" autocomplete="off" placeholder="평택시">
-              </div>
-            </div>
-
-            <div class="rp-office-chips">
-              <div class="rp-chips" id="rpOfficeChips"></div>
-            </div>
-
-            <!-- 제목 -->
-            <div class="field full">
-              <label for="rpTitle">제목</label>
-              <input id="rpTitle" type="text" autocomplete="off" placeholder="2027년 평택에코센터 반입불가 폐기물(가연성 혼합류) 처리 용역 A권역">
-            </div>
-
-            <!-- 입찰서제출기간 -->
-            <div class="field full">
-              <span class="rp-group-label" id="rpBidPeriodLabel">입찰서제출기간</span>
-              <div class="rp-dates stacked" role="group" aria-labelledby="rpBidPeriodLabel">
-                <span class="rp-date-cell">
-                  <span class="rp-date-cap">시작</span>
-                  <span class="rp-date-box">
-                    <input id="rpBidStart" type="datetime-local" step="60" autocomplete="off" aria-label="입찰서제출기간 시작">
-                    <button class="rp-pick" type="button" data-pick="rpBidStart" aria-label="입찰서제출기간 시작 달력 열기" title="달력에서 고르기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="3.4" y="5" width="17.2" height="15.6" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 9.8h16.8" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 3.2v3.2M15.8 3.2v3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-                  </span>
-                </span>
-                <span class="rp-tilde" aria-hidden="true">~</span>
-                <span class="rp-date-cell">
-                  <span class="rp-date-cap">마감</span>
-                  <span class="rp-date-box">
-                    <input id="rpBidEnd" type="datetime-local" step="60" autocomplete="off" aria-label="입찰서제출기간 마감">
-                    <button class="rp-pick" type="button" data-pick="rpBidEnd" aria-label="입찰서제출기간 마감 달력 열기" title="달력에서 고르기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="3.4" y="5" width="17.2" height="15.6" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 9.8h16.8" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 3.2v3.2M15.8 3.2v3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-                  </span>
-                </span>
-              </div>
-            </div>
-
-            <!-- 용역예정금액 -->
-            <div class="field full">
-              <label for="rpTotal">용역예정금액</label>
-              <span class="rp-unit">
-                <input id="rpTotal" type="text" inputmode="numeric" autocomplete="off" placeholder="1,649,913,000"><span>원</span>
-              </span>
-            </div>
-
-            <!-- 기초금액 | 낙찰하한율 -->
-            <div class="rp-pair">
-              <div class="field">
-                <label for="rpBase">기초금액 <span class="lab-unit">(원/톤)</span></label>
-                <input id="rpBase" type="text" inputmode="numeric" autocomplete="off" placeholder="280000">
-              </div>
-              <div class="field">
-                <label for="rpLower">낙찰하한율 <span class="lab-unit">(%)</span></label>
-                <input id="rpLower" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="77.995">
-              </div>
-            </div>
-
-            <div class="rp-lower-box" id="rpLowerBox" hidden>
-              <span class="rp-lower-cap">낙찰하한가 <span>(사정률 100% 기준)</span></span>
-              <strong class="rp-lower-val mono" id="rpLowerAmount"></strong>
-            </div>
-
-            <!-- 부가세 -->
-            <div class="field full">
-              <div class="rp-chips-row">
-                <div class="rp-chips" id="rpVatChips" role="group" aria-label="부가세">
-                  <button class="chip" type="button" data-val="포함">부가세 포함</button>
-                  <button class="chip" type="button" data-val="면세">면세</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- 처리예정량 | 대당톤수 -->
-            <div class="rp-pair">
-              <div class="field">
-                <label for="rpTreat">처리예정량</label>
-                <span class="rp-unit">
-                  <input id="rpTreat" type="text" inputmode="numeric" autocomplete="off" placeholder="5,767"><span>톤</span>
-                </span>
-              </div>
-              <div class="field">
-                <span class="rp-chips-label">대당톤수 <span class="lab-unit">(톤)</span></span>
-                <div class="rp-chips" id="rpTonChips" role="group" aria-label="대당톤수">
-                  <button class="chip" type="button" data-val="8톤">8톤</button>
-                  <button class="chip" type="button" data-val="9톤">9톤</button>
-                  <button class="chip" type="button" data-val="8~9톤">8~9톤</button>
-                </div>
-                <span class="rp-inline-input">
-                  <input id="rpTonEtc" type="text" autocomplete="off" placeholder="직접입력" aria-label="대당톤수 직접 입력">
-                </span>
-              </div>
-            </div>
-
-            <!-- 용역기간 -->
-            <div class="field full">
-              <span class="rp-group-label" id="rpPeriodLabel">용역기간</span>
-              <div class="rp-dates inline" role="group" aria-labelledby="rpPeriodLabel">
-                <span class="rp-date-cell">
-                  <span class="rp-date-cap">시작</span>
-                  <span class="rp-date-box">
-                    <input id="rpPeriodStart" type="date" autocomplete="off" aria-label="용역기간 시작">
-                    <button class="rp-pick" type="button" data-pick="rpPeriodStart" aria-label="용역기간 시작 달력 열기" title="달력에서 고르기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="3.4" y="5" width="17.2" height="15.6" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 9.8h16.8" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 3.2v3.2M15.8 3.2v3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-                  </span>
-                </span>
-                <span class="rp-tilde" aria-hidden="true">~</span>
-                <span class="rp-date-cell">
-                  <span class="rp-date-cap">종료</span>
-                  <span class="rp-date-box">
-                    <input id="rpPeriodEnd" type="date" autocomplete="off" aria-label="용역기간 종료">
-                    <button class="rp-pick" type="button" data-pick="rpPeriodEnd" aria-label="용역기간 종료 달력 열기" title="달력에서 고르기"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="3.4" y="5" width="17.2" height="15.6" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 9.8h16.8" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 3.2v3.2M15.8 3.2v3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-                  </span>
-                </span>
-              </div>
-            </div>
-
-            <!-- 성상 -->
-            <div class="field full">
-              <div class="rp-chips-row">
-                <span class="rp-chips-label inline">성상</span>
-                <div class="rp-chips" id="rpCategoryChips" role="group" aria-label="성상">
-                  <button class="chip" type="button" data-val="가연성 혼합류">가연성 혼합류</button>
-                  <button class="chip" type="button" data-val="폐합성수지류">폐합성수지류</button>
-                  <button class="chip" type="button" data-val="대형폐기물">대형폐기물</button>
-                  <button class="chip" type="button" data-val="생활폐기물">생활폐기물</button>
-                  <button class="chip" type="button" data-val="건설폐기물">건설폐기물</button>
-                  <button class="chip" type="button" data-val="기타">기타</button>
-                </div>
-              </div>
-              <div class="rp-other" id="rpCategoryOtherWrap" hidden>
-                <input id="rpCategoryEtc" type="text" autocomplete="off" placeholder="성상 직접 입력 (예: 폐타이어)">
-              </div>
-            </div>
-
-            <!-- 상차 | 운반 -->
-            <div class="rp-pair">
-              <div class="field">
-                <span class="rp-chips-label">상차</span>
-                <div class="rp-chips" id="rpLoadingChips" role="group" aria-label="상차">
-                  <button class="chip" type="button" data-val="현장 직상차">현장 직상차</button>
-                  <button class="chip" type="button" data-val="적환장 경유">적환장 경유</button>
-                  <button class="chip" type="button" data-val="중계 후 상차">중계 후 상차</button>
-                  <button class="chip" type="button" data-val="기타">기타</button>
-                </div>
-                <div class="rp-other" id="rpLoadingOtherWrap" hidden>
-                  <input id="rpLoadingEtc" type="text" autocomplete="off" placeholder="상차 방법 직접 입력">
-                </div>
-              </div>
-              <div class="field">
-                <div class="rp-label-row">
-                  <span class="rp-chips-label">운반</span>
-                  <span class="rp-inline-input">
-                    <input id="rpDistance" type="text" inputmode="decimal" autocomplete="off" placeholder="거리" aria-label="운반 거리(km)"><span>km</span>
-                  </span>
-                </div>
-                <div class="rp-chips" id="rpTransportChips" role="group" aria-label="운반">
-                  <button class="chip" type="button" data-val="자체 운반">자체 운반</button>
-                  <button class="chip" type="button" data-val="위탁 운반">위탁 운반</button>
-                  <button class="chip" type="button" data-val="기타">기타</button>
-                </div>
-                <div class="rp-other" id="rpTransportOtherWrap" hidden>
-                  <input id="rpTransportEtc" type="text" autocomplete="off" placeholder="운반 방법 직접 입력">
-                </div>
-              </div>
-            </div>
-
-            <!-- 기타(접이식) + 계산기 값 가져오기 -->
-            <div class="rp-tools">
-              <details class="rp-etc" id="rpEtcDetails">
-                <summary>
-                  <span class="rp-etc-title">기타</span>
-                  <span class="rp-etc-opt">(선택)</span>
-                  <span class="rp-etc-peek" id="rpEtcPeek"></span>
-                  <span class="rp-etc-cue" aria-hidden="true">▸</span>
-                </summary>
-                <textarea id="rpEtc" placeholder="예: 안전보건관리비 포함, 단가계약, 현장설명회 12/9 14시"></textarea>
-              </details>
-              <button class="copy-btn rp-import-btn" id="rpImport" type="button">↧ 계산기 값 가져오기</button>
-            </div>
-            <p class="rp-import-note" id="rpImportNote">2번 계산기에 기초금액을 넣으면 그 값을 가져와요.</p>
-          </div>
-
-          <!-- 저장 줄: 한 번에 모아 두고 마지막에 저장 -->
-          <div class="rp-save-row">
-            <button class="rp-save-btn main" id="rpSave" type="button">💾 저장</button>
-            <button class="rp-save-btn" id="rpSaveNew" type="button">＋ 저장하고 새 공고</button>
-            <button class="rp-save-btn ghost" id="rpReset2" type="button">초기화</button>
-            <label class="rp-autocopy" title="저장하면 완성 문구(+사진은 카톡용 한 장)를 클립보드로 복사"><input type="checkbox" id="rpAutoCopy" checked> 자동 복사</label>
-            <span class="rp-save-hint" aria-hidden="true">Ctrl+S로 저장</span>
-            <span class="rp-usage" id="rpUsage" title=""></span>
-          </div>
-
-          <!-- 작성한 공고 목록 -->
-          <div class="rp-entries" id="rpEntries">
-            <div class="rp-entries-head">
-              <button class="rp-entries-toggle" id="rpEntriesToggle" type="button" aria-expanded="true" aria-controls="rpEntriesBody">
-                <span class="rp-entries-cue" id="rpEntriesCue" aria-hidden="true">▾</span>
-                <span class="rp-entries-title">작성한 공고</span>
-                <span class="rp-entries-count" id="rpEntriesCount">(0건)</span>
-              </button>
-              <button class="copy-btn rp-entries-copyall" id="rpEntriesCopyAll" type="button" hidden>전체 복사</button>
-              <button class="copy-btn rp-entries-tool" id="rpEntriesExport" type="button" hidden>내보내기</button>
-              <button class="copy-btn rp-entries-tool" id="rpEntriesImport" type="button">가져오기</button>
-              <input type="file" id="rpImportFile" accept="application/json,.json" hidden>
-            </div>
-            <div class="rp-export-bar" id="rpExportBar" hidden>
-              <label class="rp-export-opt"><input type="checkbox" id="rpExportPhotos"> 사진도 포함</label>
-              <button class="rp-entry-btn primary" id="rpExportGo" type="button">내려받기</button>
-            </div>
-            <div class="rp-entries-body" id="rpEntriesBody">
-              <div class="rp-entry-undo" id="rpEntryUndo" hidden>
-                <span>공고를 지웠어요.</span>
-                <button class="rp-undo-inline" id="rpEntryUndoBtn" type="button">되돌리기</button>
-              </div>
-              <p class="rp-entries-empty" id="rpEntriesEmpty">아직 저장한 공고가 없어요</p>
-              <ul class="rp-entries-list" id="rpEntriesList" hidden></ul>
-              <div class="rp-copyout" id="rpCopyOut" hidden tabindex="-1"></div>
-            </div>
-            <p class="rp-entries-note" id="rpEntriesNote">사진·메모도 공고마다 함께 저장돼요</p>
-          </div>
-        </div>
-
-        <!-- 미리보기 (접이식) -->
-        <div class="rp-preview-col" id="rpPreviewCol" data-open="0" data-note="0">
-          <div class="rp-preview-head">
-            <button class="rp-preview-toggle" id="rpPrevToggle" type="button" aria-expanded="false" aria-controls="rpKakao">
-              <span class="rp-preview-title">💬 미리보기</span>
-              <span class="rp-kakao-count" id="rpCount"></span>
-              <span class="rp-preview-cue" id="rpPrevCue">펼치기</span>
-            </button>
-            <button class="rp-btn primary rp-btn-inline" id="rpCopy" type="button" disabled>문구 선택하기</button>
-            <button class="rp-btn rp-btn-inline" id="rpReset" type="button">초기화</button>
-            <button class="rp-undo-inline" id="rpUndo" type="button" hidden>되돌리기</button>
-          </div>
-          <div class="rp-kakao" id="rpKakao" hidden>
-            <div class="rp-preview is-empty" id="rpPreview" tabindex="-1"></div>
-          </div>
-          <div class="rp-foot">
-            <p class="rp-note" id="rpNote">문구를 선택한 뒤 길게 눌러 복사해서 그대로 대표님께 보내면 됩니다.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- FULL: 공고문 사진 + 메모 -->
     <section class="card pn-card" id="photoCard">
       <div class="pn-head">
@@ -2695,7 +2431,7 @@
         </button>
         <div class="pn-actions">
           <button class="copy-btn pn-copyall" id="pnCopyAll" type="button" hidden>메모 전체 복사</button>
-          <button class="pn-save" id="pnSaveBtn" type="button" data-save-label="💾 저장" title="폼과 지금 사진·메모를 이 공고로 저장" aria-label="폼과 지금 사진·메모를 이 공고로 저장">💾 저장</button>
+          <button class="pn-save" id="pnSaveBtn" type="button" data-save-label="💾 저장" title="지금 사진·메모를 이 공고로 저장" aria-label="지금 사진·메모를 이 공고로 저장">💾 저장</button>
           <div class="pn-tools">
             <div class="pn-font" role="group" aria-label="메모 글씨 크기">
               <button class="pn-fbtn" id="pnFontMinus" type="button" title="메모 글씨 작게" aria-label="메모 글씨 작게">A－</button>
@@ -2711,7 +2447,7 @@
         <div class="pn-send" id="pnSend" hidden>
           <button class="copy-btn pn-all" id="pnSaveAll" type="button" title="지금 사진·PDF를 한 장씩 내려받기">⤓ 사진 모두 저장</button>
           <button class="pn-kakao" id="pnKakao" type="button" title="사진과 메모를 한 장 이미지(JPG)로 만들어 내려받기">📤 카톡용 한 장</button>
-          <label class="pn-incl" title="맨 아래에 5번 카드의 완성 문구를 함께 담기"><input type="checkbox" id="pnInclMsg" checked> 문구도 포함</label>
+          <label class="pn-incl" id="pnInclWrap" title="맨 아래에 공고 문구를 함께 담기" hidden><input type="checkbox" id="pnInclMsg" checked> 문구도 포함</label>
         </div>
       </div>
 
@@ -2735,7 +2471,7 @@
   </div>
 </div>
 
-<!-- 화면 하단 고정 저장 바: 5번·6번 카드 어느 쪽을 보고 있어도 저장할 수 있다 -->
+<!-- 화면 하단 고정 저장 바: 6번 카드 사진·메모를 이 공고로 저장 -->
 <div class="sbar" id="saveBar" role="group" aria-label="공고 저장">
   <div class="sbar-in">
     <span class="sbar-last" id="sbarLast" aria-live="polite">아직 저장 전</span>
@@ -4103,8 +3839,11 @@
    읽지도 쓰지도 않는다. 저장소에 남아 있어도 그냥 무시한다.
 */
 (() => {
+  /* 5번 카드(대표님 보고 문구) 화면은 없앴다. 화면이 없어도 저장값(report.*)과
+     공고 저장·불러오기·카톡용 한 장 흐름은 그대로 돌도록, 폼 칸이 없으면
+     localStorage(report.*)를 읽고 쓰는 대역 칸을 쓴다. */
   const card = document.getElementById("reportCard");
-  if (!card) return;
+  const hasCard = !!card;
 
   const $ = (id) => document.getElementById(id);
 
@@ -4141,23 +3880,37 @@
     } catch (e) {}
   };
 
+  /* 화면에 칸이 없을 때 쓰는 대역 칸: 값은 report.* 저장값에서 읽고 그대로 쓴다.
+     (금액은 숫자만, 낙찰하한율은 소수 3자리까지 — 저장 형식 그대로) */
+  const fieldValue = (key, v) => (MONEY[key]
+    ? digits(v)
+    : (RATE[key] ? rateText(v) : String(v == null ? "" : v)));
+  const shimOf = (key) => ({
+    get value() {
+      const raw = get(K[key]);
+      return raw == null ? "" : fieldValue(key, raw);
+    },
+    set value(v) { put(K[key], fieldValue(key, v)); }
+  });
+  const formField = (id, key) => $(id) || shimOf(key);
+
   const fieldNode = {
-    no: $("rpNo"),
-    bidStart: $("rpBidStart"),
-    bidEnd: $("rpBidEnd"),
-    title: $("rpTitle"),
-    office: $("rpOffice"),
-    total: $("rpTotal"),
-    base: $("rpBase"),
-    lower: $("rpLower"),
-    treat: $("rpTreat"),
-    periodStart: $("rpPeriodStart"),
-    periodEnd: $("rpPeriodEnd"),
-    categoryEtc: $("rpCategoryEtc"),
-    loadingEtc: $("rpLoadingEtc"),
-    transportEtc: $("rpTransportEtc"),
-    distance: $("rpDistance"),
-    etc: $("rpEtc")
+    no: formField("rpNo", "no"),
+    bidStart: formField("rpBidStart", "bidStart"),
+    bidEnd: formField("rpBidEnd", "bidEnd"),
+    title: formField("rpTitle", "title"),
+    office: formField("rpOffice", "office"),
+    total: formField("rpTotal", "total"),
+    base: formField("rpBase", "base"),
+    lower: formField("rpLower", "lower"),
+    treat: formField("rpTreat", "treat"),
+    periodStart: formField("rpPeriodStart", "periodStart"),
+    periodEnd: formField("rpPeriodEnd", "periodEnd"),
+    categoryEtc: formField("rpCategoryEtc", "categoryEtc"),
+    loadingEtc: formField("rpLoadingEtc", "loadingEtc"),
+    transportEtc: formField("rpTransportEtc", "transportEtc"),
+    distance: formField("rpDistance", "distance"),
+    etc: formField("rpEtc", "etc")
   };
   /* 금액·수량 칸: 화면에는 천 단위 쉼표, 저장소에는 숫자만 */
   const MONEY = { total: 1, base: 1, treat: 1 };
@@ -4183,7 +3936,10 @@
     transport: $("rpTransportOtherWrap")
   };
 
-  const tonEtcEl = $("rpTonEtc");
+  const tonEtcEl = $("rpTonEtc") || {
+    get value() { return get(K.ton) || ""; },
+    set value(v) { put(K.ton, String(v == null ? "" : v)); }
+  };
   const DEFAULT_OFFICES = ["평택시", "고양시", "양주시", "양평군", "의정부시"];
   const DEFAULT_NOTE = "문구를 선택한 뒤 길게 눌러 복사해서 그대로 대표님께 보내면 됩니다.";
   const EMPTY_MSG = "공고 정보를 넣으면 여기에 카톡에 붙여넣을 문구가 바로 만들어져요.";
@@ -4369,7 +4125,8 @@
   function edited() {
     if (undoSnap) {
       undoSnap = null;
-      $("rpUndo").hidden = true;
+      const undoBtn = $("rpUndo");
+      if (undoBtn) undoBtn.hidden = true;
     }
   }
 
@@ -4545,15 +4302,19 @@
     updateLowerBox();
     const msg = buildMessage();
     const prev = $("rpPreview");
-    if (msg) {
-      prev.textContent = msg;
-      prev.classList.remove("is-empty");
-    } else {
-      prev.textContent = EMPTY_MSG;
-      prev.classList.add("is-empty");
+    if (prev) {
+      if (msg) {
+        prev.textContent = msg;
+        prev.classList.remove("is-empty");
+      } else {
+        prev.textContent = EMPTY_MSG;
+        prev.classList.add("is-empty");
+      }
     }
-    $("rpCount").textContent = msg ? `${msg.length}자` : "";
-    $("rpCopy").disabled = !msg;
+    const count = $("rpCount");
+    if (count) count.textContent = msg ? `${msg.length}자` : "";
+    const copyBtn = $("rpCopy");
+    if (copyBtn) copyBtn.disabled = !msg;
     /* 접힌 기타 칸은 저장된 값의 앞부분을 요약에 보여 준다 */
     const peek = $("rpEtcPeek");
     if (peek) {
@@ -4715,10 +4476,10 @@
     } catch (e) {}
   }
 
-  /* ---------- wiring ---------- */
+  /* ---------- wiring (5번 카드 화면이 있을 때만) ---------- */
   Object.keys(fieldNode).forEach((key) => {
     const n = fieldNode[key];
-    if (!n) return;
+    if (!n || typeof n.addEventListener !== "function") return;
     n.addEventListener("input", () => {
       if (RATE[key]) {
         const s = rateText(n.value);
@@ -4741,7 +4502,7 @@
      오른쪽 📅 버튼도 같은 동작. 실패하면 조용히 넘어간다. */
   DATE_KEYS.forEach((key) => {
     const n = fieldNode[key];
-    if (!n) return;
+    if (!n || typeof n.addEventListener !== "function") return;
     n.addEventListener("click", () => openPicker(n));
     n.addEventListener("change", () => {
       put(K[key], n.value);
@@ -4757,18 +4518,22 @@
     });
   });
 
-  tonEtcEl.addEventListener("input", () => {
-    const v = tonEtcEl.value.trim();
-    if (v) tonChip = "";
-    put(K.ton, v || tonChip);
-    syncTon();
-    edited();
-    render();
-  });
+  if (typeof tonEtcEl.addEventListener === "function") {
+    tonEtcEl.addEventListener("input", () => {
+      const v = tonEtcEl.value.trim();
+      if (v) tonChip = "";
+      put(K.ton, v || tonChip);
+      syncTon();
+      edited();
+      render();
+    });
+  }
 
   [["categoryEtc", "category"], ["loadingEtc", "loading"], ["transportEtc", "transport"]].forEach(([etcKey, key]) => {
-    fieldNode[etcKey].addEventListener("input", () => {
-      const v = fieldNode[etcKey].value.trim();
+    const etcNode = fieldNode[etcKey];
+    if (!etcNode || typeof etcNode.addEventListener !== "function") return;
+    etcNode.addEventListener("input", () => {
+      const v = etcNode.value.trim();
       if (v && choices[key] !== "기타") {
         choices[key] = "기타";
         put(K[key], "기타");
@@ -4778,8 +4543,10 @@
     });
   });
 
-  fieldNode.office.addEventListener("blur", () => rememberOffice(fieldNode.office.value));
-  fieldNode.office.addEventListener("change", () => rememberOffice(fieldNode.office.value));
+  if (typeof fieldNode.office.addEventListener === "function") {
+    fieldNode.office.addEventListener("blur", () => rememberOffice(fieldNode.office.value));
+    fieldNode.office.addEventListener("change", () => rememberOffice(fieldNode.office.value));
+  }
 
   /* 발주처 예시·최근 칩: 칸을 누르면 보이고, 벗어나면 숨긴다 */
   const officeChipRow = $("rpOfficeChips") ? $("rpOfficeChips").closest(".rp-office-chips") : null;
@@ -4817,6 +4584,7 @@
 
   Object.keys(CHIP_WRAP).forEach((key) => {
     if (key === "ton") return;
+    if (!CHIP_WRAP[key]) return;
     CHIP_WRAP[key].querySelectorAll("button.chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         const val = btn.dataset.val;
@@ -4829,32 +4597,38 @@
     });
   });
 
-  $("rpVatChips").querySelectorAll("button.chip").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const val = btn.dataset.val;
-      if (VAT_VALUES.indexOf(val) === -1) return;
-      vat = vat === val ? "" : val;
-      put(K.vat, vat);
-      syncVat();
-      edited();
-      render();
+  const vatWrap = $("rpVatChips");
+  if (vatWrap) {
+    vatWrap.querySelectorAll("button.chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.val;
+        if (VAT_VALUES.indexOf(val) === -1) return;
+        vat = vat === val ? "" : val;
+        put(K.vat, vat);
+        syncVat();
+        edited();
+        render();
+      });
     });
-  });
+  }
 
-  CHIP_WRAP.ton.querySelectorAll("button.chip").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const val = btn.dataset.val;
-      const wasOn = !tonEtcEl.value.trim() && tonChip === val;
-      tonChip = wasOn ? "" : val;
-      tonEtcEl.value = "";
-      put(K.ton, tonChip);
-      syncTon();
-      edited();
-      render();
+  if (CHIP_WRAP.ton) {
+    CHIP_WRAP.ton.querySelectorAll("button.chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.val;
+        const wasOn = !tonEtcEl.value.trim() && tonChip === val;
+        tonChip = wasOn ? "" : val;
+        tonEtcEl.value = "";
+        put(K.ton, tonChip);
+        syncTon();
+        edited();
+        render();
+      });
     });
-  });
+  }
 
-  $("rpImport").addEventListener("click", () => {
+  const rpImportBtnEl = $("rpImport");
+  if (rpImportBtnEl) rpImportBtnEl.addEventListener("click", () => {
     const c = currentCalc();
     if (!c) {
       setNote("2번 계산기에 기초금액을 먼저 넣어 주세요.", true);
@@ -4895,7 +4669,8 @@
     n.addEventListener("change", refreshImportHint);
   });
 
-  $("rpCopy").addEventListener("click", () => {
+  const rpCopyBtn = $("rpCopy");
+  if (rpCopyBtn) rpCopyBtn.addEventListener("click", () => {
     const msg = buildMessage();
     if (!msg) return;
     const btn = $("rpCopy");
@@ -4922,17 +4697,20 @@
     }
   });
 
-  $("rpReset").addEventListener("click", resetAction);
+  const rpResetBtn = $("rpReset");
+  if (rpResetBtn) rpResetBtn.addEventListener("click", resetAction);
 
-  $("rpUndo").addEventListener("click", () => {
-    if (!undoSnap) { $("rpUndo").hidden = true; return; }
+  const rpUndoBtn = $("rpUndo");
+  if (rpUndoBtn) rpUndoBtn.addEventListener("click", () => {
+    if (!undoSnap) { rpUndoBtn.hidden = true; return; }
     restore(undoSnap);
     undoSnap = null;
-    $("rpUndo").hidden = true;
+    rpUndoBtn.hidden = true;
     setNote("되돌렸어요.");
   });
 
-  $("rpAutoLink").addEventListener("click", (e) => {
+  const rpAutoLinkEl = $("rpAutoLink");
+  if (rpAutoLinkEl) rpAutoLinkEl.addEventListener("click", (e) => {
     if (!fieldNode.no.value.trim()) {
       e.preventDefault();
       setNote("공고번호를 먼저 넣어 주세요.", true);
@@ -5667,7 +5445,8 @@
     put(K.vat, "");
     currentEntryId = null;
     undoSnap = null;
-    $("rpUndo").hidden = true;
+    const undoBtn = $("rpUndo");
+    if (undoBtn) undoBtn.hidden = true;
     syncAll();
     render();
   }
@@ -5676,7 +5455,8 @@
     const snap = snapshot();
     clearForm();
     undoSnap = snap;
-    $("rpUndo").hidden = false;
+    const undoBtn = $("rpUndo");
+    if (undoBtn) undoBtn.hidden = false;
     setNote("비웠어요. 되돌리기로 방금 내용을 살릴 수 있어요.");
   }
 
@@ -5750,6 +5530,7 @@
   }
 
   function scrollToFormTop() {
+    if (!card) return;
     try {
       card.scrollIntoView({ block: "start" });
     } catch (e) {
@@ -6183,11 +5964,12 @@
 
   /* ---------- PC 키보드: Enter로 다음 칸, Ctrl+S 저장 ---------- */
   function formFields() {
+    if (!card) return [];
     const nodes = card.querySelectorAll(".rp-form input, .rp-form select, .rp-form textarea");
     return Array.prototype.filter.call(nodes, (n) => !n.disabled && n.type !== "hidden" && n.offsetParent !== null);
   }
 
-  card.addEventListener("keydown", (ev) => {
+  if (card) card.addEventListener("keydown", (ev) => {
     if (ev.key !== "Enter" || ev.isComposing || ev.keyCode === 229) return;
     const t = ev.target;
     if (!t || t.tagName !== "INPUT") return;
@@ -6213,7 +5995,8 @@
   });
 
   /* ---------- 6번 카드에 내주는 창구 ----------
-     6번 카드가 「카톡용 한 장」 맨 위 제목과 맨 아래 문구를 지금 폼에서 읽어 간다. */
+     6번 카드가 「카톡용 한 장」 맨 위 제목과 맨 아래 문구를 5번 카드 저장값에서 읽어 간다.
+     (5번 카드 화면은 없앴지만 저장값이 남아 있으면 문구가 그대로 실린다.) */
   window.rpBridge = {
     title: () => {
       const office = fieldNode.office.value.trim();
@@ -7440,10 +7223,12 @@
   /* 6번 카드 헤더의 「📤 카톡용 한 장」 */
   async function sendCurrentKakao() {
     flushMemo();
-    const withMessage = !(inclEl && !inclEl.checked);
     const rp = window.rpBridge || null;
     const title = rp && typeof rp.title === "function" ? rp.title() : "";
-    const message = withMessage && rp && typeof rp.message === "function" ? rp.message() : "";
+    /* 5번 카드 화면은 없앴다. 저장값에 문구가 남아 있을 때만 「문구도 포함」을 쓴다. */
+    const msgText = rp && typeof rp.message === "function" ? String(rp.message() || "").trim() : "";
+    const withMessage = !!msgText && !(inclEl && !inclEl.checked);
+    const message = withMessage ? msgText : "";
     if (kakaoBtn) kakaoBtn.disabled = true;
     setNote("한 장 이미지를 만드는 중…");
     try {
@@ -7641,6 +7426,25 @@
     syncWide();
     refitAll();
   });
+  /* 5번 카드 저장값이 비워지면(저장하고 새 공고) 「문구도 포함」도 따라 숨긴다 */
+  window.addEventListener("pn:changed", syncInclVisibility);
+
+  /* 「문구도 포함」은 5번 카드 저장값에 문구가 남아 있을 때만 보인다(없으면 숨김).
+     보임·숨김 상태가 바뀔 때만 체크를 손대서 사용자가 끈 체크를 건드리지 않는다. */
+  function syncInclVisibility() {
+    const wrap = $("pnInclWrap") || (inclEl && inclEl.closest("label"));
+    const rp = window.rpBridge || null;
+    const msg = rp && typeof rp.message === "function" ? String(rp.message() || "").trim() : "";
+    const show = !!msg;
+    if (!wrap) {
+      if (!show && inclEl) inclEl.checked = false;
+      return;
+    }
+    if (wrap.hidden === show) {
+      wrap.hidden = !show;
+      if (inclEl) inclEl.checked = show;
+    }
+  }
 
   /* ---------- init ---------- */
   photos = load();
@@ -7648,6 +7452,7 @@
   renderState();
   watchWidth();
   setOpen(false);
+  syncInclVisibility();
   let savedFont = FONT_DEF;
   try { savedFont = Number(localStorage.getItem(FONT_KEY)) || FONT_DEF; } catch (e) {}
   applyFont(savedFont, false);
