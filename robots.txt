@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /bid-calc/
 
 Sitemap: https://mydaesu-lab.github.io/sitemap.xml
