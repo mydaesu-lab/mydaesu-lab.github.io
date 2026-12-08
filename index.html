@@ -184,66 +184,150 @@
   .sibling-link:focus-visible{outline:2px solid #7c78f5;outline-offset:2px}
 
   /* ---------- hero ---------- */
-  .hero{max-width:1240px;margin:0 auto;padding:26px 22px 4px}
-  .badge-strip{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
-  .privacy-badge{display:inline-flex;align-items:flex-start;gap:7px;font-size:12px;font-weight:700;color:#1f7a5a;background:#e7f7f0;border:1px solid #c8ebe0;border-radius:999px;padding:7px 13px;line-height:1.4;word-break:keep-all}
-  .privacy-badge b{color:#0f6b4c}
-  .pb-text{min-width:0}
-  .hero h1{margin:14px 0 8px;font-size:clamp(24px,4.2vw,38px);line-height:1.24;letter-spacing:-.045em;font-weight:800}
-  .hero h1 span{color:#5b57f0}
-  .hero-sub{margin:0;max-width:820px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
-  .hero-sub b{color:var(--ink);font-weight:700}
+  .hero{position:relative;max-width:1240px;margin:0 auto;padding:48px 22px 6px;text-align:center;isolation:isolate}
+  .hero::before{content:"";position:absolute;top:-120px;left:0;right:0;height:420px;z-index:-1;pointer-events:none;overflow:hidden;
+    background:
+      radial-gradient(440px 240px at 50% 34%,rgba(91,87,240,.20),rgba(91,87,240,0) 70%),
+      radial-gradient(300px 200px at 16% 24%,rgba(236,72,153,.13),rgba(236,72,153,0) 70%),
+      radial-gradient(320px 210px at 84% 16%,rgba(14,165,233,.15),rgba(14,165,233,0) 70%);
+    filter:blur(6px)}
+  .hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 20px}
+  .hero-pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:#4b45c9;background:rgba(255,255,255,.9);border:1px solid #e2e0ff;border-radius:999px;padding:7px 14px;box-shadow:0 6px 18px rgba(20,24,60,.06);white-space:nowrap}
+  .hero-pill.green{color:#0f6b4c;background:rgba(244,253,249,.94);border-color:#cdeee0}
+  .hero h1{margin:0 0 14px;font-size:clamp(27px,4.4vw,44px);line-height:1.18;letter-spacing:-.05em;font-weight:800;color:#12141c;text-wrap:balance}
+  .hero h1 span{background:linear-gradient(100deg,#5b57f0 6%,#9a5cf6 52%,#ec4899 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{margin:0 auto;max-width:610px;font-size:clamp(13px,1.5vw,15.5px);line-height:1.75;color:#4c5265;word-break:keep-all;text-wrap:balance}
+  .hero-sub b{color:#14161c;font-weight:800}
+  .hero-search{position:relative;max-width:620px;margin:26px auto 0}
+  .hero-search .search-icon{left:18px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.7;position:absolute;pointer-events:none}
+  .hero-search input{width:100%;height:56px;margin:0;padding:0 54px 0 47px;border:1px solid #e3e5ef;border-radius:16px;background:#fff;color:var(--ink);font:inherit;font-size:14.5px;font-weight:500;-webkit-appearance:none;appearance:none;
+    box-shadow:0 2px 4px rgba(20,24,60,.04),0 12px 30px rgba(20,24,60,.08);transition:border-color .16s ease,box-shadow .18s ease}
+  .hero-search input::placeholder{color:#9aa0b0;font-weight:500}
+  .hero-search input:focus{outline:none;border-color:#b3adff;box-shadow:0 0 0 4px rgba(91,87,240,.14),0 16px 36px rgba(20,24,60,.10)}
+  .hero-search input::-webkit-search-cancel-button,.hero-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .hero-search .search-clear{right:11px;width:34px;height:34px;border-radius:10px;font-size:12px}
+  .hero-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 20px;margin:18px 0 0;padding:0;list-style:none;font-size:11.8px;font-weight:700;color:#5f6579}
+  .hero-trust li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .hero-trust .tick{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#e7f7f0;color:#0f6b4c;font-size:9px;font-weight:900;line-height:1}
+  .hero-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:14px 0 0;font-size:11.5px;font-weight:700;color:#8a90a3}
+  .hero-links a{color:#6b7186;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;transition:color .14s,border-color .14s}
+  .hero-links a:hover{color:#4b45c9;border-bottom-color:#c9c5ff}
+
+  /* ---------- picks (대표 도구) ---------- */
+  .picks{max-width:1240px;margin:0 auto;padding:36px 22px 0}
+  .picks-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px}
+  .picks-title{display:flex;align-items:center;gap:8px;margin:0;font-size:17.5px;line-height:1.3;letter-spacing:-.03em;font-weight:800}
+  .picks-title span{font-size:15px}
+  .picks-note{margin:0;font-size:11.8px;font-weight:600;color:var(--muted)}
+  .picks-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  @media (min-width:780px){.picks-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+  .pick{position:relative;display:flex;flex-direction:column;gap:9px;min-width:0;padding:20px 20px 19px;border-radius:24px;overflow:hidden;isolation:isolate;
+    color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.12);
+    background:linear-gradient(157deg,#161733 0%,#25245f 56%,#3a2f86 100%);
+    box-shadow:0 2px 4px rgba(15,18,40,.10),0 16px 36px rgba(20,24,60,.20);
+    transition:transform .18s ease,box-shadow .22s ease}
+  .pick::before{content:"";position:absolute;top:-120px;right:-90px;width:280px;height:280px;border-radius:50%;z-index:-1;opacity:.9;
+    background:radial-gradient(circle,var(--pick-glow,rgba(124,120,245,.55)),rgba(124,120,245,0) 68%)}
+  .pick::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(120% 90% at 0% 106%,rgba(255,255,255,.10),rgba(255,255,255,0) 56%)}
+  .pick:hover{transform:translateY(-4px);box-shadow:0 4px 8px rgba(15,18,40,.14),0 26px 56px rgba(20,24,60,.28)}
+  .pick:focus-visible{outline:3px solid #a7a3ff;outline-offset:3px}
+  .pick-image{--pick-glow:rgba(168,85,247,.62)}
+  .pick-money{--pick-glow:rgba(16,185,129,.52)}
+  .pick-doc{--pick-glow:rgba(59,130,246,.58)}
+  .pick-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:3px}
+  .pick-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;color:#fff;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.20);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 10px 22px rgba(0,0,0,.20)}
+  .pick-icon svg{width:24px;height:24px;display:block}
+  .pick-badge{font-size:10.5px;font-weight:900;letter-spacing:-.01em;border-radius:999px;padding:5px 10px;white-space:nowrap;
+    color:#ded9ff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16)}
+  .pick-money .pick-badge{color:#a9f5d4}
+  .pick-doc .pick-badge{color:#bcd8ff}
+  .pick h3{margin:0;font-size:18px;line-height:1.3;letter-spacing:-.035em;font-weight:800;word-break:keep-all;color:#fff}
+  .pick p{margin:0;font-size:12.6px;line-height:1.68;color:rgba(255,255,255,.78);word-break:keep-all;overflow-wrap:anywhere}
+  .pick-tags{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 0;padding:0;list-style:none}
+  .pick-tags li{font-size:10.3px;font-weight:700;color:rgba(255,255,255,.88);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .pick-cta{margin-top:auto;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:14px;
+    font-size:12.3px;font-weight:800;padding:10px 15px;border-radius:999px;background:#fff;color:#1b1c3d;box-shadow:0 8px 20px rgba(0,0,0,.22);transition:transform .16s ease,box-shadow .18s ease}
+  .pick-cta i{font-style:normal;font-size:12px;transition:transform .16s ease}
+  .pick:hover .pick-cta{box-shadow:0 12px 26px rgba(0,0,0,.28)}
+  .pick:hover .pick-cta i{transform:translateX(2px)}
+  .picks-hidden{display:none !important}
 
   /* ---------- tool grid ---------- */
-  .tools{max-width:1240px;margin:0 auto;padding:20px 22px 0}
-  .tool-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .tools{max-width:1240px;margin:0 auto;padding:34px 22px 0}
+  .tools-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 14px}
+  .tools-title{margin:0;font-size:17.5px;line-height:1.3;letter-spacing:-.03em;font-weight:800}
+  .tools-title b{color:#5b57f0;font-variant-numeric:tabular-nums}
+  .tools-desc{margin:0;font-size:11.8px;font-weight:600;color:var(--muted)}
+  .tool-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
   @media (min-width:640px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (min-width:1080px){.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (min-width:1080px){.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
   .tool-card.is-filtered{display:none}
   .tool-card{
-    display:flex;flex-direction:column;min-width:0;
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);overflow:hidden;
-    transition:transform .16s ease,box-shadow .18s ease,border-color .18s ease;
+    --cat-1:#5b57f0;--cat-2:#a855f7;--cat-soft:#f0edff;--cat-ink:#4b45c9;--cat-glow:rgba(124,88,240,.26);
+    display:flex;flex-direction:column;min-width:0;position:relative;
+    background:var(--surface);border:1px solid rgba(228,231,241,.95);border-radius:22px;
+    box-shadow:0 1px 2px rgba(20,24,60,.04),0 6px 16px rgba(20,24,60,.05),0 18px 38px rgba(20,24,60,.05);
+    overflow:hidden;transition:transform .18s ease,box-shadow .22s ease,border-color .18s ease;
   }
-  .tool-card:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(20,24,60,.12);border-color:#dcd9ff}
-  .tool-thumb{position:relative;display:block;aspect-ratio:16/9;background:#f1f0ff;border-bottom:1px solid var(--line);overflow:hidden;text-decoration:none}
-  .tool-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+  .tool-card[data-cat="image"]{--cat-1:#5b57f0;--cat-2:#a855f7;--cat-soft:#f0edff;--cat-ink:#4b45c9;--cat-glow:rgba(124,88,240,.28)}
+  .tool-card[data-cat="money"]{--cat-1:#067a58;--cat-2:#12a878;--cat-soft:#e8f8f1;--cat-ink:#0a6b4f;--cat-glow:rgba(15,157,110,.26)}
+  .tool-card[data-cat="doc"]{--cat-1:#1f5fe0;--cat-2:#3b9bf5;--cat-soft:#eaf2ff;--cat-ink:#1d4ed8;--cat-glow:rgba(37,99,235,.26)}
+  .tool-card:hover{transform:translateY(-5px);border-color:rgba(214,217,232,.95);
+    box-shadow:0 2px 4px rgba(20,24,60,.05),0 14px 28px var(--cat-glow),0 30px 62px rgba(20,24,60,.11)}
+  .tool-visual{position:relative;display:flex;align-items:center;gap:13px;min-height:110px;padding:17px 18px 16px;
+    text-decoration:none;color:#fff;overflow:hidden;isolation:isolate;
+    background:linear-gradient(135deg,var(--cat-1) 0%,var(--cat-2) 100%)}
+  .tool-visual::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(130px 120px at 88% 8%,rgba(255,255,255,.34),rgba(255,255,255,0) 72%),
+      radial-gradient(200px 150px at 4% 112%,rgba(0,0,0,.22),rgba(0,0,0,0) 72%)}
+  .tool-visual::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.30;
+    background-image:radial-gradient(rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 1px);background-size:13px 13px;
+    -webkit-mask-image:linear-gradient(158deg,rgba(0,0,0,.75),rgba(0,0,0,0) 64%);
+    mask-image:linear-gradient(158deg,rgba(0,0,0,.75),rgba(0,0,0,0) 64%)}
+  .tv-icon{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;color:#fff;
+    background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.32);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 10px 22px rgba(0,0,0,.18);
+    transition:transform .2s ease}
+  .tv-icon svg{width:24px;height:24px;display:block}
+  .tool-card:hover .tv-icon{transform:scale(1.06) rotate(-3deg)}
+  .tv-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .tv-cat{font-size:9.5px;font-weight:900;letter-spacing:.09em;color:rgba(255,255,255,.86)}
+  .tv-tag{font-size:13px;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:#fff;word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.18)}
   .tool-head{display:flex;align-items:flex-start;gap:11px}
-  .tool-icon{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#5b57f0,#8b5cf6);font-size:17px;line-height:1;box-shadow:0 6px 16px rgba(91,87,240,.26)}
-  .tool-headtext{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .tool-body{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1 1 auto;min-width:0}
-  .tool-kicker{font-size:10px;font-weight:800;letter-spacing:.03em;color:#6d68e8;font-variant-numeric:tabular-nums}
-  .tool-body h2{margin:0;font-size:15.5px;line-height:1.34;letter-spacing:-.03em;font-weight:800;overflow-wrap:anywhere}
+  .tool-headtext{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .tool-body{display:flex;flex-direction:column;gap:7px;padding:15px 17px 16px;flex:1 1 auto;min-width:0}
+  .tool-kicker{font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--cat-ink);opacity:.82;font-variant-numeric:tabular-nums}
+  .tool-body h2{margin:0;font-size:15.8px;line-height:1.34;letter-spacing:-.03em;font-weight:800;overflow-wrap:anywhere}
   .tool-body h2 a{text-decoration:none;color:inherit}
-  .tool-body h2 a:hover{color:#4b45c9}
+  .tool-body h2 a:hover{color:var(--cat-ink)}
   .tool-body p{margin:0;font-size:12.5px;line-height:1.66;color:var(--ink-2);overflow-wrap:anywhere}
   .tool-body p b{color:var(--ink);font-weight:700}
-  .tool-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
-  .tool-tags span{font-size:10.5px;font-weight:700;color:#4b45c9;background:#f1f0ff;border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .tool-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tool-tags span{font-size:10.5px;font-weight:700;color:var(--cat-ink);background:var(--cat-soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
   .tool-tags span.green{color:#0f6b4c;background:#e7f7f0}
   .tool-tags span.gold{color:#8a5300;background:#fff3dc}
-  .tool-cta{margin-top:auto;padding-top:11px}
-  .tool-cta .btn{padding:10px 12px;font-size:12.8px}
+  .tool-cta{margin-top:auto;padding-top:12px}
+  .tool-card .btn-primary{background:linear-gradient(135deg,var(--cat-1) 0%,var(--cat-2) 100%);box-shadow:0 8px 18px var(--cat-glow)}
+  .tool-card .btn-primary:hover{box-shadow:0 12px 26px var(--cat-glow)}
+  .tool-cta .btn{padding:11px 12px;font-size:12.8px;border-radius:12px}
   .tool-note{margin:0;font-size:10.8px;line-height:1.55;color:var(--muted)}
-  .tools-foot{margin:14px 0 0;font-size:11.5px;line-height:1.7;color:var(--muted);text-align:center}
+  .tools-foot{margin:16px 0 0;font-size:11.5px;line-height:1.7;color:var(--muted);text-align:center}
 
-  /* ---------- category filter & search ---------- */
-  .tools-filter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px;padding:10px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.86);box-shadow:0 6px 18px rgba(20,24,60,.05)}
-  .cat-tabs{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-  .cat-tab{appearance:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-2);padding:8px 13px;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background .14s,border-color .14s,color .14s,box-shadow .14s}
+  /* ---------- category filter ---------- */
+  .tools-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px;padding:0;border:0;background:none;box-shadow:none}
+  .cat-tabs{display:flex;flex-wrap:wrap;gap:4px;min-width:0;padding:4px;border:1px solid #e3e6f0;border-radius:999px;background:#eceef6;box-shadow:inset 0 1px 2px rgba(20,24,60,.05)}
+  .cat-tab{appearance:none;display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;border-radius:999px;background:transparent;color:#545a70;padding:8px 15px;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background .14s,border-color .14s,color .14s,box-shadow .16s}
   .cat-tab b{font-size:11px;font-weight:800;color:#8a90a3;font-variant-numeric:tabular-nums}
-  .cat-tab:hover{border-color:#c9c5ff;background:#faf9ff;color:#4b45c9}
+  .cat-tab:hover{background:rgba(255,255,255,.72);color:#3a34b8}
   .cat-tab:hover b{color:#6d68e8}
-  .cat-tab[aria-pressed="true"]{border-color:transparent;background:linear-gradient(135deg,#5b57f0,#8b5cf6);color:#fff;box-shadow:0 8px 18px rgba(91,87,240,.26)}
-  .cat-tab[aria-pressed="true"] b{color:rgba(255,255,255,.88)}
+  .cat-tab[aria-pressed="true"]{background:#fff;color:#23263a;border-color:rgba(226,229,240,.9);box-shadow:0 2px 6px rgba(20,24,60,.10),0 1px 2px rgba(20,24,60,.05)}
+  .cat-tab[aria-pressed="true"] b{color:#5b57f0}
   .cat-tab:focus-visible{outline:2px solid #7c78f5;outline-offset:2px}
-  .tool-search{position:relative;flex:1 1 250px;max-width:380px;min-width:0}
   .search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12.5px;opacity:.72;pointer-events:none}
-  .tool-search input{width:100%;height:40px;margin:0;padding:0 38px 0 33px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:13px;-webkit-appearance:none;appearance:none}
-  .tool-search input::placeholder{color:#9aa0b0}
-  .tool-search input:focus{outline:none;border-color:#b9b4ff;box-shadow:0 0 0 3px rgba(91,87,240,.14)}
-  .tool-search input::-webkit-search-cancel-button,.tool-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
   .search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:8px;background:#f1f0ff;color:#4b45c9;font:inherit;font-size:11px;line-height:1;cursor:pointer}
   .search-clear[hidden]{display:none}
   .search-clear:hover{background:#e6e4ff}
@@ -345,8 +429,9 @@
   .modal-note{margin:16px 0 0 !important;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfbfe;font-size:11.5px;color:var(--muted)}
 
   @media (max-width:980px){
-    .hero{padding:20px 16px 2px}
-    .tools{padding:16px 16px 0}
+    .hero{padding:36px 16px 4px}
+    .picks{padding:28px 16px 0}
+    .tools{padding:28px 16px 0}
     .ad-wrap,.content,.foot{padding-left:16px;padding-right:16px}
     .content-card{padding:20px 18px 22px}
     .facts{grid-template-columns:1fr 1fr}
@@ -359,17 +444,34 @@
     .tool-body h2{font-size:15.5px}
   }
   @media (max-width:640px){
-    .hero h1{font-size:23px}
-    .hero-sub{font-size:12.5px}
-    .privacy-badge{flex:1 1 100%;border-radius:14px;font-size:11px;padding:8px 12px}
+    .hero{padding:28px 16px 2px}
+    .hero-pill{font-size:11px;padding:6px 11px}
+    .hero h1{font-size:26px;line-height:1.22;letter-spacing:-.045em}
+    .hero-sub{font-size:13px;line-height:1.7}
+    .hero-search{margin-top:20px}
+    .hero-search input{height:50px;padding:0 48px 0 43px;font-size:13.5px;border-radius:14px}
+    .hero-trust{font-size:11px;gap:6px 14px;margin-top:15px}
     .free-pill{display:none}
-    .tool-thumb{aspect-ratio:16/9}
+    .picks{padding:24px 16px 0}
+    .picks-title{font-size:16px}
+    .picks-note{display:none}
+    .pick{padding:17px 17px 16px;border-radius:20px;gap:7px}
+    .pick h3{font-size:16.5px}
+    .pick p{font-size:12px}
+    .pick-cta{margin-top:11px;padding:9px 14px;font-size:12px}
+    .tools{padding-top:26px}
+    .tools-title{font-size:16px}
+    .tools-desc{font-size:11.3px}
+    .tool-grid{gap:14px}
+    .tool-visual{min-height:98px;padding:14px 15px 13px;gap:11px}
+    .tv-icon{width:42px;height:42px;border-radius:13px}
+    .tv-icon svg{width:22px;height:22px}
+    .tv-tag{font-size:12.4px}
     .tool-body{padding:13px 15px 15px}
     .tool-body p{font-size:12.3px}
-    .tools-filter{padding:9px;gap:8px;margin-bottom:14px}
-    .cat-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
-    .cat-tab{padding:7px 9px;font-size:12px;justify-content:center}
-    .tool-search{flex:1 1 100%;max-width:none}
+    .tools-filter{padding:0;gap:8px;margin-bottom:15px}
+    .cat-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%;padding:5px;border-radius:18px}
+    .cat-tab{padding:7px 9px;font-size:12px;justify-content:center;border-radius:14px}
     .content-title{font-size:15.5px}
     .modal{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100vh - 48px);border-radius:16px}
     .modal-inner{max-height:calc(100vh - 48px)}
@@ -402,21 +504,74 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="badge-strip">
-      <span class="privacy-badge"><span aria-hidden="true">🔒</span><span class="pb-text"><b>100% 내 브라우저에서 처리</b> · 서버 전송 0% · 올린 사진은 저장되지 않아요</span></span>
-      <a class="sibling-link" href="#promise">🛡️ 제로포켓의 약속</a>
-      <a class="sibling-link" href="#faq">❓ 자주 묻는 질문</a>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-pills">
+      <span class="hero-pill green"><span aria-hidden="true">🔒</span><span>100% 브라우저 처리 · 서버 전송 0%</span></span>
+      <span class="hero-pill"><span aria-hidden="true">🎒</span><span>무료 웹툴 16종 · 회원가입 없음</span></span>
     </div>
-    <h1>제로포켓 — 설치 없이 바로 쓰는 <span>무료 웹툴</span> 모음</h1>
-    <p class="hero-sub">썸네일 만들기에서 사진 개인정보 가리기, 사진 합치기, 여권·증명사진 규격 자르기, 연봉 실수령액과 4대보험 계산, PDF 합치기·페이지 빼기, QR코드 만들기, 연말정산 절세 계산, 전월세 전환율과 대출 이자 계산, 스마트스토어·배달앱 마진 계산, 글자수·바이트 세기, 퇴직금·실업급여·연차수당 계산, 투명 도장과 전자서명 이미지 만들기, 계약서 PDF에 도장을 찍는 PDF 도장·서명 찍기, 이미지 포맷 변환과 일괄 크기 줄이기, D-day와 근무일수 계산까지 — 회원가입도 앱 설치도 없이 브라우저에서 바로 쓰는 <b>무료 도구 열여섯 가지</b>입니다. 사진과 PDF를 다루는 도구는 <b>파일을 서버로 보내지 않고</b> 내 기기 안에서만 처리하고, 계산기에 넣은 <b>연봉·지출·보증금·판매가 정보도 저장하지 않습니다.</b></p>
+    <h1 id="heroTitle">제로포켓 — 설치 없이 바로 쓰는 <span>무료 웹툴 16가지</span></h1>
+    <p class="hero-sub">사진·PDF·계산기까지, 올린 파일과 입력한 값을 <b>서버로 보내지 않고</b> 브라우저에서 바로 처리합니다.</p>
+    <div class="hero-search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input id="toolSearch" type="search" inputmode="search" autocomplete="off" placeholder="무슨 도구가 필요하세요? (예: 연봉, PDF)" aria-label="도구 검색">
+      <button class="search-clear" id="toolSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <ul class="hero-trust">
+      <li><span class="tick" aria-hidden="true">✓</span>사진·PDF 서버 전송 0%</li>
+      <li><span class="tick" aria-hidden="true">✓</span>회원가입·설치·워터마크 없음</li>
+      <li><span class="tick" aria-hidden="true">✓</span>입력값 저장·추적 없음</li>
+    </ul>
+    <p class="hero-links"><a href="#promise">🛡️ 제로포켓의 약속</a><a href="#faq">❓ 자주 묻는 질문</a></p>
+  </section>
+
+  <!-- ============ 대표 도구 3종 ============ -->
+  <section class="picks" id="picks" aria-labelledby="picksTitle">
+    <div class="picks-head">
+      <h2 class="picks-title" id="picksTitle"><span aria-hidden="true">⭐</span> 많이 쓰는 대표 도구</h2>
+      <p class="picks-note">지금 가장 많이 찾는 3가지</p>
+    </div>
+    <div class="picks-grid">
+      <a class="pick pick-doc" href="https://mydaesu-lab.github.io/pdf-stamp/">
+        <span class="pick-top">
+          <span class="pick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 3H7.6A2.6 2.6 0 0 0 5 5.6v6"/><path d="M13.4 3l5 5v2"/><path d="M13.4 3v5h5"/><path d="M8.6 13.6h3.2M8.6 17h2.4"/><circle cx="15.8" cy="16.4" r="4"/><path d="M14.2 16.5l1.2 1.2 2.2-2.4"/></svg></span>
+          <span class="pick-badge">문서·계약서</span>
+        </span>
+        <h3>PDF 도장 · 서명 찍기</h3>
+        <p>계약서 PDF에 인감·서명을 실제 인쇄 크기로 찍고, 틀린 글자는 수정테이프로 가려 새 글자를 얹습니다.</p>
+        <ul class="pick-tags"><li>서버 전송 0%</li><li>1.0~2.0cm 프리셋</li><li>간인 한 번에</li></ul>
+        <span class="pick-cta">계약서 도장 찍기 <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="pick pick-image" href="https://mydaesu-lab.github.io/safe-photo/">
+        <span class="pick-top">
+          <span class="pick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l7 3.1v4.9c0 4.2-2.9 7.6-7 8.9-4.1-1.3-7-4.7-7-8.9V6.3z"/><path d="M9 12.1l2.1 2.1 4-4.1"/></svg></span>
+          <span class="pick-badge">이미지·사진</span>
+        </span>
+        <h3>안심 사진 편집기</h3>
+        <p>주민등록증·통장·번호판 같은 개인정보를 모자이크로 가리고, 촬영 위치까지 함께 지웁니다.</p>
+        <ul class="pick-tags"><li>모자이크·검정 가림</li><li>EXIF 자동 삭제</li><li>용량 줄이기</li></ul>
+        <span class="pick-cta">개인정보 가리기 <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="pick pick-money" href="https://mydaesu-lab.github.io/tax-calc/">
+        <span class="pick-top">
+          <span class="pick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="2.8"/><rect x="8" y="6.2" width="8" height="3.4" rx="1.2"/><path d="M9 13.4h.01M12 13.4h.01M15 13.4h.01M9 17h.01M12 17h.01M15 17h.01"/></svg></span>
+          <span class="pick-badge">돈·계산기</span>
+        </span>
+        <h3>2026 연말정산 절세 계산기</h3>
+        <p>총급여만 넣으면 고향사랑기부제·연금저축·IRP·카드 25% 문턱까지 2026년 기준 환급액을 계산합니다.</p>
+        <ul class="pick-tags"><li>2026년 기준</li><li>입력값 저장 없음</li><li>홈택스 확인 안내</li></ul>
+        <span class="pick-cta">예상 환급 계산하기 <i aria-hidden="true">→</i></span>
+      </a>
+    </div>
   </section>
 
   <!-- ============ 도구 16종 ============ -->
   <section class="tools" id="tools" aria-labelledby="toolsTitle">
-    <h2 class="is-hidden" id="toolsTitle">무료 웹툴 16종</h2>
+    <div class="tools-head">
+      <h2 class="tools-title" id="toolsTitle">전체 도구 <b>16</b></h2>
+      <p class="tools-desc">카테고리로 좁히거나, 이름·하는 일로 찾아보세요.</p>
+    </div>
 
-    <!-- 카테고리 탭 + 검색 -->
+    <!-- 카테고리 탭 -->
     <div class="tools-filter">
       <div class="cat-tabs" role="group" aria-label="도구 카테고리">
         <button class="cat-tab" type="button" data-cat="all" aria-pressed="true">전체 <b>16</b></button>
@@ -424,23 +579,15 @@
         <button class="cat-tab" type="button" data-cat="money" aria-pressed="false"><span aria-hidden="true">💰</span> 돈·계산기 <b>5</b></button>
         <button class="cat-tab" type="button" data-cat="doc" aria-pressed="false"><span aria-hidden="true">📄</span> 문서·유틸 <b>6</b></button>
       </div>
-      <div class="tool-search">
-        <span class="search-icon" aria-hidden="true">🔍</span>
-        <input id="toolSearch" type="search" inputmode="search" autocomplete="off" placeholder="무슨 도구가 필요하세요? (예: 연봉, PDF, 모자이크)" aria-label="도구 검색">
-        <button class="search-clear" id="toolSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
-      </div>
       <p class="sr-only" id="filterStatus" aria-live="polite">전체 16개 도구를 보여 주고 있습니다.</p>
     </div>
 
     <div class="tool-grid">
 
       <article class="tool-card" data-cat="image" data-keywords="썸네일 썸네일 만들기 썸네일 생성기 썸네일 제작 유튜브 썸네일 블로그 썸네일 인스타 썸네일 커버 대표 이미지">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/thumb-maker/" aria-label="썸네일 10초 생성기 열기">
-          <img src="https://mydaesu-lab.github.io/thumb-maker/preview.png" alt="썸네일 10초로 만든 예시 썸네일 — 2026 가이드, 썸네일 10초면 충분해요" width="720" height="720" loading="eager" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/thumb-maker/" aria-label="썸네일 10초 생성기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="10" r="1.7"/><path d="M4.2 17.3l4.3-4.1 3.4 3.2 2.9-2.8 4.9 4.4"/><path d="M18.4 2.4l.62 1.44 1.44.62-1.44.62-.62 1.44-.62-1.44L16.3 4.46l1.44-.62z"/></svg></span><span class="tv-copy"><span class="tv-cat">이미지·사진</span><b class="tv-tag">제목 한 줄이면 썸네일 완성</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">🎨</span>
             <div class="tool-headtext">
               <span class="tool-kicker">01 · 이미지·사진 · 블로그·인스타·유튜브</span>
               <h2><a href="https://mydaesu-lab.github.io/thumb-maker/">썸네일 10초 생성기</a></h2>
@@ -458,12 +605,9 @@
       </article>
 
       <article class="tool-card" data-cat="image" data-keywords="모자이크 개인정보 가리기 블러 주민등록증 신분증 통장 번호판 사진 용량 줄이기 EXIF 위치정보 삭제 서류 사진">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/safe-photo/" aria-label="안심 사진 편집기 열기">
-          <img src="https://mydaesu-lab.github.io/safe-photo/preview.png" alt="안심 사진 편집기 화면 — 서류 사진의 개인정보를 검정 가림과 모자이크로 지우는 예시" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/safe-photo/" aria-label="안심 사진 편집기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.2l7 3.1v4.9c0 4.2-2.9 7.6-7 8.9-4.1-1.3-7-4.7-7-8.9V6.3z"/><path d="M9 12.1l2.1 2.1 4-4.1"/></svg></span><span class="tv-copy"><span class="tv-cat">이미지·사진</span><b class="tv-tag">개인정보 가리고 저장</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">🔒</span>
             <div class="tool-headtext">
               <span class="tool-kicker">02 · 이미지·사진 · 서류·중고거래 사진</span>
               <h2><a href="https://mydaesu-lab.github.io/safe-photo/">안심 사진 편집기</a></h2>
@@ -481,12 +625,9 @@
       </article>
 
       <article class="tool-card" data-cat="image" data-keywords="사진 합치기 사진합치기 콜라주 이어붙이기 전후 비교 BEFORE AFTER 영수증 스크린샷 캡처 합성">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/photo-merge/" aria-label="사진 합치기 · 전후 비교 메이커 열기">
-          <img src="https://mydaesu-lab.github.io/photo-merge/preview.png" alt="사진 합치기 메이커 화면 — 여러 장을 한 장으로 합치고 전후 비교 배지를 붙이는 예시" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/photo-merge/" aria-label="사진 합치기 · 전후 비교 메이커 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.8" y="6.6" width="10.6" height="11.6" rx="2.4"/><rect x="10.6" y="3.4" width="10.6" height="11.6" rx="2.4"/></svg></span><span class="tv-copy"><span class="tv-cat">이미지·사진</span><b class="tv-tag">2~6장을 한 장으로</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">🧩</span>
             <div class="tool-headtext">
               <span class="tool-kicker">03 · 이미지·사진 · 전후 비교·콜라주</span>
               <h2><a href="https://mydaesu-lab.github.io/photo-merge/">사진 합치기 · 전후 비교 메이커</a></h2>
@@ -504,12 +645,9 @@
       </article>
 
       <article class="tool-card" data-cat="money" data-keywords="연말정산 환급 세금 절세 고향사랑기부제 연금저축 IRP 신용카드 세액공제 소득공제 총급여 13월의 월급 절세 계산기">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/tax-calc/" aria-label="2026 연말정산 · 고향사랑기부제 절세 계산기 열기">
-          <img src="https://mydaesu-lab.github.io/tax-calc/preview.png" alt="연말정산 절세 계산기 화면 — 총급여를 넣으면 예상 환급액과 혜택을 계산하는 예시" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/tax-calc/" aria-label="2026 연말정산 · 고향사랑기부제 절세 계산기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2.8" width="14" height="18.4" rx="2.8"/><rect x="8" y="6.2" width="8" height="3.4" rx="1.2"/><path d="M9 13.4h.01M12 13.4h.01M15 13.4h.01M9 17h.01M12 17h.01M15 17h.01"/></svg></span><span class="tv-copy"><span class="tv-cat">돈·계산기</span><b class="tv-tag">12월 31일 전 환급액 확인</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">🧮</span>
             <div class="tool-headtext">
               <span class="tool-kicker">04 · 돈·계산기 · 12월 31일 전에 확인</span>
               <h2><a href="https://mydaesu-lab.github.io/tax-calc/">2026 연말정산 · 고향사랑기부제 절세 계산기</a></h2>
@@ -530,12 +668,9 @@
       </article>
 
       <article class="tool-card" data-cat="doc" data-keywords="PDF 피디에프 PDF 합치기 페이지 빼기 페이지 삭제 회전 나누기 분할 추출 스캔 서류 이력서 계약서 ZIP">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/pdf-tools/" aria-label="안심 PDF 합치기 · 페이지 빼기 열기">
-          <img src="https://mydaesu-lab.github.io/pdf-tools/preview.png" alt="안심 PDF 합치기 화면 — PDF 여러 개를 한 파일로 합치고 필요한 페이지만 고르는 예시" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/pdf-tools/" aria-label="안심 PDF 합치기 · 페이지 빼기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7.6A2.6 2.6 0 0 0 5 5.6v12.8A2.6 2.6 0 0 0 7.6 21h8.8a2.6 2.6 0 0 0 2.6-2.6V7.4z"/><path d="M14 3v4.4h5"/><path d="M8.8 13h6.4M8.8 16.4h4.2"/></svg></span><span class="tv-copy"><span class="tv-cat">문서·유틸</span><b class="tv-tag">PDF 합치고 페이지 빼기</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">📄</span>
             <div class="tool-headtext">
               <span class="tool-kicker">05 · 문서·유틸 · 이력서·증명서·계약서</span>
               <h2><a href="https://mydaesu-lab.github.io/pdf-tools/">안심 PDF 합치기 · 페이지 빼기</a></h2>
@@ -553,12 +688,9 @@
       </article>
 
       <article class="tool-card" data-cat="doc" data-keywords="QR 큐알 QR코드 와이파이 명함 링크 텍스트 로고 커스텀 QR 생성기">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/qr-maker/" aria-label="감성 커스텀 QR코드 생성기 열기">
-          <img src="https://mydaesu-lab.github.io/qr-maker/preview.png" alt="감성 커스텀 QR코드 생성기 화면 — 로고와 하단 문구를 넣은 링크 QR 예시" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/qr-maker/" aria-label="감성 커스텀 QR코드 생성기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="7" height="7" rx="1.8"/><rect x="13.8" y="3.2" width="7" height="7" rx="1.8"/><rect x="3.2" y="13.8" width="7" height="7" rx="1.8"/><path d="M13.8 13.8h3v3h-3zM20.8 13.8v.01M13.8 20.8v.01M17.6 17.6h3.2v3.2h-3.2z"/></svg></span><span class="tv-copy"><span class="tv-cat">문서·유틸</span><b class="tv-tag">만료 없는 QR, 로고까지</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">📲</span>
             <div class="tool-headtext">
               <span class="tool-kicker">06 · 문서·유틸 · 링크·와이파이·명함</span>
               <h2><a href="https://mydaesu-lab.github.io/qr-maker/">감성 커스텀 QR코드 생성기</a></h2>
@@ -576,12 +708,9 @@
       </article>
 
       <article class="tool-card" data-cat="money" data-keywords="전월세 전환율 월세 전환율 전세 월세 대출 이자 금리 원리금균등 원금균등 만기일시 보증금 주거비">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/loan-calc/" aria-label="전월세 전환율 · 대출 이자 계산기 열기">
-          <img src="https://mydaesu-lab.github.io/loan-calc/preview.png" alt="전월세 전환율 · 대출 이자 계산기 화면 — 전세와 월세의 월 실질 주거비를 비교한 요약 카드" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/loan-calc/" aria-label="전월세 전환율 · 대출 이자 계산기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 10.6L12 3.8l8.4 6.8v8.4a1.8 1.8 0 0 1-1.8 1.8h-3.9v-5.6h-4.2v5.6H5.4a1.8 1.8 0 0 1-1.8-1.8z"/></svg></span><span class="tv-copy"><span class="tv-cat">돈·계산기</span><b class="tv-tag">전세 vs 월세, 주거비 비교</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">🏠</span>
             <div class="tool-headtext">
               <span class="tool-kicker">07 · 돈·계산기 · 전세·월세·대출이자</span>
               <h2><a href="https://mydaesu-lab.github.io/loan-calc/">전월세 전환율 · 대출 이자 계산기</a></h2>
@@ -600,12 +729,9 @@
       </article>
 
       <article class="tool-card" data-cat="money" data-keywords="마진 마진율 수수료 스마트스토어 쿠팡 배민 배달앱 쿠팡이츠 요기요 부가세 ROAS 순수익 판매가 원가">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/margin-calc/" aria-label="스마트스토어·배달앱 마진 계산기 열기">
-          <img src="https://mydaesu-lab.github.io/margin-calc/preview.png" alt="스마트스토어·배달앱 마진 계산기 화면 — 1개 판매 순수익과 마진율을 보여 주는 요약 카드" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/margin-calc/" aria-label="스마트스토어·배달앱 마진 계산기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6.4" rx="7" ry="3"/><path d="M5 6.4v4.2c0 1.66 3.13 3 7 3s7-1.34 7-3V6.4"/><path d="M5 10.6v4.2c0 1.66 3.13 3 7 3s7-1.34 7-3v-4.2"/></svg></span><span class="tv-copy"><span class="tv-cat">돈·계산기</span><b class="tv-tag">수수료 빼고 남는 돈</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">💰</span>
             <div class="tool-headtext">
               <span class="tool-kicker">08 · 돈·계산기 · 스마트스토어·배달앱</span>
               <h2><a href="https://mydaesu-lab.github.io/margin-calc/">스마트스토어·배달앱 마진 계산기</a></h2>
@@ -624,12 +750,9 @@
       </article>
 
       <article class="tool-card" data-cat="image" data-keywords="증명사진 여권 사진 반명함 명함판 사진 자르기 4x6 인화 배치 정부24 미국 비자 사진">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/id-photo/" aria-label="여권·증명사진 규격 자르기 · 4×6 인화 배치기 열기">
-          <img src="https://mydaesu-lab.github.io/id-photo/preview.png" alt="여권·증명사진 규격 자르기 화면 — 얼굴 사진을 여권 규격 틀에 맞추고 4×6 인화 한 판에 배치하는 예시" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/id-photo/" aria-label="여권·증명사진 규격 자르기 · 4×6 인화 배치기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.2" width="18" height="15.6" rx="2.8"/><circle cx="12" cy="10.2" r="2.6"/><path d="M7.4 17.1c.85-2 2.5-3 4.6-3s3.75 1 4.6 3"/></svg></span><span class="tv-copy"><span class="tv-cat">이미지·사진</span><b class="tv-tag">여권·증명사진 규격 자르기</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">🪪</span>
             <div class="tool-headtext">
               <span class="tool-kicker">09 · 이미지·사진 · 여권·반명함·4×6 인화</span>
               <h2><a href="https://mydaesu-lab.github.io/id-photo/">여권·증명사진 규격 자르기</a></h2>
@@ -648,12 +771,9 @@
       </article>
 
       <article class="tool-card" data-cat="money" data-keywords="연봉 실수령액 월급 4대보험 국민연금 건강보험 고용보험 소득세 연봉 계산기 연봉별 표 퇴직금 식대 이직">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/salary-calc/" aria-label="2026 연봉 실수령액 · 4대보험 월급 계산기 열기">
-          <img src="https://mydaesu-lab.github.io/salary-calc/preview.png" alt="2026 연봉 실수령액 계산기 화면 — 월 실수령액과 국민연금·건강보험·소득세 공제 내역" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/salary-calc/" aria-label="2026 연봉 실수령액 · 4대보험 월급 계산기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.6 3h12.8v18l-2.6-1.8-2.6 1.8-2.6-1.8L8.2 21l-2.6-1.8z"/><path d="M9 7.6h6M9 11.4h6M9 15.2h3.4"/></svg></span><span class="tv-copy"><span class="tv-cat">돈·계산기</span><b class="tv-tag">연봉에서 실수령액 계산</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">🧾</span>
             <div class="tool-headtext">
               <span class="tool-kicker">10 · 돈·계산기 · 연봉·월급·4대보험</span>
               <h2><a href="https://mydaesu-lab.github.io/salary-calc/">2026 연봉 실수령액 계산기</a></h2>
@@ -672,12 +792,9 @@
       </article>
 
       <article class="tool-card" data-cat="doc" data-keywords="글자수 글자수 세기 자소서 바이트 EUC-KR UTF-8 줄바꿈 공백 제거 원고지 단어수 문장수 자기소개서">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/text-counter/" aria-label="글자수 세기 · 자소서 바이트·줄바꿈 정리기 열기">
-          <img src="https://mydaesu-lab.github.io/text-counter/preview.png" alt="글자수 세기 화면 — 공백 포함 355자, 공백 제외 273자, EUC-KR 615바이트 분석 카드" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/text-counter/" aria-label="글자수 세기 · 자소서 바이트·줄바꿈 정리기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 6.2h9M8.1 6.2v12.6M5.8 18.8h4.6"/><path d="M14 11h6.4M17.2 11v7.8M15.4 18.8h3.6"/></svg></span><span class="tv-copy"><span class="tv-cat">문서·유틸</span><b class="tv-tag">글자수·바이트 한 번에</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">✍️</span>
             <div class="tool-headtext">
               <span class="tool-kicker">11 · 문서·유틸 · 글자수·자소서·블로그</span>
               <h2><a href="https://mydaesu-lab.github.io/text-counter/">글자수 세기 · 줄바꿈 정리</a></h2>
@@ -696,12 +813,9 @@
       </article>
 
       <article class="tool-card" data-cat="money" data-keywords="퇴직금 실업급여 구직급여 연차수당 퇴사 이직 계산기 권고사직 계약만료 평균임금 통상임금 소정급여일수">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/retire-calc/" aria-label="퇴직금 · 실업급여 · 연차수당 계산기 열기">
-          <img src="https://mydaesu-lab.github.io/retire-calc/preview.png" alt="퇴직금·실업급여·연차수당 계산기 화면 — 예상 퇴직금 24,985,693원과 1일 평균임금 107,608원 요약" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/retire-calc/" aria-label="퇴직금 · 실업급여 · 연차수당 계산기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.4" y="5.2" width="17.2" height="15.6" rx="2.8"/><path d="M8 2.8v4.4M16 2.8v4.4M3.4 10.2h17.2"/><path d="M8.9 14.6l2 2 3.6-3.6"/></svg></span><span class="tv-copy"><span class="tv-cat">돈·계산기</span><b class="tv-tag">퇴직금·실업급여·연차수당</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">📅</span>
             <div class="tool-headtext">
               <span class="tool-kicker">12 · 돈·계산기 · 퇴사·이직</span>
               <h2><a href="https://mydaesu-lab.github.io/retire-calc/">퇴직금 · 실업급여 · 연차수당 계산기</a></h2>
@@ -720,12 +834,9 @@
       </article>
 
       <article class="tool-card" data-cat="doc" data-keywords="투명 도장 전자서명 사인 만들기 인감 막도장 배경 투명 PNG 계약서 PDF">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/stamp-sign/" aria-label="투명 도장 · 전자서명 이미지 만들기 열기">
-          <img src="https://mydaesu-lab.github.io/stamp-sign/preview.png" alt="투명 도장·전자서명 만들기 화면 — 이름을 넣어 만든 빨간 원형 도장과 투명 배경 미리보기" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/stamp-sign/" aria-label="투명 도장 · 전자서명 이미지 만들기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l4.6-1 9.9-9.9a2.1 2.1 0 0 0-3-3L5.6 16z"/><path d="M14.6 6.6l3 3"/><path d="M13.4 20h6.6"/></svg></span><span class="tv-copy"><span class="tv-cat">문서·유틸</span><b class="tv-tag">투명 도장·서명 PNG</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">🖋️</span>
             <div class="tool-headtext">
               <span class="tool-kicker">13 · 문서·유틸 · 도장·서명·계약서</span>
               <h2><a href="https://mydaesu-lab.github.io/stamp-sign/">투명 도장 · 전자서명 만들기</a></h2>
@@ -744,12 +855,9 @@
       </article>
 
       <article class="tool-card" data-cat="image" data-keywords="이미지 변환 포맷 변환 웹피 WebP JPG PNG 리사이즈 사이즈 조절 크기 줄이기 용량 줄이기 일괄 변환 ZIP 사진 변환 EXIF 삭제">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/image-convert/" aria-label="이미지 변환 · 일괄 크기 줄이기 열기">
-          <img src="https://mydaesu-lab.github.io/image-convert/preview.png" alt="이미지 변환·일괄 크기 줄이기 화면 — 사진 목록과 원본 대비 줄어든 용량, 오른쪽 변환 설정 패널" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/image-convert/" aria-label="이미지 변환 · 일괄 크기 줄이기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.8 10.6A8 8 0 0 0 6.1 6.4M4.2 13.4a8 8 0 0 0 13.7 4.2"/><path d="M6.2 2.9v3.7h3.7M17.8 21.1v-3.7h-3.7"/></svg></span><span class="tv-copy"><span class="tv-cat">이미지·사진</span><b class="tv-tag">JPG·PNG·WebP 변환</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">🔄</span>
             <div class="tool-headtext">
               <span class="tool-kicker">14 · 이미지·사진 · 포맷 변환·용량 줄이기</span>
               <h2><a href="https://mydaesu-lab.github.io/image-convert/">이미지 변환 · 일괄 크기 줄이기</a></h2>
@@ -768,12 +876,9 @@
       </article>
 
       <article class="tool-card" data-cat="doc" data-keywords="디데이 D-day 근무일수 영업일 계산기 공휴일 주말 제외 날짜 계산 기념일 100일 1000일 1주년">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/dday-calc/" aria-label="D-day · 근무일수 계산기 열기">
-          <img src="https://mydaesu-lab.github.io/dday-calc/preview.png" alt="D-day·근무일수 계산기 화면 — 2월 14일~3월 6일 기간의 실제 근무일수 11일과 설날 연휴·삼일절 공휴일 목록" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/dday-calc/" aria-label="D-day · 근무일수 계산기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/></svg></span><span class="tv-copy"><span class="tv-cat">문서·유틸</span><b class="tv-tag">공휴일 빼고 근무일수</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">🗓️</span>
             <div class="tool-headtext">
               <span class="tool-kicker">15 · 문서·유틸 · 근무일수·D-day</span>
               <h2><a href="https://mydaesu-lab.github.io/dday-calc/">D-day · 근무일수 계산기</a></h2>
@@ -792,12 +897,9 @@
       </article>
 
       <article class="tool-card" data-cat="doc" data-keywords="PDF 도장 PDF 도장 찍기 계약서 도장 인감 법인 인감 직인 막도장 간인 PDF 서명 전자서명 사인 날인 도장 크기 cm 도장 이미지 넣기 JPG 도장 배경 지우기 계약서 PDF">
-        <a class="tool-thumb" href="https://mydaesu-lab.github.io/pdf-stamp/" aria-label="PDF 도장 · 서명 찍기 열기">
-          <img src="https://mydaesu-lab.github.io/pdf-stamp/preview.png" alt="PDF 도장·서명·글자 수정 화면 — 계약서 서명란에 법인 인감을 찍고 수정테이프로 고친 금액과 체크 표시를 얹은 미리보기와 글자 설정 패널" width="1200" height="750" loading="lazy" decoding="async">
-        </a>
+        <a class="tool-visual" href="https://mydaesu-lab.github.io/pdf-stamp/" aria-label="PDF 도장 · 서명 찍기 열기"><span class="tv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 3H7.6A2.6 2.6 0 0 0 5 5.6v6"/><path d="M13.4 3l5 5v2"/><path d="M13.4 3v5h5"/><path d="M8.6 13.6h3.2M8.6 17h2.4"/><circle cx="15.8" cy="16.4" r="4"/><path d="M14.2 16.5l1.2 1.2 2.2-2.4"/></svg></span><span class="tv-copy"><span class="tv-cat">문서·유틸</span><b class="tv-tag">계약서에 도장·서명·글자 수정</b></span></a>
         <div class="tool-body">
           <div class="tool-head">
-            <span class="tool-icon" aria-hidden="true">🖋️</span>
             <div class="tool-headtext">
               <span class="tool-kicker">16 · 문서·유틸 · 도장·글자 수정·체크</span>
               <h2><a href="https://mydaesu-lab.github.io/pdf-stamp/">PDF 도장 · 서명 찍기</a></h2>
@@ -1189,6 +1291,8 @@
     var emptyQuery = $('toolEmptyQuery');
     var resetBtn = $('toolReset');
     var status = $('filterStatus');
+    var titleEl = $('toolsTitle');
+    var picks = $('picks');
     if (!grid || !tabs.length || !input) return;
 
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.tool-card'));
@@ -1238,10 +1342,16 @@
           ? '일치하는 도구가 없습니다.'
           : LABELS[state.cat] + ' ' + visible + '개 도구를 보여 주고 있습니다.';
       }
+      if (titleEl) {
+        var tLabel = state.q ? '검색 결과' : (state.cat === 'all' ? '전체 도구' : LABELS[state.cat]);
+        titleEl.innerHTML = tLabel + ' <b>' + visible + '</b>';
+      }
       if (clearBtn) clearBtn.hidden = !state.q;
       tabs.forEach(function (tab) {
         tab.setAttribute('aria-pressed', tab.getAttribute('data-cat') === state.cat ? 'true' : 'false');
       });
+      /* 카테고리를 고르거나 검색어를 넣으면 대표 도구는 접고 결과에 집중합니다. */
+      if (picks) picks.classList.toggle('picks-hidden', state.cat !== 'all' || !!state.q);
     }
 
     function logFilter(results) {
