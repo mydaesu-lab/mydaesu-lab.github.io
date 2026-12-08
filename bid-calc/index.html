@@ -5468,7 +5468,7 @@
     const photos = photoList(bridge && bridge.photos ? bridge.photos() : []);
     /* 폼이 비어 있어도 6번 카드에 사진이 있으면 저장한다(사진만 모아 둘 수 있게) */
     if (formIsEmpty() && photos.length === 0) {
-      entryNote("저장할 내용이 없어요. 공고번호·제목을 넣거나 6번 카드에 사진을 올려 주세요.", true, 5000);
+      entryNote("저장할 내용이 없어요. 6번 카드에 사진을 올리거나 메모를 써 주세요.", true, 5000);
       barNote("저장할 내용이 없어요", true, 4000);
       return false;
     }
