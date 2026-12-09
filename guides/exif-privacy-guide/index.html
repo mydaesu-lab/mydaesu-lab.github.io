@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중고거래·SNS 사진 올리기 전 위치정보(EXIF) 지우는 이유와 방법 | 제로포켓 가이드</title>
+<meta name="description" content="사진 파일에는 촬영 위치(GPS)·촬영 시각·기기 정보가 EXIF로 남습니다. 중고거래 사진으로 집 위치가 드러나는 이유, 카카오톡·인스타그램에서 지워지는 경우와 남는 경우, 아이폰·갤럭시·윈도우·맥에서 지우는 방법을 정리했습니다.">
+<meta name="keywords" content="EXIF 삭제, 사진 위치정보 지우기, 사진 GPS 제거, 중고거래 사진 위치, 카카오톡 사진 위치정보, 아이폰 위치 태그 끄기, 갤럭시 위치 태그, 메타데이터 삭제, 사진 개인정보, 모자이크">
+<meta name="author" content="제로포켓 (ZeroPocket)">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#5b57f0">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="제로포켓 (ZeroPocket)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="중고거래·SNS 사진 올리기 전 위치정보(EXIF) 지우는 이유와 방법">
+<meta property="og:description" content="사진 한 장에 집 위치와 촬영 시각이 들어 있습니다. 어디서 지워지고 어디서 남는지, 기기별로 지우는 방법을 정리했습니다.">
+<meta property="og:url" content="https://mydaesu-lab.github.io/guides/exif-privacy-guide/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="사진 위치정보(EXIF) 지우는 이유와 방법">
+<meta name="twitter:description" content="중고거래·SNS 사진에 남는 위치정보, 지우는 방법.">
+<link rel="canonical" href="https://mydaesu-lab.github.io/guides/exif-privacy-guide/">
+<meta name="naver-site-verification" content="fcfc79d72d40d1e24ea85bba39f1a0a909981803">
+<meta name="google-site-verification" content="UR1LrYrFfH_GfDMqj1WYLMmttmiXr3U8a368ysQidLc">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9437997408751622" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GFRNHP2GC4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GFRNHP2GC4');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%92%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "중고거래·SNS 사진 올리기 전 위치정보(EXIF) 지우는 이유와 방법",
+      "description": "사진 EXIF에 남는 위치·기기·촬영 시각 정보, 위험 사례, 서비스별 제거 여부, 기기별 삭제 방법.",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "ko-KR",
+      "author": { "@type": "Organization", "name": "제로포켓 (ZeroPocket)", "url": "https://mydaesu-lab.github.io/about/" },
+      "publisher": { "@type": "Organization", "name": "제로포켓 (ZeroPocket)", "url": "https://mydaesu-lab.github.io/" },
+      "mainEntityOfPage": "https://mydaesu-lab.github.io/guides/exif-privacy-guide/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://mydaesu-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "활용 가이드", "item": "https://mydaesu-lab.github.io/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "사진 위치정보(EXIF) 지우기" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "카카오톡으로 보내면 위치정보가 지워지나요?", "acceptedAnswer": { "@type": "Answer", "text": "카카오톡·인스타그램 같은 서비스는 전송·업로드 과정에서 위치정보를 제거하는 경우가 많지만 모든 경로에서 보장되지는 않습니다. 이메일 첨부, 클라우드 링크, 일부 메신저의 파일 전송은 원본이 그대로 전달될 수 있으므로, 중요한 사진은 보내기 전에 직접 지우는 것이 안전합니다." } },
+        { "@type": "Question", "name": "EXIF에는 어떤 정보가 들어 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "촬영 위치(GPS 위도·경도), 촬영 시각, 기기 제조사·모델, 렌즈와 조리개·셔터스피드·ISO, 이미지 방향, 편집 소프트웨어 등의 정보가 들어 있습니다. 기기에 따라 일련번호가 포함되기도 합니다." } },
+        { "@type": "Question", "name": "모자이크만 하면 안전한가요?", "acceptedAnswer": { "@type": "Answer", "text": "모자이크는 사진에 보이는 정보를 가릴 뿐, 파일에 남은 위치정보는 지우지 않습니다. 모자이크와 함께 EXIF를 제거해야 하고, 배경에 비친 주소·차량번호·반사된 화면도 함께 확인해야 합니다." } },
+        { "@type": "Question", "name": "아이폰에서 위치정보 저장을 끄려면 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "설정 > 개인정보 보호 및 보안 > 위치 서비스 > 카메라에서 '없음'을 선택하면 이후 촬영하는 사진에 위치가 기록되지 않습니다. 이미 찍은 사진은 사진 앱에서 정보를 확인해 위치를 지우거나, 편집 도구로 다시 저장해 메타데이터를 제거할 수 있습니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">🎒</span>
+      <span class="brand-text"><b>제로포켓</b><i>ZeroPocket · 가입·설치 없는 무료 웹툴 16종</i></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="sibling-link" href="/#tools"><span aria-hidden="true">🧰</span><span>전체 툴</span></a>
+      <a class="sibling-link" href="/guides/"><span aria-hidden="true">📚</span><span>가이드</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="page-head">
+  <ul class="crumb"><li><a href="/">홈</a></li><li><a href="/guides/">활용 가이드</a></li><li>사진 위치정보(EXIF)</li></ul>
+  <span class="page-kicker"><span aria-hidden="true">🛡️</span> 사진·개인정보 가이드</span>
+  <h1>중고거래·SNS 사진 올리기 전 위치정보(EXIF) 지우는 이유와 방법</h1>
+  <p class="sub">사진 파일에는 눈에 보이는 이미지 말고 <b>촬영 위치와 시각, 기기 정보</b>가 함께 저장됩니다. 물건 사진 한 장으로 집 주소가 드러나는 이유와, 30초 안에 지우는 방법을 정리했습니다.</p>
+  <p class="meta-row"><span>읽는 시간 약 7분</span><span>🗓️ 2026-12-09 작성</span><span>📌 기기별 방법 포함</span></p>
+</div>
+
+<main class="main">
+  <div class="layout">
+    <div>
+      <article class="card article">
+
+        <div class="note"><span class="tag">핵심 요약</span>
+          <b>①</b> 사진에는 <b>GPS 위치·촬영 시각·기기 정보</b>가 EXIF로 붙어 있습니다. 모자이크로는 지워지지 않습니다.<br>
+          <b>②</b> 메신저·SNS는 대개 위치정보를 제거하지만, <b>이메일 첨부·클라우드 링크·파일 전송</b>은 원본이 그대로 갈 수 있습니다.<br>
+          <b>③</b> 가장 확실한 방법은 <b>편집 도구로 다시 저장</b>하는 것입니다. 다시 그려 저장하면 메타데이터가 사라집니다.
+        </div>
+
+        <h2 id="s1"><span class="num">1</span>사진 한 장에 담긴 것</h2>
+        <p>스마트폰으로 찍은 사진 파일(JPG·HEIC)에는 이미지 데이터와 함께 <b>EXIF</b>라는 정보가 저장됩니다. 촬영 당시의 상태를 기록한 일종의 메모입니다.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>항목</th><th>내용</th><th>위험도</th></tr></thead>
+            <tbody>
+              <tr><th>GPS 위치</th><td>위도·경도, 때로는 고도와 방향</td><td>매우 높음 — 집·회사 위치 특정</td></tr>
+              <tr><th>촬영 시각</th><td>연·월·일·시·분·초</td><td>높음 — 생활 패턴 추정</td></tr>
+              <tr><th>기기 정보</th><td>제조사·모델명, 일부 기기는 일련번호</td><td>중간 — 기기 특정</td></tr>
+              <tr><th>촬영 설정</th><td>조리개·셔터스피드·ISO·렌즈</td><td>낮음 — 큰 위험은 없음</td></tr>
+              <tr><th>편집 이력</th><td>사용한 소프트웨어, 수정 시각</td><td>낮음 — 원본 여부 추정</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>문제는 GPS입니다. 위도·경도는 소수점 아래 몇 자리까지 기록되기 때문에, 지도에 넣으면 건물 단위로 위치가 찍힙니다. 사진을 본 사람이 그 좌표를 지도에 붙여 넣는 데는 3초면 충분합니다.</p>
+
+        <h2 id="s2"><span class="num">2</span>어떤 상황이 위험한가</h2>
+        <h3>중고거래 — 물건 사진이 집 위치를 알려 줍니다</h3>
+        <p>집에서 찍은 물건 사진을 올리면 &lsquo;우리 동네&rsquo; 설정보다 훨씬 정확한 위치가 함께 올라갑니다. 거래를 빙자한 방문, 협박, 절도 표적이 되는 사례가 이 경로로 생깁니다.</p>
+        <h3>택배 인증샷 — 현관 앞 사진</h3>
+        <p>현관문 앞에 놓인 택배를 찍어 인증하면, 사진에는 집 위치와 촬영 시각이 함께 남습니다. 집을 비운 시간까지 알려 주는 셈입니다.</p>
+        <h3>아이 사진 — 학교·학원 위치</h3>
+        <p>아이 사진을 가족·지인에게 보내는 것은 자연스러운 일이지만, 공개 게시판이나 오픈 채팅에 올릴 때는 위치정보가 함께 가지 않도록 해야 합니다.</p>
+        <h3>회사 서류·모니터 사진</h3>
+        <p>업무용 문서나 화면을 찍어 공유할 때, 화면에 비친 주소·계정·고객 정보와 함께 촬영 위치가 남습니다. 회사 건물 위치와 업무 시간이 드러날 수 있습니다.</p>
+        <div class="warn"><span class="tag">주의</span>사진 자체에는 문제가 없어도 <b>배경</b>이 문제가 됩니다. 창밖으로 보이는 건물, 현관문 번호, 차량번호, 택배 송장, 반사된 거울까지 함께 확인하세요. EXIF를 지워도 배경에 주소가 찍혀 있으면 소용이 없습니다.</div>
+
+        <h2 id="s3"><span class="num">3</span>어디서 지워지고, 어디서 남나</h2>
+        <p>&lsquo;카톡으로 보내면 다 지워진다&rsquo;는 말은 절반만 맞습니다. 경로마다 다릅니다.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>경로</th><th>위치정보</th><th>설명</th></tr></thead>
+            <tbody>
+              <tr><th>카카오톡·인스타그램·페북 업로드</th><td>대개 제거</td><td>전송·업로드 과정에서 메타데이터를 정리하는 경우가 많음. 다만 모든 경로에서 보장되지는 않음</td></tr>
+              <tr><th>이메일 첨부</th><td>그대로 남음</td><td>파일을 그대로 전달하므로 EXIF가 유지됨</td></tr>
+              <tr><th>클라우드·드라이브 공유 링크</th><td>그대로 남음</td><td>원본 파일을 공유하는 방식</td></tr>
+              <tr><th>메신저 &lsquo;파일&rsquo; 전송</th><td>그대로 남을 수 있음</td><td>사진이 아닌 파일로 보내면 원본이 전달됨</td></tr>
+              <tr><th>게시판·중고거래 앱</th><td>서비스 정책에 따름</td><td>제거하는 곳도, 원본을 보관하는 곳도 있음</td></tr>
+              <tr><th>스크린샷·캡처</th><td>없음</td><td>화면을 다시 찍은 것이라 EXIF가 새로 만들어지지 않음. 대신 화질이 떨어짐</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>확실한 원칙은 하나입니다. <b>내가 지우지 않았으면 남아 있을 수 있다</b>고 생각하는 것이 안전합니다. 특히 이메일로 원본을 보내는 일이 많은 업무 상황에서는 직접 지우는 습관이 필요합니다.</p>
+
+        <h2 id="s4"><span class="num">4</span>내 사진에 위치가 남았는지 확인하는 법</h2>
+        <h3>윈도우</h3>
+        <p>파일을 마우스 오른쪽 버튼으로 누르고 <b>속성 → 자세히</b> 탭을 엽니다. &lsquo;원본&rsquo; 항목에 위도·경도가 있으면 위치정보가 남아 있는 것입니다.</p>
+        <h3>맥</h3>
+        <p>파일을 <b>미리보기</b>로 열고 <b>도구 → 보기 → 위치 정보</b>를 확인합니다. 체크가 되어 있고 지도가 표시되면 위치가 남아 있습니다.</p>
+        <h3>아이폰</h3>
+        <p>사진 앱에서 사진을 위로 밀면 <b>정보(i)</b>가 나오고, 위치 지도가 표시되면 기록이 남아 있습니다. 사진 앱의 &lsquo;정보&rsquo;에서 위치를 직접 지울 수도 있습니다.</p>
+        <h3>갤럭시</h3>
+        <p>갤러리에서 사진을 열고 <b>더보기 → 세부정보</b>를 확인합니다. 위치 정보가 표시되면 기록이 남아 있습니다.</p>
+
+        <h2 id="s5"><span class="num">5</span>지우는 방법 — 촬영 전과 후</h2>
+        <h3>촬영 전: 위치 저장을 끄기</h3>
+        <ul class="checklist">
+          <li><b>아이폰</b> — 설정 → 개인정보 보호 및 보안 → 위치 서비스 → 카메라 → &lsquo;없음&rsquo;</li>
+          <li><b>갤럭시</b> — 카메라 앱 → 설정 → 위치 태그(위치 정보 저장) 끄기</li>
+          <li><b>기타 안드로이드</b> — 카메라 앱 설정에서 &lsquo;위치 정보&rsquo; 또는 &lsquo;GPS 태그&rsquo; 항목 끄기</li>
+        </ul>
+        <p>이렇게 하면 앞으로 찍는 사진에는 위치가 기록되지 않습니다. 다만 이미 찍어 둔 사진에는 그대로 남아 있으므로, 기존 사진은 따로 처리해야 합니다.</p>
+        <h3>촬영 후: 다시 저장하기</h3>
+        <p>가장 확실한 방법은 사진을 편집 도구로 열어 <b>다시 저장</b>하는 것입니다. 이미지를 캔버스에 다시 그려 새 파일로 만들면 원본의 EXIF가 따라오지 않습니다.</p>
+        <ol class="steps">
+          <li>사진을 편집 도구로 엽니다.</li>
+          <li>필요하면 모자이크·가림 처리로 개인정보를 가립니다.</li>
+          <li>크기나 품질을 조정합니다(용량도 함께 줄어듭니다).</li>
+          <li>새 파일로 저장합니다. 원본은 그대로 남겨 둡니다.</li>
+          <li>저장한 파일의 속성에서 위치정보가 사라졌는지 확인합니다.</li>
+        </ol>
+        <h3>윈도우·맥에서 바로 지우기</h3>
+        <p>윈도우는 <b>속성 → 자세히 → 속성 및 개인 정보 제거</b>에서 &lsquo;다음 속성 제거&rsquo;를 체크해 위치·카메라 정보를 지울 수 있습니다. 맥은 미리보기에서 <b>도구 → 보기 → 위치 정보</b> 체크를 해제하고 저장하면 위치가 빠집니다. 여러 장을 한 번에 처리하려면 편집 도구로 일괄 저장하는 편이 빠릅니다.</p>
+
+        <div class="tool-cta">
+          <span class="tc-kicker">30초 만에 정리</span>
+          <h3>모자이크 + 위치정보 삭제 + 용량 줄이기</h3>
+          <p>사진을 열어 개인정보를 모자이크·검정 가림으로 지우고, 저장할 때 EXIF(촬영 위치)가 사라진 새 파일로 만듭니다. 사진은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+          <a class="btn btn-primary" href="/safe-photo/">안심 사진 편집기 →</a>
+          <a class="btn btn-soft" href="/image-convert/" style="margin-left:6px">일괄 변환·용량 줄이기</a>
+        </div>
+
+        <h2 id="s6"><span class="num">6</span>모자이크와 함께 확인할 것</h2>
+        <p>EXIF를 지워도 사진 안에 보이는 정보는 남습니다. 올리기 전에 다음을 확인하세요.</p>
+        <ul class="checklist">
+          <li><b>주소·동호수</b> — 택배 송장, 우편물, 현관문 명패</li>
+          <li><b>차량번호</b> — 주차된 차, 계기판</li>
+          <li><b>이름·전화번호</b> — 서류, 명함, 처방전</li>
+          <li><b>계좌·카드번호</b> — 통장, 영수증, 결제 화면</li>
+          <li><b>바코드·QR</b> — 티켓, 송장, 사원증</li>
+          <li><b>화면 반사</b> — 유리·모니터·거울에 비친 화면</li>
+          <li><b>창밖 풍경</b> — 건물 간판, 랜드마크</li>
+        </ul>
+        <p>모자이크는 &lsquo;되돌릴 수 없는&rsquo; 처리입니다. 원본은 따로 보관하고, 결과물만 올리세요.</p>
+
+        <h2 id="s7"><span class="num">7</span>자주 하는 실수</h2>
+        <h3>1) 카톡으로 보냈으니 안전하다고 생각</h3>
+        <p>대부분 제거되지만 보장되지 않습니다. 이메일·클라우드로 원본을 보내는 경로가 더 위험합니다.</p>
+        <h3>2) 모자이크만 하고 원본을 올림</h3>
+        <p>모자이크한 사본을 올려야 합니다. 편집 화면에서 원본을 그대로 첨부하는 경우가 흔합니다.</p>
+        <h3>3) 스크린샷으로 해결</h3>
+        <p>EXIF는 사라지지만 화질이 떨어지고, 화면에 있던 다른 정보까지 함께 찍힙니다.</p>
+        <h3>4) 위치 태그를 끈 줄 알았는데 앱이 다시 켬</h3>
+        <p>카메라 앱 업데이트나 권한 변경으로 설정이 되돌아갈 수 있습니다. 중요한 사진을 올리기 전에는 파일 속성으로 확인하는 습관이 좋습니다.</p>
+        <h3>5) 배경 확인을 건너뜀</h3>
+        <p>EXIF를 지워도 사진에 주소가 찍혀 있으면 의미가 없습니다. 사진을 크게 열어 네 모서리까지 확인하세요.</p>
+
+        <h2 id="s8"><span class="num">8</span>올리기 전 30초 체크리스트</h2>
+        <ul class="checklist">
+          <li>사진을 새 파일로 저장했는가 (EXIF 제거)</li>
+          <li>모자이크·가림 처리를 했는가</li>
+          <li>배경에 주소·차량번호·이름이 없는가</li>
+          <li>원본 파일은 따로 보관했는가</li>
+          <li>올리는 곳이 공개 게시판인지, 아는 사람에게 보내는 것인지 확인했는가</li>
+        </ul>
+
+        <h2 id="s9"><span class="num">9</span>자주 묻는 질문</h2>
+        <div class="faq">
+          <details class="faq-item"><summary>카카오톡으로 보내면 위치정보가 지워지나요?</summary><div class="faq-body"><p>카카오톡·인스타그램 같은 서비스는 전송·업로드 과정에서 위치정보를 제거하는 경우가 많지만 모든 경로에서 보장되지는 않습니다. 이메일 첨부·클라우드 링크·파일 전송은 원본이 그대로 갈 수 있으니, 중요한 사진은 보내기 전에 직접 지우세요.</p></div></details>
+          <details class="faq-item"><summary>EXIF에는 어떤 정보가 들어 있나요?</summary><div class="faq-body"><p>촬영 위치(GPS 위도·경도), 촬영 시각, 기기 제조사·모델, 렌즈와 조리개·셔터스피드·ISO, 이미지 방향, 편집 소프트웨어 등이 들어 있습니다. 기기에 따라 일련번호가 포함되기도 합니다.</p></div></details>
+          <details class="faq-item"><summary>모자이크만 하면 안전한가요?</summary><div class="faq-body"><p>모자이크는 보이는 정보를 가릴 뿐 파일에 남은 위치정보는 지우지 않습니다. 모자이크와 함께 EXIF를 제거하고, 배경에 비친 주소·차량번호·반사된 화면도 확인하세요.</p></div></details>
+          <details class="faq-item"><summary>아이폰에서 위치정보 저장을 끄려면 어떻게 하나요?</summary><div class="faq-body"><p>설정 → 개인정보 보호 및 보안 → 위치 서비스 → 카메라에서 &lsquo;없음&rsquo;을 선택하면 이후 촬영분에 위치가 기록되지 않습니다. 이미 찍은 사진은 사진 앱 정보에서 위치를 지우거나 편집 도구로 다시 저장해 제거할 수 있습니다.</p></div></details>
+          <details class="faq-item"><summary>사진을 다시 저장하면 화질이 떨어지나요?</summary><div class="faq-body"><p>JPG로 다시 저장하면 약간의 재압축이 일어납니다. 품질을 90% 이상으로 두면 육안으로 구분하기 어렵고, 용량은 오히려 줄어듭니다. 원본은 따로 보관하세요.</p></div></details>
+        </div>
+
+        <div class="note" style="margin-top:20px"><span class="tag">기준 안내</span>기기 설정 경로와 서비스 정책은 버전·앱에 따라 달라질 수 있습니다. 이 글은 2026년 12월 확인 기준이며, 정확한 메뉴 위치는 사용 중인 기기의 설정에서 확인해 주세요.</div>
+
+        <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px">
+          <a class="btn btn-soft" href="/guides/">← 가이드 목록</a>
+          <a class="btn btn-soft" href="/guides/id-photo-size-guide/">증명사진 규격 가이드 →</a>
+        </div>
+      </article>
+    </div>
+
+    <aside class="side">
+      <div class="side-card">
+        <h3>목차</h3>
+        <ul>
+          <li><a href="#s1">1. 사진에 담긴 것</a></li>
+          <li><a href="#s2">2. 위험한 상황</a></li>
+          <li><a href="#s3">3. 지워지는 곳·남는 곳</a></li>
+          <li><a href="#s4">4. 남았는지 확인하기</a></li>
+          <li><a href="#s5">5. 지우는 방법</a></li>
+          <li><a href="#s6">6. 함께 확인할 것</a></li>
+          <li><a href="#s7">7. 자주 하는 실수</a></li>
+          <li><a href="#s8">8. 30초 체크리스트</a></li>
+          <li><a href="#s9">9. 자주 묻는 질문</a></li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>관련 도구</h3>
+        <ul>
+          <li><a href="/safe-photo/">안심 사진 편집기</a></li>
+          <li><a href="/image-convert/">이미지 변환·용량 줄이기</a></li>
+          <li><a href="/photo-merge/">사진 합치기</a></li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>다른 가이드</h3>
+        <ul>
+          <li><a href="/guides/id-photo-size-guide/">증명사진 규격</a></li>
+          <li><a href="/guides/pdf-stamp-contract-tips/">PDF 계약서 도장</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <ul class="foot-nav">
+    <li><a href="/">홈</a></li>
+    <li><a href="/guides/">활용 가이드</a></li>
+    <li><a href="/about/">서비스 소개</a></li>
+    <li><a href="/privacy/">개인정보처리방침</a></li>
+  </ul>
+  <p class="foot-line">
+    <b>© 2026 제로포켓</b>
+    <span><span class="foot-dot" aria-hidden="true">·</span> 사진 개인정보</span>
+    <span><span class="foot-dot" aria-hidden="true">·</span> 2026-12-09</span>
+  </p>
+</footer>
+
+</body>
+</html>
